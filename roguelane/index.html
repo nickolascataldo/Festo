@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rogue Lane</title>
+<meta name="claude:search" content="Rogue Lane is a playable 3D bowling roguelike deckbuilder. Roll real-physics bowling balls, choose which special pin stands on each spot of your rack, buy cards, balls and glowing packs in the pro shop, and beat bowling bosses over three rounds. Cosmic bowling alley look. Similar in spirit to Balatro, but with bowling.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 3D bowling roguelike. Pull back, let go, build your deck in the pro shop and beat the bosses.">
+<meta property="og:title" content="Rogue Lane">
+<meta property="og:description" content="A 3D bowling roguelike. Pull back, let go, build your deck in the pro shop and beat the bosses.">
+<meta name="theme-color" content="#2a1660">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-label="Bowling lane"></canvas>
+<div id="pops" aria-hidden="true"></div>
+
+<aside id="side" hidden>
+  <section id="plate"><figure><img id="p-art" alt=""><i id="p-size"></i></figure><div><b id="p-name"></b><span id="p-rule"></span></div></section>
+  <div id="house" hidden></div>
+  <section id="goal"><small id="g-lab">Score at least</small><b id="m-target">0</b></section>
+  <section id="round"><small>Frame score</small><b id="m-score">0</b><div class="bar"><i id="m-bar"></i></div></section>
+  <section id="calc"><div class="cell pf"><b id="t-p">0</b><small>Pinfall</small></div><i>x</i><div class="cell pw"><b id="t-m">1</b><small>Power</small></div></section>
+  <section id="kept" title="Strikes and spares add to it. Leave a spare standing and half of it goes. Miss everything and it is gone."><small>Power you keep</small><b><img src="assets/art/cut-flame.svg" alt=""><span id="t-k">0</span></b></section>
+  <div id="t-note" aria-live="polite"></div>
+  <div id="strip"></div>
+  <div id="rackmap"></div>
+  <section id="foot">
+    <div id="bank" title="Bowling Tokens"><i class="coin"></i><b id="tokens">0</b></div>
+    <div id="where"><b id="m-round"></b><div id="m-lamps"></div></div>
+    <button id="b-menu" class="key calm sq" aria-label="Menu"></button>
+  </section>
+</aside>
+
+<div id="tray" hidden>
+  <div id="hook"><label for="h-range">Turn ball</label><input id="h-range" type="range" min="-100" max="100" step="5" value="0"></div>
+  <div id="balls"></div>
+</div>
+<div id="meter" hidden><i></i></div>
+<div id="hint" hidden></div>
+<div id="extra" hidden></div>
+<div id="store" hidden></div>
+<div id="blind" hidden></div>
+<div id="veil" hidden><canvas id="rays"></canvas></div>
+<div id="slots" role="img"></div>
+<div id="cards"></div>
+<div id="packui" hidden></div>
+<div id="place" hidden></div>
+<div id="call" aria-hidden="true"></div>
+<div id="panel" hidden></div>
+<div id="fly" aria-hidden="true"></div>
+<div id="toast" aria-live="polite"></div>
+<div id="ride" hidden></div>
+<div id="boot"><p id="boot-t">Oiling the lane</p></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

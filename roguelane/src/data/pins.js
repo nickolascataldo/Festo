@@ -1,0 +1,15 @@
+// The ten special pins. `where` is the placement hint shown in the shop: each pin wants a different spot.
+export const PINS = [
+  { id: 'plain', name: 'Standard Pin', fx: ['+10', 'p', 'and +1 Power if chained'], price: 0, text: '+10 Pinfall. +1 more Power if another pin knocks it down.', color: '#f7f3ea', band: '#d7263d' },
+  { id: 'glass', name: 'Glass Pin', fx: ['x3', 'x', 'breaks 1 in 4'], price: 5, rarity: 'common', tier: 0, text: 'x3 Power, but it shatters at the first touch. 1 in 4 chance it is gone for good.', where: 'Best at the back, where it breaks last.', color: '#bff0ea', band: '#ffffff' },
+  { id: 'gold', name: 'Gold Pin', fx: ['x2.5', 'x', 'if your ball hits it'], price: 8, rarity: 'rare', tier: 0, text: 'x2.5 Power if your ball hits it. Only x1.5 if a pin does.', where: 'Put it in the path of your ball.', color: '#e9b22b', band: '#8c5a00' },
+  { id: 'iron', name: 'Iron Pin', fx: ['x1.5', 'x', 'each hard hit'], price: 6, rarity: 'common', tier: 0, text: 'Heavy. x1.5 Power each time it takes a hard hit, up to 3 times.', where: 'Best in the middle of the crowd.', color: '#7d8794', band: '#2f3640' },
+  { id: 'fire', name: 'Fire Pin', fx: ['Boom', 'p', 'burns neighbours'], price: 6, rarity: 'common', tier: 0, text: 'Explodes on contact and sets its neighbours alight. +10 Pinfall per burning pin.', where: 'Best with neighbours on every side.', color: '#ff6b2c', band: '#5a1206' },
+  { id: 'switch', name: 'Switcheroo Pin', fx: ['+3', 'm', 'swaps with a far pin'], price: 5, rarity: 'common', tier: 1, text: 'When hit, trades places with your furthest special pin, pulling it into the crash. +3 Power.', where: 'Best at the front.', color: '#8b5cf6', band: '#f5e663' },
+  { id: 'sticky', name: 'Sticky Pin', fx: ['Grab', 'p', 'yanks pins in'], price: 5, rarity: 'common', tier: 1, text: 'When hit, yanks nearby pins toward it. Slows the ball.', where: 'Best near a corner you keep missing.', color: '#ff7eb6', band: '#a3174f' },
+  { id: 'ice', name: 'Ice Pin', fx: ['+1', 'm', 'every chain after'], price: 5, rarity: 'common', tier: 1, text: 'Once hit, nearby pins slide like pucks and every later chain hit gives +1 extra Power.', where: 'Best at the very front.', color: '#a5e3ff', band: '#2b7fb8' },
+  { id: 'mystery', name: 'Mystery Pin', fx: ['?', 'x', 'anything goes'], price: 5, rarity: 'common', tier: 0, text: 'Tokens, x2 Power, +6 Power, a blast, a x5 jackpot... or nothing.', where: 'Anywhere. That is the point.', color: '#232946', band: '#eebbc3' },
+  { id: 'piggy', name: 'Piggy Pin', fx: ['+15', 'p', 'more each time it falls'], price: 5, rarity: 'common', tier: 0, text: 'Saves up. Every time it falls, its spot is worth +15 more for the rest of the run.', where: 'Put it where you always hit.', color: '#ff8fb1', band: '#c2185b' },
+  { id: 'cutter', name: 'Cutter Pin', fx: ['x0.3', 'x', 'more, forever'], price: 7, rarity: 'rare', tier: 1, text: 'When it falls, its spot leaves your rack forever and every throw gains x0.3 Power.', where: 'Put it where you want one pin less to hit.', color: '#d7263d', band: '#ffffff' },
+];
+export const PIN = Object.fromEntries(PINS.map((p) => [p.id, p]));
