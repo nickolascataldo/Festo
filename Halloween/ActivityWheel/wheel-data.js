@@ -4,7 +4,7 @@
 window.HALLOWEEN_WHEEL = {
   season: 'halloween',
   saveKey: 'festo_halloween_plan',
-  eyebrow: 'Midnight indecision, solved',
+  eyebrow: 'Spin for tonight\u2019s plan',
   headline: 'Spin the Wheel',
     emptyIcon: 'ghost',
   emptyText: 'Spin the wheel and the Hollow will pick tonight\'s plan.',

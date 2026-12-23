@@ -15,33 +15,42 @@ before it shares your location, and falls back to your saved city, a city search
 ## How it is put together
 
 ```
-index.html + index.js         the hub (pick a season)
+index.html + index.js         the main page: a wheel of four season worlds, countdowns and the Today cards
 <Season>/<Landing>/           a season's home screen
 <Season>/<Module>/            one folder per module: a small page, its script, and its data (store-data.js, ...)
 shared/
   festo-core.js / .css        the shell (scene, app bar, tab bar, launcher), helpers, storage, fonts, shared styles
   seasons/index.js            the registry: names, routes, module list, tab choices, countdown, default city, counts
   seasons/<season>.facts.js   the daily facts
-  scenes/<season>.js          the full-screen vector scene behind each season
+  home/                       the four home screens and the look the inside pages share:
+                              world.js (living scene + camera), home.js, home.css, tokens.css, pages.css, art.js
+  img/world/                  every scene, tile, banner and wallpaper, cut from img/season/*-card.jpg
+  scenes/<season>.js          the older vector scenes, used where a page has no picture
   themes/<season>.css         each season's look: colours, type, buttons, cards, tab bar
   navs.js                     the second navigation style for each season
-  engines/                    wheel, store, map, weather, music, studio, arcade, pumpkin, landing, covers, vault
+  home/hub.js, hub.css        the tile home screen for Summer. summer-art.js (drawings), summer-hub.js (words), shore.js (live sea)
+                              The Christmas home is its own page: a snow globe menu in Christmas/Christmas Landing/ChristmasLanding.js
+  summer/                     the page frame and page engines the rebuilt seasons share: frame.js, pages.css, map-page.js, store-page.js, music-page.js, wheel-page.js
+  christmas/                  Christmas uses real photos, not drawings: photos.js (every photo, by name, from Unsplash), xmas.js (header, tabs, snow, globe),
+                              photo.css (the look, loaded last), advent.js (24 doors), lists.js (film and book picks), shop-art.js and pages.css (older parts underneath)
+  halloween/                  Halloween is cartoon drawings with real photos in the shop: art.js (every drawing, by name), photos.js (shop photos), hallow.js (header, tabs,
+                              fog, embers, bats), halloween.css (the look, loaded last), lists.js (film and book stages), wood.svg, stone.svg
+                              The Halloween home is a witch's cabinet menu in Halloween/Halloween Landing page/ApothecaryHome.js
+  spring/                     Spring is a paper pop-up garden: art.js (every drawing, by name), photos.js (shop and recipe photos), bloom.js (header, tabs, petals),
+                              spring.css (the look, loaded last), lists.js and picks.js (film and book stages), grow.js (seed packets and planting dates)
+                              The Spring home is Spring/SpringLanding/PaperGarden.js. Spring also has Garden, Kitchen, Fresh Start and Countdown pages
+  engines/shop.js             the photo shop shared by Spring, Halloween and Christmas
+  home/season-worlds.js       the drawings on the main page's wheel and its four full-screen backdrops
+  summer/                     frame.js (header, sheets, wheel and gauge for every Summer page), pages.css (the eight page layouts), shop-art.js (the shop's drawings)
+  engines/                    catalog (all eight film and book lists), wheel, store, map, weather, music, studio, arcade, pumpkin, landing, covers, vault
 tools/                        regen-pages.js (rebuilds the small module pages) and check-site.mjs (link + data audit)
 ```
 
 Scripts are classic `<script>` tags, so every page also works from `file://`.
 
-### Eight navigation styles
+### Navigation
 
-Every season has two, and you can switch between them from the round button at the top right of any page
-(or add `?nav=1` / `?nav=2` to a URL). The choice is remembered per season. The book and movie pages keep their own layout.
-
-| Season | Style 1 | Style 2 |
-|---|---|---|
-| Halloween | Lantern bar with a lit pumpkin button | Crypt Rail: an arched stone rail down the left edge |
-| Christmas | Frost Dock: a floating glass bar with a gift button | Garland: ornaments hanging from a pine garland |
-| Summer | Tide Bar: a navy bar with a wave crest and a sun button | Sun Dial: a sun that fans its buttons out in two arcs |
-| Spring | Petal Dock: a cream bar with a scalloped crest and a flower button | Vine: a leafy vine up the right edge |
+Every season has one header and, on phones, one tab bar with a More button. `navs.js` holds the older navigation styles and is no longer shown on the season pages.
 
 ## Data and live services
 
@@ -62,5 +71,5 @@ Add to any URL: `?festoNow=2026-10-31T12:00` (pretend it is that date), `?festoO
 ```
 node tools/check-site.mjs          every link, case-exact paths, empty files, font count, viewport
 node tools/check-site.mjs --data   also audits the eight book and movie datasets
-node tools/regen-pages.js          rebuild the small module pages from tools/pages.json
+node tools/regen-pages.js          rebuild every module page, lists included, from tools/pages.json
 ```

@@ -1,4 +1,17 @@
-Festo.dom.ready(function () {
-  var main = Festo.shell.mount({ season: 'christmas', module: 'workshop', subtitle: 'Decorate, then save your picture' });
-  Festo.guard('the workshop', function () { FestoStudio.mount(main, window.CHRISTMAS_WORKSHOP); });
-});
+/* Santa's Workshop: a decorating bench (engines/studio.js) with an order from the elves each day, and one quick game, Chimney Drop. */
+(function () {
+  'use strict';
+  var F = Festo, h = F.dom.h, S = FestoSummer, C = window.CHRISTMAS_WORKSHOP, G = window.CHRISTMAS_CHIMNEY, P = S.page({ module: 'workshop', line: 'Decorate something, then help Santa deliver.', art: ['workshop'] });
+  var ORDER = [['tree', 'A tree in gold and silver, with one odd ornament nobody can explain.'], ['house', 'A gingerbread house with more candy than wall.'], ['stocking', 'A stocking for a dog who has been mostly good.'], ['ornament', 'An ornament covered in stars, for a window that faces east.'], ['tree', 'A tree with red bows all the way down and gifts underneath.'], ['house', 'A cottage with lights along the roof and a snowman by the door.'], ['ornament', 'Something striped. Really striped.'], ['stocking', 'A stocking so full the candy canes stick out.'], ['tree', 'A blue tree. The customer was very clear.'], ['house', 'A bakery, with a gingerbread person out front.'], ['ornament', 'One big snowflake in the middle, and small ones around it.'], ['stocking', 'Patches everywhere. It belonged to somebody\u2019s grandpa.']];
+  var n = F.util.dayOfYear(F.now()) % ORDER.length, text = h('p', { class: 'od-t' }), bench = h('div', { class: 'bn-s' });
+  function tabOf(id) { var i = C.boards.map(function (b) { return b.id; }).indexOf(id); return bench.querySelectorAll('[role="tab"]')[i]; }
+  function order() { text.textContent = ORDER[n][1]; }
+  var note = h('section', { class: 'od', 'aria-live': 'polite' }, h('h2', null, 'Order from the elves'), text, h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', onclick: function () { var t = tabOf(ORDER[n][0]); if (t) t.click(); bench.scrollIntoView({ behavior: F.motion.reduced() ? 'auto' : 'smooth', block: 'start' }); } }, 'Start this one'), h('button', { class: 'btn alt', type: 'button', onclick: function () { n = (n + 1) % ORDER.length; order(); } }, 'Next order')));
+  var best = +F.store.get(G.storageKey + '_best', 0) || 0, screen = h('div', { class: 'cab-s' });
+  P.main.appendChild(h('div', { class: 'wrap bn' }, FestoHearthString(), note, bench));
+  P.main.appendChild(h('section', { class: 'cd', id: 'play', 'aria-label': 'Chimney Drop' }, h('div', { class: 'wrap cab-w' }, h('div', { class: 'cab' }, h('p', { class: 'cab-t', 'aria-hidden': 'true' }, G.title), screen, h('div', { class: 'cab-d', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))),
+    h('div', { class: 'cd-t' }, h('h2', null, 'Santa needs a hand'), h('p', null, 'Presents fall behind the sleigh, so let go before you\u2019re over the chimney.'), h('ol', { class: 'how' }, h('li', null, 'Tap or press Space to drop a gift.'), h('li', null, 'Dead center scores double.'), h('li', null, 'Five in a row and every gift is worth one more.'), h('li', null, 'Three misses and the night is over. A skipped house counts.')), h('p', { class: 'cd-b' }, best ? 'Your best: ' + best : 'No deliveries yet'), S.raw('span', { class: 'cd-a' }, FestoPhotoTag('sled', 420, 240))))));
+  function FestoHearthString() { return S.raw('div', { class: 'bn-p', 'aria-hidden': 'true' }, ['cr08', 'cr04', 'cr07'].map(function (x) { return FestoPhotoTag(x, 130, 130); }).join('')); }
+  order();
+  F.guard('the workshop', function () { FestoStudio.mount(bench, C); }); (function () { var b = new URLSearchParams(location.search).get('board'), t = b && tabOf(b); if (t) { t.click(); bench.scrollIntoView({ block: 'start' }); } })(); F.guard('Chimney Drop', function () { window.FestoArcade.last = FestoArcade.mount(screen, G); });
+})();

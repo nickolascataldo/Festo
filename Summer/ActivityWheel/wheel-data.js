@@ -77,7 +77,7 @@ window.SUMMER_WHEEL = {
       { title: 'Glow-in-the-Dark Tag', blurb: 'Glow sticks, a dark yard and one rule: no running near the pool.' }
     ],
     sunset: [
-      { title: 'Sunset Picnic', blurb: 'Pick a west-facing spot, bring a jacket and stay until the last colour is gone.', cta: [{ label: 'Find beaches', module: 'map', query: 'cat=beaches&near=me', icon: 'location-dot' }, { label: "Today's sun times", module: 'weather', icon: 'sun', ghost: true }] },
+      { title: 'Sunset Picnic', blurb: 'Pick a west-facing spot, bring a jacket and stay until the last color is gone.', cta: [{ label: 'Find beaches', module: 'map', query: 'cat=beaches&near=me', icon: 'location-dot' }, { label: "Today's sun times", module: 'weather', icon: 'sun', ghost: true }] },
       { title: 'Golden-Hour Photo Walk', blurb: 'One hour before sunset, shoot long shadows and warm faces.', cta: [{ label: "Today's sun times", module: 'weather', icon: 'sun' }] },
       { title: 'Bike to the Water', blurb: 'Take the slow way to a lake or river and watch the light change.' },
       { title: 'Rooftop or Hilltop Sundown', blurb: 'Find the highest spot you can safely get to.' }

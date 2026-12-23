@@ -1,191 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" data-season="halloween" class="gh-theme gh-reads">
+<html lang="en" data-season="halloween">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Festo — The Spooky Halloween Vault</title>
-  
-  <!-- Gothic, Witchy & High-Readability Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c0f24">
+  <title>Spooky Reads · Halloween Hollow · Festo</title>
+  <meta name="description" content="Five hundred spooky reads.">
+  <link rel="icon" href="../../shared/img/festo-icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Grenze+Gotisch:wght@600;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="../../shared/festo-core.css">
-  <link rel="stylesheet" href="spookyreads.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@500;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" data-gh-fonts>
-  <link rel="stylesheet" href="../../shared/themes/halloween-gothic.css?v=5">
+  <link rel="stylesheet" href="../../shared/home/hub.css?v=3">
+  <link rel="stylesheet" href="../../shared/home/catalog.css?v=1">
+  <link rel="stylesheet" href="../../shared/summer/pages.css?v=2">
+  <link rel="stylesheet" href="../../shared/halloween/halloween.css?v=1">
 </head>
-<body class="bookshelf-body halloween-theme">
-
-  <!-- Responsive Local Halloween Background Layer -->
-  <div class="haunted-manor-bg" aria-hidden="true"></div>
-  <div class="drifting-fog-layer" aria-hidden="true"></div>
-  <div class="blood-moon-glow" aria-hidden="true"></div>
-
-  <!-- Decorative Corner Cobwebs and Witchy Ember Borders -->
-  <div class="spooky-border top-left-web" aria-hidden="true"></div>
-  <div class="spooky-border top-right-web" aria-hidden="true"></div>
-  <div class="spooky-border side-ember-left" aria-hidden="true"></div>
-  <div class="spooky-border side-ember-right" aria-hidden="true"></div>
-
-  <!-- Haunted Vault Navigation Header -->
-  <header class="library-header">
-    <div class="header-left">
-      <a href="../Halloween Landing page/HalloweenLanding.html" class="btn-portal" title="Back" aria-label="Back"><span class="icon"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></span><span class="text">Back</span>
-      </a>
-      <h1 class="brand-title">SPOOKY READS</h1>
-    </div>
-
-    <div class="header-right">
-      <div class="search-box">
-        <span class="search-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
-        <input 
-          type="text" 
-          id="searchInput" 
-          placeholder="Search cursed tomes, authors, #tags (e.g. #gothic-mystery)..." 
-          autocomplete="off"
-        >
-        <button id="clearSearch" class="btn-clear" title="Clear Search">&times;</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Crypt Welcome & Sanctuary Metrics -->
-  <section class="sanctuary-hero">
-    <div class="hero-plaque">
-      <span class="plaque-badge"><span data-fx-count="shelves">60</span>-Shelf Curated Halloween Grimoires</span>
-      <h2 class="hero-title">THE SPOOKY BOOKSHELF</h2>
-      <p class="hero-desc">
-        A moonlit sanctuary of <span data-fx-count="total">500</span> cursed tales, gothic horrors, and eerie mysteries arranged across charred ebony shelves in tidy groups of 10. Inspect spellbound bindings, check prices, and curate your midnight reading list.
-      </p>
-
-      <div class="hero-counters">
-        <div class="counter-box">
-          <span class="counter-num" data-fx-count="shelves">60</span>
-          <span class="counter-label">Shelves (10s)</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="totalBookCount" data-fx-count="total">500</span>
-          <span class="counter-label">Grimoires</span>
-        </div>
-        <div class="counter-box">
-          <span class="counter-num" id="readingListCount">0</span>
-          <span class="counter-label">Coven Reads</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Navigation Filters -->
-    <div class="shelf-controls">
-      <div class="shelf-pills" id="filterPills">
-        <button class="pill-btn active" data-filter="all">All Shelves</button>
-        <button class="pill-btn" data-filter="recommended">Divined For You</button>
-        <button class="pill-btn" data-filter="readinglist">My Coven List</button>
-      </div>
-
-      <div class="shelf-jump">
-        <label for="categoryJumpSelect">Direct Shelf Jump:</label>
-        <select id="categoryJumpSelect">
-          <option value="">-- Jump to Shelf Group (Groups of 10) --</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bookshelves Container (Populated dynamically in groups of 10) -->
-  <main id="categoryContainer" class="bookshelf-vault"></main>
-
-  <!-- Hardcover Detail Inspection Modal -->
-  <div id="bookModal" class="modal" aria-hidden="true">
-    <div class="modal-card">
-      <button id="modalClose" class="modal-close-btn" title="Close Tome">&times;</button>
-      
-      <!-- Top Book Header -->
-      <div class="modal-book-header" id="modalBackdrop">
-        <div class="backdrop-gradient"></div>
-        <div class="backdrop-content">
-          <div class="modal-meta-row">
-            <span id="modalCategory" class="meta-tag cat-tag">Category</span>
-            <span id="modalPrice" class="meta-tag price-tag">$14.99</span>
-            <span id="modalPages" class="meta-tag pages-tag">320 Pages</span>
-            <span id="modalYear" class="meta-tag year-tag">Year</span>
-            <span id="modalRatingTag" class="meta-tag rating-tag">★ 0.0</span>
-          </div>
-          <h2 id="modalTitle" class="modal-title">Book Title</h2>
-          <p id="modalAuthorHeader" class="modal-author">by Author Name</p>
-
-          <!-- Interactive Action Buttons -->
-          <div class="modal-actions-row">
-            <button id="btnToggleLike" class="btn-action btn-like">
-              <span id="likeIcon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
-              <span id="likeText">Favorited Tome</span>
-            </button>
-            <button id="btnToggleReadingList" class="btn-action btn-readlist">
-              <span id="listIcon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i></span>
-              <span id="listText">Add to Coven List</span>
-            </button>
-            <a id="modalGoodreadsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-link">
-              <span>Find on Goodreads ↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Book Information Body -->
-      <div class="modal-body-content">
-        <!-- Tags Cloud -->
-        <div class="content-block">
-          <h4 class="block-title">Literary Tropes & Spell DNA <span class="hint">(Click tag to filter library)</span></h4>
-          <div id="modalTagCloud" class="tag-cloud"></div>
-        </div>
-
-        <!-- Author Information -->
-        <div class="content-block">
-          <h4 class="block-title">Author Profile</h4>
-          <div id="modalAuthorList" class="author-list"></div>
-        </div>
-
-        <!-- Synopsis & Excerpt -->
-        <div class="content-block">
-          <h4 class="block-title">Synopsis & Grimoire Archival Record</h4>
-          <p id="modalOverview" class="book-synopsis">Retrieving archival records from Open Library and Wikipedia...</p>
-        </div>
-
-        <!-- Wikipedia Reference -->
-        <div class="modal-footer-row">
-          <a id="modalWikiLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wiki"> Read Full History on Wikipedia ↗
-          </a>
-          <div id="modalBuyLinks" class="buy-links"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Library Footer -->
-  <footer class="library-footer">
-    <p class="footer-title">FESTO SPOOKY VAULT // GOTHIC ARCHIVE &copy; 2026</p>
-    <p class="footer-sub">Grimoire jackets and metadata retrieved via Open Library and Wikipedia under Creative Commons licensing (CC BY-SA).</p>
-  </footer>
-
-  <!-- 10 Partitioned Book Data Manifests -->
-  <script src="../../shared/festo-core.js"></script>
-  <script src="../../shared/engines/covers.js"></script>
-  <script src="../../shared/engines/vault.js"></script>
-
-  <script src="Book Data/SpookyBook_Data1.js"></script>
-  <script src="Book Data/SpookyBook_Data2.js"></script>
-  <script src="Book Data/SpookyBook_Data3.js"></script>
-  <script src="Book Data/SpookyBook_Data4.js"></script>
-  <script src="Book Data/SpookyBook_Data5.js"></script>
-
-  <!-- Performance Engine -->
-  <script src="spookyreads.js"></script>
-  <script src="../../shared/themes/halloween-gothic.js?v=1"></script>
-  <script src="../../shared/radio/stations.js?v=1"></script>
-  <script src="../../shared/radio/radio.js?v=1"></script>
+<body id="top">
+<div id="app"><noscript><div class="plain"><h1>Spooky Reads</h1><p>This page needs JavaScript. <a href="../Halloween%20Landing%20page/HalloweenLanding.html">Back to Halloween Hollow</a></p></div></noscript></div>
+<script src="../../shared/festo-core.js"></script>
+<script src="../../shared/seasons/index.js"></script>
+<script src="../../shared/radio/stations.js?v=1"></script>
+<script src="../../shared/radio/radio.js?v=1"></script>
+<script src="../../shared/home/summer-art.js?v=3"></script>
+<script src="../../shared/halloween/art.js?v=1"></script>
+<script src="../../shared/summer/frame.js?v=3"></script>
+<script src="../../shared/halloween/photos.js?v=1"></script>
+<script src="../../shared/halloween/hallow.js?v=1"></script>
+<script src="../../shared/engines/covers.js"></script>
+<script src="../../shared/engines/vault.js"></script>
+<script src="../../shared/engines/catalog.js"></script>
+<script src="../../shared/halloween/lists.js"></script>
+<script src="Book Data/SpookyBook_Data1.js"></script>
+<script src="Book Data/SpookyBook_Data2.js"></script>
+<script src="Book Data/SpookyBook_Data3.js"></script>
+<script src="Book Data/SpookyBook_Data4.js"></script>
+<script src="Book Data/SpookyBook_Data5.js"></script>
+<script src="spookyreads.js"></script>
 </body>
 </html>

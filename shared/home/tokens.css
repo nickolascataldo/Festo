@@ -1,0 +1,28 @@
+/* ==========================================================================
+   FESTO TOKENS · the one place season colours live, for the home screens and the inside pages (pages.css).
+   page/card/ink/soft = surfaces and text · line = borders · act/on-act = buttons and links
+   t0-t3 + tile-ink = the coloured tiles · cell-ink = countdown digits · spark = the menu marker · hero-ink + scrim = text over the scene and the tint behind it
+   ========================================================================== */
+:root {
+  --display: 'Bricolage Grotesque', 'Figtree', sans-serif; --sans: 'Figtree', system-ui, sans-serif; --shadow: 0 8px 24px rgb(0 0 0 / .14);
+  --page: #eaf6d6; --card: #ffffff; --ink: #2f2440; --soft: #5d5470; --hero-ink: #2f1f38; --scrim: 255, 244, 246; --line: #cde2ae; --well: #f3f9e8;
+  --t0: #ff9bb7; --t1: #9ad873; --t2: #c3acf7; --t3: #ffdc6b; --tile-ink: #2f2440;
+  --act: #c22f62; --spark: #c22f62; --on-act: #ffffff; --cell: #ffffff; --cell-ink: #c22f62; --glow: 194, 47, 98;
+}
+[data-season="summer"] {
+  --page: #fff0c4; --card: #ffffff; --ink: #0f3546; --soft: #44626e; --hero-ink: #fff8ec; --scrim: 38, 18, 12; --line: #f0d288; --well: #fff8e3;
+  --t0: #37cfcf; --t1: #ffd23f; --t2: #ff9279; --t3: #8ed8ff; --tile-ink: #0f3546;
+  --act: #0b7285; --spark: #ffd23f; --on-act: #ffffff; --cell: #ffffff; --cell-ink: #d9452a; --glow: 11, 114, 133;
+}
+[data-season="halloween"] {
+  color-scheme: dark; --shadow: 0 8px 24px rgb(0 0 0 / .4);
+  --page: #150e2a; --card: #241943; --ink: #fff0d8; --soft: #c5b8e0; --hero-ink: #fff0d8; --scrim: 9, 6, 22; --line: #7d5fc0; --well: #1b1236;
+  --t0: #17605f; --t1: #5a2f9e; --t2: #a8480c; --t3: #2c3f73; --tile-ink: #fff3df;
+  --act: #ff8a1f; --spark: #ff8a1f; --on-act: #241003; --cell: #241943; --cell-ink: #ffb04d; --glow: 255, 138, 31;
+}
+[data-season="christmas"] {
+  color-scheme: dark; --shadow: 0 8px 24px rgb(0 0 0 / .4);
+  --page: #0a192f; --card: #13294a; --ink: #e0f7fa; --soft: #a9c3d6; --hero-ink: #fff9ef; --scrim: 18, 9, 8; --line: #3d6394; --well: #0e2039;
+  --t0: #c92f3e; --t1: #1b7a58; --t2: #2f6fae; --t3: #a5661a; --tile-ink: #ffffff;
+  --act: #ffd700; --spark: #ffd700; --on-act: #0a192f; --cell: #13294a; --cell-ink: #ffd700; --glow: 255, 215, 0;
+}

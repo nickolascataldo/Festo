@@ -2,339 +2,36 @@
 <html lang="en" data-season="halloween">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#07060a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140a1a">
   <title>Halloween Hollow · Festo</title>
-  <meta name="description" content="Halloween Hollow: a gothic grimoire shelf, a midnight cinema, an alchemical radio, pumpkin carving, a fortune wheel, haunts near you and a live moon.">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="Halloween Hollow: a witch’s apothecary full of things to open. Spooky reads, 601 films, pumpkin carving, real haunts near you, a costume and candy shop, and a live countdown.">
+  <link rel="icon" href="../../shared/img/festo-icon-192.png">
+  <link rel="apple-touch-icon" href="../../shared/img/festo-icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@500;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../shared/festo-core.css">
-  <link rel="stylesheet" href="HalloweenLanding.css?v=gothic7">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Grenze+Gotisch:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../shared/home/hub.css?v=3">
+  <link rel="stylesheet" href="../../shared/summer/pages.css?v=2">
+  <link rel="stylesheet" href="../../shared/halloween/halloween.css?v=1">
 </head>
-<body class="gh">
-<a class="skip" href="#realm">Skip to content</a>
-
-<!-- ============================ SVG SPRITE ============================ -->
-<svg class="sprite" aria-hidden="true">
-  <defs>
-    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".3" stop-color="#b8862f"/><stop offset=".55" stop-color="#f6d98e"/><stop offset=".8" stop-color="#7a5218"/><stop offset="1" stop-color="#d9b065"/></linearGradient>
-    <radialGradient id="gBronze" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#e8c48a"/><stop offset=".35" stop-color="#9a6c34"/><stop offset=".75" stop-color="#4a2e14"/><stop offset="1" stop-color="#1e1108"/></radialGradient>
-    <radialGradient id="gBronzeIn" cx="60%" cy="70%" r="70%"><stop offset="0" stop-color="#3a2410"/><stop offset="1" stop-color="#140b04"/></radialGradient>
-    <linearGradient id="ironStroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5f70"/><stop offset=".45" stop-color="#26202a"/><stop offset="1" stop-color="#050406"/></linearGradient>
-    <symbol id="fil" viewBox="0 0 60 60">
-      <path d="M3 57 V14 Q3 3 14 3 H57" fill="none" stroke="url(#gBrass)" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M9 47 V17 Q9 9 17 9 H47" fill="none" stroke="url(#gBrass)" stroke-width="1.1" opacity=".85"/>
-      <path d="M17 9 C 26 9 31 15 27 20 C 24 24 19 21 21 17 C 22 15 25 16 24 18" fill="none" stroke="url(#gBrass)" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M9 17 C 9 26 15 31 20 27 C 24 24 21 19 17 21 C 15 22 16 25 18 24" fill="none" stroke="url(#gBrass)" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M3 3 m3 3 l5 -1 l-2 5 z" fill="url(#gBrass)"/>
-      <path d="M8 8 l7 7" stroke="url(#gBrass)" stroke-width="1.4" stroke-linecap="round"/>
-      <circle cx="16.5" cy="16.5" r="2.6" fill="url(#gBronze)" stroke="#2a1806" stroke-width=".6"/>
-      <path d="M34 3 l2 -3 l2 3 M48 3 l2 -3 l2 3 M3 34 l-3 2 l3 2 M3 48 l-3 2 l3 2" fill="url(#gBrass)"/>
-      <path d="M38 9 c3 -4 7 -4 9 -1 c-3 3 -6 3 -9 1z M9 38 c-4 3 -4 7 -1 9 c3 -3 3 -6 1 -9z" fill="#7a4a1a"/>
-    </symbol>
-    <symbol id="bat" viewBox="0 0 64 32"><path d="M32 9c1.6-3.4 3-4.6 3-4.6s.3 2.8 1 4.4C42 3.4 52 1.8 63 5c-5 2.2-7.5 6-7.8 11-3-3-7-3-10 .3-2-3-6-3.4-8.4-.4-.9-2-2.6-3.2-4.8-3.2s-3.9 1.2-4.8 3.2c-2.4-3-6.4-2.6-8.4.4-3-3.3-7-3.3-10-.3C8.5 11 6 7.2 1 5c11-3.2 21-1.6 27 3.8.7-1.6 1-4.4 1-4.4s1.4 1.2 3 4.6z"/></symbol>
-    <symbol id="medal-skull" viewBox="0 0 44 44">
-      <circle cx="22" cy="22" r="20" fill="url(#gBronze)" stroke="#120a04" stroke-width="1.4"/>
-      <circle cx="22" cy="22" r="15.5" fill="url(#gBronzeIn)" stroke="#c99a5a" stroke-width=".8"/>
-      <path d="M22 10.5c-5.6 0-9 3.6-9 8.4 0 3 1.4 5.2 3.4 6.4v3.2c0 .8.6 1.4 1.4 1.4h1v-2h1.6v2h3.2v-2h1.6v2h1c.8 0 1.4-.6 1.4-1.4v-3.2c2-1.2 3.4-3.4 3.4-6.4 0-4.8-3.4-8.4-9-8.4z" fill="url(#gBronze)" stroke="#120a04" stroke-width=".7"/>
-      <path d="M16 19a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0zM22.8 19a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0z" fill="#140b04"/>
-      <path d="M22 21.8l-1.4 2.6h2.8z" fill="#140b04"/>
-    </symbol>
-    <symbol id="medal-bat" viewBox="0 0 44 44">
-      <circle cx="22" cy="22" r="20" fill="url(#gBronze)" stroke="#120a04" stroke-width="1.4"/>
-      <circle cx="22" cy="22" r="15.5" fill="url(#gBronzeIn)" stroke="#c99a5a" stroke-width=".8"/>
-      <path transform="translate(9 15) scale(.41)" d="M32 9c1.6-3.4 3-4.6 3-4.6s.3 2.8 1 4.4C42 3.4 52 1.8 63 5c-5 2.2-7.5 6-7.8 11-3-3-7-3-10 .3-2-3-6-3.4-8.4-.4-.9-2-2.6-3.2-4.8-3.2s-3.9 1.2-4.8 3.2c-2.4-3-6.4-2.6-8.4.4-3-3.3-7-3.3-10-.3C8.5 11 6 7.2 1 5c11-3.2 21-1.6 27 3.8.7-1.6 1-4.4 1-4.4s1.4 1.2 3 4.6z" fill="url(#gBronze)" stroke="#120a04" stroke-width="1.2"/>
-    </symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
-    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM16.5 5H19v14h-2.5z" fill="currentColor"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.6 6.9 7.4.4-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 21V11.5L12 3l8.5 8.5V21h-6v-5.5a2.5 2.5 0 0 0-5 0V21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 3V1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="16" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.7"/></symbol>
-    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="1.4"/></symbol>
-    <symbol id="i-pumpkin" viewBox="0 0 24 24"><path d="M12 7c-5 0-8 3-8 7s3 6 8 6 8-2 8-6-3-7-8-7zM12 7V4l2-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20.5h7M12 16.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-  </defs>
-</svg>
-
-<!-- ============================ ATMOSPHERE ============================ -->
-<div class="street" aria-hidden="true">
-  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-    <defs>
-      <radialGradient id="stWin"><stop offset="0" stop-color="#ffd28a"/><stop offset=".6" stop-color="#ff9a3a"/><stop offset="1" stop-color="#7a3a08"/></radialGradient>
-      <linearGradient id="stRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14141c"/><stop offset="1" stop-color="#050508"/></linearGradient>
-      <filter id="stBlur"><feGaussianBlur stdDeviation="6"/></filter>
-    </defs>
-    <g fill="#141624"><path d="M560 560V420l20-60 20 60v140zM640 560V380l14-90 14 90v180zM900 560V400l22-80 22 80v160zM980 560V440h60v120z"/><rect x="520" y="470" width="560" height="90"/></g>
-    <g fill="#0b0c14"><path d="M0 900V300l80-90 80 90v40h40V250l70-110 70 110v650z"/><path d="M340 900V360l60-80 60 80v540z"/><path d="M440 900V430l40-50 40 50v470z"/><path d="M1600 900V280l-90-100-90 100v60h-40V230l-70-120-70 120v670z"/><path d="M1180 900V380l-50-70-50 70v520z"/></g>
-    <g fill="url(#stWin)" opacity=".85"><rect x="50" y="360" width="22" height="34" rx="11"/><rect x="100" y="360" width="22" height="34" rx="11"/><rect x="250" y="300" width="20" height="30" rx="10"/><rect x="380" y="430" width="18" height="28" rx="9"/><rect x="1490" y="340" width="24" height="36" rx="12"/><rect x="1320" y="290" width="20" height="30" rx="10"/><rect x="1110" y="420" width="18" height="28" rx="9"/></g>
-    <path d="M0 900L700 600h200l700 300z" fill="url(#stRoad)"/>
-    <g fill="#07070b"><rect x="476" y="430" width="8" height="380"/><path d="M462 430h36l-6-34h-24z"/><rect x="1116" y="430" width="8" height="380"/><path d="M1102 430h36l-6-34h-24z"/></g>
-    <g fill="#ffcf7a" opacity=".9"><path d="M468 426h24l-4-26h-16z"/><path d="M1108 426h24l-4-26h-16z"/></g>
-    <circle cx="480" cy="412" r="60" fill="#ffb347" opacity=".25" filter="url(#stBlur)"/><circle cx="1120" cy="412" r="60" fill="#ffb347" opacity=".25" filter="url(#stBlur)"/>
-  </svg>
-  <canvas id="streetFog"></canvas>
+<body id="top" data-edition="../festo_halloween_mobile.html">
+<div id="app">
+  <noscript><div class="plain"><h1>Halloween Hollow</h1><p><a href="../Spooky%20Reads/spookyreads.html">Spooky Reads</a> · <a href="../Halloween%20Movie%20List/HalloweenMovie.html">Cinema</a> · <a href="../ActivityWheel/ActivityWheel.html">Spin Wheel</a> · <a href="../Pumpkin%20Carving%20Game/pumpkincarvinggame.html">Pumpkin Studio</a> · <a href="../Spectral%20Map/spectralmap.html">Spectral Map</a> · <a href="../Halloween%20Store/halloweenstore.html">Coven Shop</a> · <a href="../Halloween%20Music/halloweenmusic.html">Sound Vault</a> · <a href="../Weather/Weather.html">Moon &amp; Mist</a> · <a href="../Countdown/Countdown.html">Halloween Countdown</a> · <a href="../../index.html?choose=1">All seasons</a></p></div></noscript>
 </div>
-<div class="grain-veil" aria-hidden="true"></div>
-<div class="iron" aria-hidden="true">
-  <div class="rail"></div>
-  <div class="vine l"></div><div class="vine r"></div>
-  <svg class="medal tl"><use href="#medal-bat"/></svg><svg class="medal tr"><use href="#medal-bat"/></svg>
-  <svg class="medal bl"><use href="#medal-skull"/></svg><svg class="medal br"><use href="#medal-skull"/></svg>
-</div>
-<canvas id="embers" aria-hidden="true"></canvas>
-
-<!-- ============================ PAGE ============================ -->
-<div class="page">
-  <svg class="arch in" style="--d:.02s" viewBox="0 0 390 96" aria-hidden="true">
-    <g fill="none" stroke="url(#ironStroke)" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M30 22 Q 110 12 172 20 M218 20 Q 280 12 360 22" stroke-width="3.4"/>
-      <path d="M40 30 Q 110 22 168 30 M222 30 Q 280 22 350 30" stroke-width="1.6"/>
-      <path d="M62 22 c-1 -10 12 -12 13 -4 c1 6 -7 7 -7 2 M98 18 c0 -10 13 -11 13 -3 c0 6 -8 6 -7 1 M134 17 c1 -9 13 -9 12 -1 c-1 5 -8 5 -7 0" stroke-width="1.8"/>
-      <path d="M328 22 c1 -10 -12 -12 -13 -4 c-1 6 7 7 7 2 M292 18 c0 -10 -13 -11 -13 -3 c0 6 8 6 7 1 M256 17 c-1 -9 -13 -9 -12 -1 c1 5 8 5 7 0" stroke-width="1.8"/>
-      <path d="M46 30 c-2 8 6 12 10 8 M84 26 c-2 9 7 12 10 7 M344 30 c2 8 -6 12 -10 8 M306 26 c2 9 -7 12 -10 7" stroke-width="1.3"/>
-      <path d="M30 22 Q 14 24 12 44 M360 22 Q 376 24 378 44" stroke-width="3"/>
-      <path d="M12 44 c-6 4 -4 12 3 11 M378 44 c6 4 4 12 -3 11" stroke-width="1.8"/>
-    </g>
-    <g fill="url(#ironStroke)"><path d="M80 15 l3 -10 l3 10z M116 12 l3 -9 l3 9z M150 14 l3 -9 l3 9z M234 14 l3 -9 l3 9z M268 12 l3 -9 l3 9z M304 15 l3 -10 l3 10z"/></g>
-    <g fill="#6b3a18"><path d="M52 33 c4 -5 10 -4 11 1 c-5 3 -9 3 -11 -1z"/><path d="M338 33 c-4 -5 -10 -4 -11 1 c5 3 9 3 11 -1z"/></g>
-    <g fill="#8a4e1c"><path d="M120 26 c3 -6 9 -6 11 -2 c-4 4 -8 5 -11 2z"/><path d="M270 26 c-3 -6 -9 -6 -11 -2 c4 4 8 5 11 2z"/></g>
-    <use href="#medal-bat" x="175" y="2" width="40" height="40"/>
-  </svg>
-
-  <header class="hdr">
-    <a class="hbtn in" style="--d:.1s" id="toSeasons" href="../../index.html?choose=1" aria-label="All seasons" title="All seasons"><svg><use href="#i-back"/></svg></a>
-    <div class="brand in" style="--d:.15s">
-      <svg class="bat l" viewBox="0 0 64 32" aria-hidden="true"><use href="#bat"/></svg>
-      <h1 class="wordmark">Festo</h1>
-      <span class="edition" aria-hidden="true">Halloween Hollow</span>
-      <svg class="bat r" viewBox="0 0 64 32" aria-hidden="true"><use href="#bat" transform="matrix(-1 0 0 1 64 0)"/></svg>
-    </div>
-    <button class="hbtn in" style="--d:.1s" id="openLauncher" aria-label="All Halloween pages" aria-haspopup="dialog"><svg><use href="#i-grid"/></svg></button>
-  </header>
-
-  <nav class="hnav in" style="--d:.25s" aria-label="Halloween pages">
-    <a href="../Spooky%20Reads/spookyreads.html">Reads</a>
-    <a href="../Halloween%20Movie%20List/HalloweenMovie.html">Cinema</a>
-    <a href="../ActivityWheel/ActivityWheel.html">Wheel</a>
-    <a href="../Pumpkin%20Carving%20Game/pumpkincarvinggame.html">Carving</a>
-    <a href="../Spectral%20Map/spectralmap.html">Map</a>
-    <a href="../Halloween%20Store/halloweenstore.html">Shop</a>
-    <a href="../Halloween%20Music/halloweenmusic.html">Music</a>
-    <a href="../Weather/Weather.html">Weather</a>
-  </nav>
-
-  <div class="plaque in" style="--d:.3s" role="timer" aria-label="Countdown to Halloween" id="plaque">
-    <i class="rivet"></i><i class="rivet"></i><i class="rivet"></i><i class="rivet"></i>
-    <div class="emboss"><div class="lbl">All Hallows' Eve</div><div class="ttl" id="cdTitle">UNTIL HALLOWEEN</div></div>
-    <div class="cd-row">
-      <div class="cd"><b id="cdD">--</b><span id="cdDl">DAYS</span></div>
-      <div class="cd sub"><b id="cdH">--</b><span>HRS</span></div>
-      <div class="cd sub"><b id="cdM">--</b><span>MIN</span></div>
-    </div>
-  </div>
-
-  <main class="realm" id="realm" tabindex="-1">
-    <div class="rule rv"><h2>The Grimoire Shelf &amp; Midnight Cinema</h2></div>
-
-    <section class="gc c-shelf rv" data-frame aria-labelledby="shelfT">
-      <div class="gc-row">
-        <div><h2 class="gc-title" id="shelfT">Spooky Reads</h2><p class="gc-sub"><span data-count="books">500</span> gothic, horror &amp; haunted tales. Pull a tome from the shelf.</p></div>
-        <a class="go" href="../Spooky%20Reads/spookyreads.html">Library <svg><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="library"><div class="books" id="books" role="list" aria-label="Featured books"></div><div class="shelf-plank"></div></div>
-      <div class="shelf-note" aria-live="polite">
-        <div><div class="t" id="noteT">Dracula</div><div class="a" id="noteA">Bram Stoker · 1897</div></div>
-        <a class="pill" id="noteOpen" href="../Spooky%20Reads/spookyreads.html">Find in library</a>
-        <p class="b" id="noteB"></p>
-      </div>
-    </section>
-
-    <section class="gc marquee c-cinema rv" data-frame aria-labelledby="cineT">
-      <div class="mq-head"><div class="bulbs t"></div><span class="board">Now Showing</span><div class="bulbs b"></div></div>
-      <div class="reel"><div class="sprockets t"></div><div class="strip" id="strip"></div><div class="sprockets b"></div><div class="grain-anim"></div></div>
-      <div class="mq-foot">
-        <div><h2 class="gc-title" id="cineT">Midnight Cinema</h2><p class="gc-sub"><span data-count="films">601</span> films sorted by fear level</p></div>
-        <a class="pill ghost" href="../Halloween%20Movie%20List/HalloweenMovie.html">Box office</a>
-      </div>
-    </section>
-
-    <div class="rule rv"><h2>Interactive Stalls</h2></div>
-
-    <section class="gc c-sound rv" data-frame aria-label="The Sound Vault">
-      <div class="cabinet" id="cab">
-        <div class="cab-row">
-          <div class="grille"><svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="qf" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 2a4 4 0 0 1 0 8 4 4 0 0 1 0-8zM10 10a4 4 0 0 1 0 8 4 4 0 0 1 0-8zM2 10a4 4 0 0 1 8 0 4 4 0 0 1-8 0zM10 10a4 4 0 0 1 8 0 4 4 0 0 1-8 0z" fill="none" stroke="#c99a52" stroke-width=".9"/><circle cx="10" cy="10" r="1.2" fill="#e8c27a"/></pattern></defs><rect width="200" height="110" fill="url(#qf)"/><g fill="none" stroke="#e8c27a" stroke-width="1.4" opacity=".7"><path d="M100 4 c-34 22 -34 80 0 102 c34 -22 34 -80 0 -102z"/><path d="M100 24 c-18 14 -18 48 0 62 c18 -14 18 -48 0 -62z"/></g><circle cx="100" cy="55" r="8" fill="url(#gBronze)" stroke="#2a1806"/></svg></div>
-          <div class="tubes"><i class="tube"></i><i class="tube g"></i><i class="tube"></i><i class="tube g"></i></div>
-        </div>
-        <div class="dial" aria-hidden="true"><div class="ticks"></div><div class="names"><span>GRAVEYARD</span><span>ORGAN</span><span>THEREMIN</span><span>MUSIC BOX</span></div><div class="needle" id="needle" style="left:12%"></div></div>
-        <div class="scope"><canvas id="scope"></canvas></div>
-      </div>
-      <div class="controls">
-        <button class="knob big" id="sPlay" aria-label="Play the haunted radio"><svg id="sPlayIco"><use href="#i-play"/></svg></button>
-        <button class="knob" id="sNext" aria-label="Next station"><svg><use href="#i-next"/></svg></button>
-        <div class="station" aria-live="polite"><small id="sNum">STATION I</small><b id="sName">Graveyard Drone</b></div>
-        <a class="go" href="../Halloween%20Music/halloweenmusic.html">Playlists <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </section>
-
-    <a class="gc c-pump rv" data-frame href="../Pumpkin%20Carving%20Game/pumpkincarvinggame.html" aria-labelledby="pumpT">
-      <span class="stall-art">
-        <svg class="pk" viewBox="0 0 200 170" width="160" height="136" aria-hidden="true">
-          <defs>
-            <linearGradient id="pkLobe" x1="0" x2="1"><stop offset="0" stop-color="#6e2304"/><stop offset=".28" stop-color="#d9620f"/><stop offset=".52" stop-color="#ff9a42"/><stop offset=".74" stop-color="#d45a0c"/><stop offset="1" stop-color="#5e1d03"/></linearGradient>
-            <linearGradient id="pkLobeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
-            <radialGradient id="pkGlow" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd35c"/><stop offset=".75" stop-color="#ff8418"/><stop offset="1" stop-color="#c2360a"/></radialGradient>
-            <radialGradient id="pkBleed" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".75"/><stop offset=".55" stop-color="#e2380c" stop-opacity=".35"/><stop offset="1" stop-color="#e2380c" stop-opacity="0"/></radialGradient>
-            <linearGradient id="pkRind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a6"/><stop offset=".5" stop-color="#f3a04a"/><stop offset="1" stop-color="#b9500e"/></linearGradient>
-            <linearGradient id="pkStem" x1="0" x2="1"><stop offset="0" stop-color="#2e2410"/><stop offset=".45" stop-color="#7d6a34"/><stop offset=".7" stop-color="#5a4a20"/><stop offset="1" stop-color="#21190a"/></linearGradient>
-            <filter id="pkSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-            <clipPath id="pkBody"><ellipse cx="100" cy="102" rx="90" ry="64"/></clipPath>
-            <path id="cutL" d="M60 80 L70 64 L73 68 L76 63 L86 83 L79 81 L72 86 L66 82z"/>
-            <path id="cutR" d="M140 80 L130 64 L127 68 L124 63 L114 83 L121 81 L128 86 L134 82z"/>
-            <path id="cutN" d="M95 101 L100 90 L106 101 L100 98z"/>
-            <path id="cutM" d="M56 110 Q 100 146 144 110 L 138 123 L 130 116 L 122 128 L 114 120 L 105 132 L 96 121 L 87 131 L 79 119 L 70 126 L 64 116z"/>
-          </defs>
-          <ellipse cx="100" cy="164" rx="70" ry="6" fill="#000" opacity=".6"/>
-          <ellipse cx="100" cy="104" rx="98" ry="70" fill="#ff7a1a" opacity=".25" filter="url(#pkSoft)" class="pk-flicker"/>
-          <ellipse cx="44" cy="104" rx="36" ry="54" fill="url(#pkLobe)"/>
-          <ellipse cx="156" cy="104" rx="36" ry="54" fill="url(#pkLobe)"/>
-          <ellipse cx="70" cy="102" rx="36" ry="61" fill="url(#pkLobe)" stroke="#5a1c03" stroke-opacity=".5"/>
-          <ellipse cx="130" cy="102" rx="36" ry="61" fill="url(#pkLobe)" stroke="#5a1c03" stroke-opacity=".5"/>
-          <ellipse cx="100" cy="101" rx="32" ry="64" fill="url(#pkLobe)" stroke="#5a1c03" stroke-opacity=".55"/>
-          <ellipse cx="100" cy="102" rx="90" ry="64" fill="url(#pkLobeV)"/>
-          <g clip-path="url(#pkBody)"><ellipse cx="100" cy="108" rx="80" ry="54" fill="url(#pkBleed)" class="pk-flicker" style="mix-blend-mode:screen"/></g>
-          <g class="pk-flicker"><g fill="#ff9a2a" filter="url(#pkSoft)" opacity=".85"><use href="#cutL"/><use href="#cutR"/><use href="#cutN"/><use href="#cutM"/></g></g>
-          <g fill="url(#pkRind)" stroke="url(#pkRind)" stroke-width="3.5" stroke-linejoin="round"><use href="#cutL"/><use href="#cutR"/><use href="#cutN"/><use href="#cutM"/></g>
-          <g fill="url(#pkGlow)" class="pk-flicker" transform="translate(1.2 1.8)"><use href="#cutL"/><use href="#cutR"/><use href="#cutN"/><use href="#cutM"/></g>
-          <path d="M95 44 C 91 34 93 24 88 15 C 86 9 92 4 99 8 C 103 11 101 20 105 28 C 107 34 106 40 104 45 Z" fill="url(#pkStem)"/>
-          <path d="M92 18 c3 8 2 16 5 24 M99 10 c2 10 0 20 3 32" stroke="#1a1206" stroke-width=".9" fill="none" opacity=".7"/>
-          <path d="M100 13 C 112 2 128 7 125 18 C 123 25 115 23 117 18 C 118 15 121 16 120 18" stroke="#4e5a22" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span><h2 class="gc-title" id="pumpT">Pumpkin Carver</h2><span class="gc-sub" style="display:block">Carve, stencil and save</span></span>
-    </a>
-
-    <a class="gc c-wheel rv" data-frame href="../ActivityWheel/ActivityWheel.html" aria-labelledby="wheelT">
-      <span class="stall-art"><canvas class="wheel-mini" id="wheel" width="312" height="312"></canvas></span>
-      <span><h2 class="gc-title" id="wheelT">Fortune Wheel</h2><span class="gc-sub" style="display:block">Spin for tonight's plan</span></span>
-    </a>
-
-    <a class="gc c-radar rv" data-frame href="../Spectral%20Map/spectralmap.html" id="radarCard" aria-labelledby="radarT">
-      <span class="radar-row">
-        <span class="radar-mini" aria-hidden="true"><i style="left:66%;top:30%"></i><i style="left:28%;top:62%;animation-delay:-1.6s"></i><i style="left:58%;top:72%;animation-delay:-2.4s"></i></span>
-        <span>
-          <h2 class="gc-title" id="radarT">Spectral Map</h2>
-          <span class="gc-sub" style="display:block">Haunts, graveyards &amp; ghost tours near <span id="radarPlace">Salem, MA</span></span>
-          <span class="chips"><span class="chip" id="radarCount">Sweeping…</span><span class="chip" id="radarNear" hidden></span></span>
-        </span>
-      </span>
-      <span class="go">Open the map <svg><use href="#i-arrow"/></svg></span>
-    </a>
-
-    <a class="gc c-shop rv" data-frame href="../Halloween%20Store/halloweenstore.html" aria-labelledby="shopT">
-      <span class="gc-row"><span><h2 class="gc-title" id="shopT">Coven Shop</h2><span class="gc-sub" style="display:block">Costumes, decor, crafts &amp; treats</span></span></span>
-      <span class="vials" aria-hidden="true">
-        <span class="vial"><svg viewBox="0 0 30 40"><path d="M11 2h8v8c6 2 9 7 9 13 0 9-6 15-13 15S2 32 2 23c0-6 3-11 9-13z" fill="rgba(200,220,255,.08)" stroke="rgba(230,240,255,.5)"/><path d="M3 24c4-2 8 2 12 0s8-2 12 0c0 8-5 13-12 13S3 32 3 24z" fill="#9d4edd"/><rect x="10" y="0" width="10" height="4" rx="1" fill="#9a6a3a"/></svg><span><b>Costumes</b><span>Capes, masks, wigs</span></span></span>
-        <span class="vial"><svg viewBox="0 0 30 40"><path d="M12 2h6v10l9 22c1 3-1 5-3 5H6c-2 0-4-2-3-5l9-22z" fill="rgba(200,220,255,.08)" stroke="rgba(230,240,255,.5)"/><path d="M6 26h18l3 8c1 3-1 5-3 5H6c-2 0-4-2-3-5z" fill="#ff8c33"/><rect x="11" y="0" width="8" height="4" rx="1" fill="#9a6a3a"/></svg><span><b>Decor</b><span>Indoor &amp; outdoor</span></span></span>
-        <span class="vial"><svg viewBox="0 0 30 40"><path d="M10 2h10v6l5 4v24c0 2-1 3-3 3H8c-2 0-3-1-3-3V12l5-4z" fill="rgba(200,220,255,.08)" stroke="rgba(230,240,255,.5)"/><path d="M5.5 22h19v14c0 2-1 3-3 3H8.5c-2 0-3-1-3-3z" fill="#2ee6d6"/><rect x="9" y="0" width="12" height="4" rx="1" fill="#9a6a3a"/></svg><span><b>Crafts</b><span>Kits &amp; carving tools</span></span></span>
-        <span class="vial"><svg viewBox="0 0 30 40"><path d="M12 2h6v7c7 5 10 11 10 17 0 7-6 12-13 12S2 33 2 26c0-6 3-12 10-17z" fill="rgba(200,220,255,.08)" stroke="rgba(230,240,255,.5)"/><path d="M3 26c5-3 9 1 12-1s8-1 12 1c0 6-5 11-12 11S3 32 3 26z" fill="#ff4d6d"/><rect x="11" y="0" width="8" height="4" rx="1" fill="#9a6a3a"/></svg><span><b>Treats</b><span>Candy &amp; bakes</span></span></span>
-      </span>
-      <span class="go">Browse the shop <svg><use href="#i-arrow"/></svg></span>
-    </a>
-
-    <a class="gc weather c-weather rv" data-frame href="../Weather/Weather.html" aria-labelledby="moonT">
-      <span class="moonstage"><canvas id="moon"></canvas><span class="phase"><small>TONIGHT'S MOON</small><b id="moonT">Moon phase</b></span></span>
-      <span class="telemetry"><span style="display:block"><small>LIT</small><b id="moonLit">--%</b></span><span style="display:block"><small>OCT 31</small><b id="moonHw">--</b></span><span style="display:block"><small>FORECAST</small><b>Moon &amp; Mist</b></span></span>
-    </a>
-
-    <div class="scroll c-lore rv" id="lore" role="button" tabindex="0" aria-label="Halloween lore. Activate for another fact">
-      <svg class="raven" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><linearGradient id="rvBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2e3a"/><stop offset=".5" stop-color="#0d0f15"/><stop offset="1" stop-color="#040508"/></linearGradient></defs>
-        <path d="M60 92 C 74 80 84 70 96 70 C 86 76 82 84 78 92z" fill="#07080c"/>
-        <path d="M36 30 C 30 44 34 66 52 80 C 62 88 72 88 80 84 C 74 72 70 56 62 42 C 56 32 46 24 36 30z" fill="url(#rvBody)"/>
-        <path d="M48 46 C 58 50 66 62 72 78 C 62 74 54 66 48 46z" fill="#1c2130" stroke="#2e3546" stroke-width=".8"/>
-        <path d="M44 40 c6 4 10 10 12 18 M50 44 c5 6 8 12 9 20 M42 50 c4 6 9 12 14 16" stroke="#323a4e" stroke-width=".9" fill="none"/>
-        <path d="M38 12 C 28 12 24 22 28 30 C 32 36 40 36 44 30 C 47 26 46 16 38 12z" fill="url(#rvBody)"/>
-        <path d="M28 20 L 12 24 L 27 26z" fill="#1a1c22" stroke="#3a3f4a" stroke-width=".6"/>
-        <g class="eye"><circle cx="34" cy="19" r="2.6" fill="#ffb347"/><circle cx="34.4" cy="19" r="1.2" fill="#140802"/></g>
-        <path d="M50 82 l-2 12 M56 84 l1 11 M46 94 l8 0 M52 95 l8 -1" stroke="#c48a2a" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <div class="roll"></div>
-      <div class="sheet">
-        <div class="lore-h"><span class="seal"><svg><use href="#i-star"/></svg></span><b>Crypt Lore of the Day</b></div>
-        <p class="lore-q" id="loreQ">Halloween's origins date back over 2,000 years to the ancient Celtic festival of Samhain.</p>
-        <div class="lore-hint"><span>TAP TO UNROLL MORE</span><span id="loreN"></span></div>
-      </div>
-      <div class="roll" style="margin-top:-2px"></div>
-    </div>
-    <div class="rule rv"><h2>The Wallpaper Vault</h2></div>
-
-    <section class="gc c-walls rv" data-frame aria-labelledby="wallT">
-      <div class="walls-head">
-        <div><h2 class="gc-title gilt" id="wallT">The Wallpaper Vault</h2><p class="gc-sub">Summon eerie twilight scenes for your mobile lockscreen or desktop.</p></div>
-        <div class="seg" role="radiogroup" aria-label="Wallpaper size">
-          <button type="button" role="radio" aria-checked="true" data-dev="phone"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Phone<small>9:16 · 1080×1920</small></span></button>
-          <button type="button" role="radio" aria-checked="false" data-dev="desktop"><svg aria-hidden="true"><use href="#i-desktop"/></svg><span>Desktop<small>16:9 · 1920×1080</small></span></button>
-        </div>
-      </div>
-      <div class="walls" id="walls" data-device="phone"></div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <b>Festo</b>
-    <span>Posters via Wikipedia · Map © OpenStreetMap contributors</span>
-    <a href="../festo_halloween_mobile.html">Halloween Edition app</a>
-  </footer>
-</div>
-
-<!-- ============================ DOCK + LAUNCHER ============================ -->
-<nav class="dock" aria-label="Main">
-  <a class="tab on" href="HalloweenLanding.html" aria-current="page"><svg><use href="#i-home"/></svg>Home</a>
-  <a class="tab" href="../Spectral%20Map/spectralmap.html"><svg><use href="#i-map"/></svg>Map</a>
-  <a class="tab" href="../Halloween%20Store/halloweenstore.html"><svg><use href="#i-bag"/></svg>Shop</a>
-  <a class="tab" href="../Halloween%20Music/halloweenmusic.html"><svg><use href="#i-music"/></svg>Music</a>
-  <button class="tab" id="dockMore" aria-haspopup="dialog"><svg><use href="#i-grid"/></svg>More</button>
-</nav>
-<div class="sheet-bg" id="sheetBg"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<section class="gc launcher" data-frame id="launcher" role="dialog" aria-modal="true" aria-label="All Halloween pages">
-  <h2>Halloween Hollow</h2>
-  <div class="lgrid">
-    <a href="../Spooky%20Reads/spookyreads.html"><svg><use href="#i-book"/></svg>Reads</a>
-    <a href="../Halloween%20Movie%20List/HalloweenMovie.html"><svg><use href="#i-film"/></svg>Cinema</a>
-    <a href="../ActivityWheel/ActivityWheel.html"><svg><use href="#i-wheel"/></svg>Wheel</a>
-    <a href="../Pumpkin%20Carving%20Game/pumpkincarvinggame.html"><svg><use href="#i-pumpkin"/></svg>Carving</a>
-    <a href="../Spectral%20Map/spectralmap.html"><svg><use href="#i-map"/></svg>Map</a>
-    <a href="../Halloween%20Store/halloweenstore.html"><svg><use href="#i-bag"/></svg>Shop</a>
-    <a href="../Halloween%20Music/halloweenmusic.html"><svg><use href="#i-music"/></svg>Music</a>
-    <a href="../Weather/Weather.html"><svg><use href="#i-moon"/></svg>Weather</a>
-    <a href="../festo_halloween_mobile.html"><svg><use href="#i-phone"/></svg>App edition</a>
-    <a href="../../index.html?choose=1" id="launcherSeasons"><svg><use href="#i-compass"/></svg>All seasons</a>
-  </div>
-</section>
-
 <script src="../../shared/festo-core.js"></script>
 <script src="../../shared/seasons/index.js"></script>
 <script src="../../shared/engines/covers.js"></script>
 <script src="../Spectral%20Map/map-data.js"></script>
+<script src="../ActivityWheel/wheel-data.js"></script>
 <script src="../../shared/seasons/halloween.facts.js"></script>
+<script src="../../shared/home/halloween-data.js"></script>
 <script src="../../shared/radio/stations.js?v=1"></script>
 <script src="../../shared/radio/radio.js?v=1"></script>
-<script src="HalloweenLanding.js?v=gothic6"></script>
+<script src="../../shared/home/summer-art.js?v=3"></script>
+<script src="../../shared/summer/frame.js?v=3"></script>
+<script src="../../shared/halloween/art.js?v=1"></script>
+<script src="../../shared/halloween/hallow.js?v=1"></script>
+<script src="ApothecaryHome.js"></script>
 </body>
 </html>

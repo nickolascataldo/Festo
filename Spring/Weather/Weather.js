@@ -1,12 +1,40 @@
-Festo.dom.ready(function () {
-  var main = Festo.shell.mount({ season: 'spring', module: 'weather', subtitle: "Pollen, air and rain" });
-  Festo.guard('the weather page', function () {
-    FestoWeather.mount(main, {
-      season: 'spring',
-      title: "Pollen & Rain Weather",
-      eyebrow: "Fresh air, fewer sneezes",
-      sub: "Pollen guidance, air quality, UV and rain chances for your spring plans.",
-      widgets: ["now","pollen","air","uv","rain","temp","hourly","daily","sun"]
-    });
-  });
-});
+/* Rain or Shine: one plain answer about the umbrella, then the best hour to be outside, pollen, garden advice and the forecast. Forecast: Open-Meteo. */
+(function () {
+  'use strict';
+  var F = Festo, h = F.dom.h, S = FestoSummer, W = FestoWeather, w = W._pure, A = SpringArt, P = S.page({ module: 'weather', title: 'Do I need an umbrella?', credit: 'Forecast by Open-Meteo.' });
+  var units = F.store.get('festo_units', 'imperial'), loc;
+  function imp() { return units === 'imperial'; } function deg(v) { return Math.round(v) + '\u00b0'; } function toF(v) { return imp() ? v : v * 1.8 + 32; } function mph(v) { return imp() ? v : v / 1.609; }
+  function sky(code, day) { var sn = code >= 71 && code <= 77 || code === 85 || code === 86; return '<span class="sky-i" aria-hidden="true">' + (code <= 1 ? day === 0 ? MOON : A('sun') : code <= 48 ? (code === 2 && day !== 0 ? '<i>' + A('sun') + '</i>' : '') + A('cloud') : sn ? A('cloud') + '<em>\u2744</em>' : A('raincloud')) + '</span>'; }
+  var MOON = '<svg class="pa" viewBox="0 0 100 100"><path d="M62 12A40 40 0 1 0 90 66 32 32 0 0 1 62 12z" fill="#ffd86b"/></svg>';
+  var box = h('input', { type: 'search', placeholder: 'Your city', 'aria-label': 'Change city', autocomplete: 'off' }), towns = h('div', { class: 'hits', hidden: true }), find = h('div', { class: 'search wx-find' }, S.raw('span', { class: 'search-i' }, S.line('find')), box, towns);
+  var unit = h('div', { class: 'seg', role: 'group', 'aria-label': 'Units' }, [['imperial', '\u00b0F'], ['metric', '\u00b0C']].map(function (x) { return h('button', { type: 'button', 'aria-label': x[0] === 'imperial' ? 'Fahrenheit' : 'Celsius', 'aria-pressed': String(units === x[0]), onclick: function (e) { units = x[0]; F.store.set('festo_units', units); [].forEach.call(unit.children, function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); load(); } }, x[1]); }));
+  var me = S.raw('button', { class: 'btn alt', type: 'button', onclick: function () { F.geo.get({ ask: true, season: 'spring' }).then(function (l) { if (l.source !== 'device') { S.toast('Your browser didn\u2019t share a location. Type your city instead.'); return; } loc = l; load(); }); } }, S.line('here') + '<span>Near me</span>');
+  box.addEventListener('input', F.dom.debounce(function () { var q = box.value.trim(); towns.hidden = true; if (q.length < 2) return; F.geo.search(q).then(function (l) { if (box.value.trim() !== q) return; towns.textContent = ''; l.slice(0, 5).forEach(function (x) { towns.appendChild(h('button', { type: 'button', onclick: function () { box.value = ''; towns.hidden = true; F.geo.save(x); loc = Object.assign({ source: 'saved' }, x); load(); } }, x.label)); }); towns.hidden = !towns.children.length; }, function () {}); }, 260));
+  find.addEventListener('focusout', function (e) { if (!find.contains(e.relatedTarget)) towns.hidden = true; });
+  var out = h('div', { class: 'wx', 'aria-live': 'polite' }, h('p', { class: 'wx-wait' }, 'Looking outside\u2026')); P.main.classList.add('wrap'); P.main.appendChild(h('div', { class: 'wx-bar' }, find, me, unit)); P.main.appendChild(out);
+
+  /* how good an hour is to be outside, 0 to 100 */
+  function nice(x) { var f = toF(x.temp); return Math.round(Math.max(0, 100 - (x.pop || 0) * .9 - Math.abs(f - 68) * 1.6 - Math.max(0, mph(x.wind || 0) - 8) * 2)); }
+  function draw(m, stale) {
+    out.textContent = ''; var n = m.now, d = m.daily[0], wk = m.daily, hr = m.hourly, key = n.time.slice(0, 10), rest = hr.filter(function (x) { return x.t.slice(0, 10) === key; }), wet = rest.filter(function (x) { return x.pop >= 40; }), peak = Math.max.apply(null, rest.map(function (x) { return x.pop || 0; }).concat(0)), lo = Math.min.apply(null, wk.map(function (x) { return x.tmin; })), hi = Math.max.apply(null, wk.map(function (x) { return x.tmax; })), feels = toF(n.feels), where = loc.source === 'device' ? 'where you are' : 'in ' + loc.label, freeze = toF(rest.concat(hr.slice(0, 18)).reduce(function (a, x) { return Math.min(a, x.temp); }, 99)) <= 34;
+    var first = wet[0], snow = first && (first.code >= 71 && first.code <= 77 || first.code === 85 || first.code === 86), H = snow ? ['Boots, not umbrella', 'Snow looks likely from around ' + S.hour(first.t) + '.', 'boots'] : peak >= 60 ? ['Yes, take it', 'Rain is likely from around ' + S.hour(first.t) + ', at ' + peak + '%.', 'umbrella'] : peak >= 30 ? ['Take it just in case', 'There\u2019s a ' + peak + '% chance of rain later.', 'umbrella'] : ['No, leave it', peak ? 'Rain tops out at a ' + peak + '% chance today.' : 'No rain in the rest of today\u2019s forecast.', 'sun'];
+    var lit = hr.slice(0, 30).filter(function (x) { return x.isDay; }), dd = lit[0] && lit[0].t.slice(0, 10), best = lit.filter(function (x) { return x.t.slice(0, 10) === dd; }).map(function (x) { return { x: x, s: nice(x) }; }).sort(function (a, b) { return b.s - a.s; })[0], month = F.now().getMonth(), pol = w.pollenGuidance(month, loc.lat < 0);
+    function quick(ic, k, a, s) { return S.raw('li', null, ic + '<span><small>' + k + '</small><b>' + F.dom.esc(a) + '</b><em>' + F.dom.esc(s) + '</em></span>'); } function art(x) { return '<span class="sky-i">' + A(x) + '</span>'; }
+    var tips = [freeze ? ['tulip', 'Cover the seedlings', 'Frost is possible overnight. Bring pots in or throw a sheet over them.'] : peak >= 50 ? ['can', 'Skip the watering', 'The rain should do it for you.'] : ['can', 'Check the pots', 'Little rain today. If the soil\u2019s dry an inch down, water.'], mph(n.wind) >= 8 && mph(n.wind) <= 24 && peak < 40 ? ['kite', 'Kite weather', Math.round(n.wind) + (imp() ? ' mph' : ' km/h') + ' is enough to get one up.'] : ['boots', peak >= 40 ? 'Wear the boots' : 'Any shoes will do', peak >= 40 ? 'Grass and trails will be wet.' : 'Paths should be fairly dry if it hasn\u2019t rained lately.'], ['basket', feels >= 58 && peak < 30 ? 'Picnic weather' : 'Not a picnic day', feels >= 58 && peak < 30 ? 'It feels like ' + deg(n.feels) + '. Take a blanket.' : feels < 58 ? 'It feels like ' + deg(n.feels) + '. Soup instead.' : 'Too much chance of rain.']];
+    [stale ? h('p', { class: 'wx-stale' }, 'You\u2019re seeing the last forecast we loaded. Reconnect for a fresh one.') : null,
+      h('section', { class: 'um' + (peak >= 30 ? ' is-wet' : '') }, S.raw('div', { class: 'um-a', 'aria-hidden': 'true' }, A(H[2])), h('div', null, h('p', { class: 'um-k' }, 'Today ' + where), h('h2', null, H[0]), h('p', null, H[1]), h('a', { class: 'btn', href: peak >= 40 ? S.href('movies') : S.href('map') }, peak >= 40 ? 'Pick a rainy-day film' : 'Find somewhere to go'))),
+      h('ul', { class: 'wx-quick' }, quick(sky(n.code, n.isDay), 'Now', deg(n.temp), w.wmo(n.code, n.isDay).text + ', feels like ' + deg(n.feels)), quick(art('sun'), 'Sunset', S.clock(d.sunset), 'Up at ' + S.clock(d.sunrise)), quick(art('kite'), 'Wind', Math.round(n.wind) + (imp() ? ' mph' : ' km/h'), w.beaufort(mph(n.wind)) + ' from the ' + w.compass(n.windDir)), quick(art('daisy'), 'Pollen', pol.level, pol.season)),
+      h('div', { class: 'wx-two' }, h('section', { class: 'wx-adv' }, h('h2', null, 'Before you head out'), h('ul', null, tips.map(function (a) { return h('li', null, S.raw('span', { class: 'art', 'aria-hidden': 'true' }, A(a[0])), h('p', null, h('b', null, a[1]), a[2])); }))),
+        best ? h('section', { class: 'bh' }, h('h2', null, 'Best hour outside'), h('b', { class: 'wx-big' }, S.hour(best.x.t)), h('p', null, (dd === key ? 'Today' : 'Tomorrow') + ', at ' + deg(best.x.temp) + (best.x.pop >= 10 ? ' with a ' + best.x.pop + '% chance of rain.' : ' and dry.')), h('h3', null, 'Pollen'), h('p', null, pol.detail + ' This is the usual pattern for the month, not a live count.')) : null),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'Next 24 hours'), h('div', { class: 'wx-hours', role: 'list', tabindex: '0', 'aria-label': 'Hourly forecast' }, hr.slice(0, 24).map(function (x, i) { var k = nice(x); return S.raw('div', { role: 'listitem', class: x.isDay ? '' : 'is-dark' }, '<b>' + (i ? S.hour(x.t) : 'Now') + '</b>' + sky(x.code, x.isDay) + '<strong>' + deg(x.temp) + '</strong><small>' + (x.pop >= 10 ? x.pop + '% wet' : 'Dry') + '</small><span class="uvc" style="--c:' + (!x.isDay ? '#dfe3f7' : k >= 70 ? '#b9ecc4' : k >= 40 ? '#fff0b0' : '#ffd0dc') + '">' + (!x.isDay ? 'Night' : k >= 70 ? 'Lovely' : k >= 40 ? 'Fine' : 'Stay in') + '</span>'); }))),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'The week'), h('ul', { class: 'wx-week' }, wk.map(function (x, i) { var span = Math.max(1, hi - lo), l = (x.tmin - lo) / span * 100, r = (hi - x.tmax) / span * 100; return S.raw('li', null, '<b>' + (i ? new Date(x.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' }) : 'Today') + '</b>' + sky(x.code, 1) + '<small>' + (x.pop >= 10 ? x.pop + '% wet' : 'Dry') + '</small><span class="rng"><em>' + deg(x.tmin) + '</em><span><i style="left:' + l + '%;right:' + r + '%"></i></span><em>' + deg(x.tmax) + '</em></span>'); })))
+    ].forEach(function (x) { if (x) out.appendChild(x); });
+  }
+  var job = 0;
+  function load() {
+    var my = ++job; W.load(loc, units).then(function (m) { if (my !== job) return; if (!m.mock) F.store.set('festo_weather_cache_v1', m); draw(m); }).catch(function (e) {
+      if (my !== job) return; if (window.console) console.warn(e); var c = F.store.get('festo_weather_cache_v1', null); if (c && c.hourly && c.units === units && c.loc) { loc = c.loc; draw(c, true); return; }
+      out.textContent = ''; out.appendChild(h('div', { class: 'none-b' }, h('h2', null, 'No forecast right now'), h('p', null, 'Check your connection and try again.'), h('button', { class: 'btn', type: 'button', onclick: load }, 'Try again'))); });
+  }
+  F.geo.get({ season: 'spring' }).then(function (l) { loc = l; load(); });
+})();

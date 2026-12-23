@@ -1,12 +1,76 @@
-Festo.dom.ready(function () {
-  var main = Festo.shell.mount({ season: 'christmas', module: 'weather', subtitle: "Snowfall and light-show conditions" });
-  Festo.guard('the weather page', function () {
-    FestoWeather.mount(main, {
-      season: 'christmas',
-      title: "Snow & Frost Weather",
-      eyebrow: "Winter watch",
-      sub: "Snowfall, wind chill, and how good tonight is for a holiday light tour.",
-      widgets: ["now","snow","lightShow","temp","wind","hourly","daily","moon"]
-    });
-  });
-});
+/* Snow & Frost: the white Christmas dial, a snow globe you can shake, what to wear, and the best hour for a light tour. Forecast: Open-Meteo. */
+(function () {
+  'use strict';
+  var F = Festo, h = F.dom.h, S = FestoSummer, W = FestoWeather, w = W._pure, A = FestoSummerArt, P = S.page({ module: 'weather', line: 'Will it snow, and what do you wear?', art: ['weather'], credit: 'Forecast by Open-Meteo.' });
+  var units = F.store.get('festo_units', 'imperial'), loc, INK = 'stroke="#3a2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"', calm = F.motion.reduced();
+  function imp() { return units === 'imperial'; } function deg(v) { return Math.round(v) + '\u00b0'; } function toF(v) { return imp() ? v : v * 1.8 + 32; } function mph(v) { return imp() ? v : v / 1.609; }
+  /* snow is kept in inches; Open-Meteo gives depth in feet or metres, and fall in inches or centimetres */
+  function deep(v) { return v == null ? 0 : imp() ? v * 12 : v * 39.37; } function fell(v) { return imp() ? (v || 0) : (v || 0) / 2.54; }
+  function amt(i) { var v = imp() ? i : i * 2.54, u = imp() ? ' in' : ' cm'; return v < .05 ? 'None' : (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v)) + u; }
+
+  var MOON = '<path d="M40 8A24 24 0 1 0 56 40 20 20 0 0 1 40 8z" fill="#ffe9a8"/>', SUN = '<circle cx="32" cy="32" r="13" fill="#ffd23f"/><path d="M32 7v5M32 52v5M7 32h5M52 32h5M14 14l4 4M46 46l4 4M50 14l-4 4M18 46l-4 4"/>';
+  function CL(c, x, y) { return '<path transform="translate(' + x + ' ' + y + ')" d="M14 40a10 10 0 0 1 1-20 14 14 0 0 1 27-2 11 11 0 0 1 3 22z" fill="' + c + '"/>'; }
+  function moonArt(f) { var k = Math.cos(2 * Math.PI * f) * 23, wax = f < .5; return '<circle cx="32" cy="32" r="23" fill="#5a7480"/><path stroke="none" d="M32 9A23 23 0 0 ' + (wax ? 1 : 0) + ' 32 55A' + Math.abs(k).toFixed(1) + ' 23 0 0 ' + ((k > 0) === wax ? 0 : 1) + ' 32 9z" fill="#fff1b8"/><circle cx="32" cy="32" r="23"/><path d="M24 22h.1M40 28h.1M29 42h.1" stroke-width="6" opacity=".2"/>'; }
+  function snowy(c) { return (c >= 71 && c <= 77) || c === 85 || c === 86; }
+  function sky(code, day) {
+    var o = day === 0 ? MOON : SUN, s = code <= 1 ? o : code === 2 ? '<g transform="translate(12 -8) scale(.8)">' + o + '</g>' + CL('#fff', 0, 12) : code === 3 ? CL('#dfe9ee', 4, 6) : code <= 48 ? CL('#dfe9ee', 4, -4) + '<path d="M10 46h40M18 55h32"/>' : code >= 95 ? CL('#a9b9c4', 4, -6) + '<path d="M34 34l-9 13h9l-4 12 13-17h-9l5-8z" fill="#ffd23f"/>' : snowy(code) ? CL('#fff', 4, -6) + '<path d="M20 44v10M15 49h10M40 44v10M35 49h10" stroke="#1f86c9"/>' : CL('#c9d9e2', 4, -6) + '<path d="M20 43l-4 11M32 43l-4 11M44 43l-4 11" stroke="#1f86c9"/>';
+    return '<svg class="sky-i" viewBox="0 0 64 64" aria-hidden="true" fill="none" ' + INK + '>' + s + '</svg>';
+  }
+
+  /* ---------- place, units ---------- */
+  var box = h('input', { type: 'search', placeholder: 'Your city', 'aria-label': 'Change city', autocomplete: 'off' }), towns = h('div', { class: 'hits', hidden: true }), find = h('div', { class: 'search wx-find' }, S.raw('span', { class: 'search-i' }, S.line('find')), box, towns);
+  var unit = h('div', { class: 'seg', role: 'group', 'aria-label': 'Units' }, [['imperial', '\u00b0F'], ['metric', '\u00b0C']].map(function (x) { return h('button', { type: 'button', 'aria-label': x[0] === 'imperial' ? 'Fahrenheit' : 'Celsius', 'aria-pressed': String(units === x[0]), onclick: function (e) { units = x[0]; F.store.set('festo_units', units); [].forEach.call(unit.children, function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); load(); } }, x[1]); }));
+  var me = S.raw('button', { class: 'btn alt', type: 'button', onclick: function () { F.geo.get({ ask: true, season: 'christmas' }).then(function (l) { if (l.source !== 'device') { S.toast('Your browser didn\u2019t share a location. Type your city instead.'); return; } loc = l; load(); }); } }, S.line('here') + '<span>Near me</span>');
+  box.addEventListener('input', F.dom.debounce(function () { var q = box.value.trim(); towns.hidden = true; if (q.length < 2) return; F.geo.search(q).then(function (l) { if (box.value.trim() !== q) return; towns.textContent = ''; l.slice(0, 5).forEach(function (x) { towns.appendChild(h('button', { type: 'button', onclick: function () { box.value = ''; towns.hidden = true; F.geo.save(x); loc = Object.assign({ source: 'saved' }, x); load(); } }, x.label)); }); towns.hidden = !towns.children.length; }, function () {}); }, 260));
+  find.addEventListener('focusout', function (e) { if (!find.contains(e.relatedTarget)) towns.hidden = true; });
+  var out = h('div', { class: 'wx', 'aria-live': 'polite' }, h('p', { class: 'wx-wait' }, 'Checking the sky\u2026')); P.main.classList.add('wrap'); P.main.appendChild(h('div', { class: 'wx-bar' }, find, me, unit)); P.main.appendChild(out);
+
+  /* ---------- the white Christmas dial ---------- */
+  var BAND = [['Green', '#2f7a52'], ['Dusting', '#e2b866'], ['Close', '#9cc4e4'], ['White', '#ffffff']];
+  function pt(r, d) { return (Math.cos(d * Math.PI / 180) * r).toFixed(1) + ' ' + (Math.sin(d * Math.PI / 180) * r).toFixed(1); }
+  function dial(v) {
+    return S.raw('div', { class: 'gauge' }, '<svg viewBox="-112 -112 224 138" role="img" aria-label="Christmas Day snow, from green to white"><g stroke="rgba(20,30,45,.55)" stroke-width="1.5">' + BAND.map(function (b, i) { var a = -180 + i * 45, z = a + 45; return '<path d="M' + pt(104, a) + 'A104 104 0 0 1 ' + pt(104, z) + 'L' + pt(62, z) + 'A62 62 0 0 0 ' + pt(62, a) + 'z" fill="' + b[1] + '"/>'; }).join('') + '</g>' +
+      BAND.map(function (b, i) { var a = -157.5 + i * 45, p = pt(83, a).split(' '); return '<text transform="translate(' + p + ') rotate(' + (a + 90) + ')">' + b[0] + '</text>'; }).join('') + '<g class="needle" style="transform:rotate(' + (-90 + v * 45) + 'deg)"><path d="M-7 0L0-74L7 0z" fill="#b3201f"/></g><circle r="20" fill="#fff"/><g stroke="#1f86c9" stroke-width="3" stroke-linecap="round">' + [0, 60, 120].map(function (a) { return '<path d="M0-11V11" transform="rotate(' + a + ')"/>'; }).join('') + '</g></svg>');
+  }
+  function xmas(m) {
+    var now = new Date(m.now.time.slice(0, 10) + 'T12:00'), y = now.getFullYear(), d = new Date(y, 11, 25, 12); if (d < now && now.getDate() !== 25) d = new Date(y + 1, 11, 25, 12); if (now.getMonth() === 11 && now.getDate() === 25) d = now;
+    var days = Math.round((d - now) / 864e5), key = d.getFullYear() + '-12-25', day = m.daily.filter(function (x) { return x.date === key; })[0], ground = deep(m.hourly[0] && m.hourly[0].depth);
+    if (!day) return { days: days, far: true, ground: ground };
+    var hrs = m.hourly.filter(function (x) { return x.t.slice(0, 10) === key; }).map(function (x) { return deep(x.depth); }), seen = hrs.length ? Math.max.apply(null, hrs) : null, est = ground;
+    m.daily.forEach(function (x) { if (x.date <= key) { est += fell(x.snow); if (toF(x.tmax) > 38) est = Math.max(0, est - (toF(x.tmax) - 38) * .12); } }); var fall = fell(day.snow), v = seen == null ? est : Math.max(seen, fall); return { days: days, on: v, fall: fall, day: day };
+  }
+
+  /* the best stretch tonight for driving or walking past the lights */
+  function tour(m) {
+    var l = m.hourly.slice(0, 26).filter(function (x) { var t = +x.t.slice(11, 13); return t >= 17 && t <= 22; }), day = l[0] && l[0].t.slice(0, 10); l = l.filter(function (x) { return x.t.slice(0, 10) === day; });
+    if (!l.length) return null; var r = l.map(function (x) { return { x: x, s: Math.round(w.lightShowScore({ pop: x.pop || 0, windMph: mph(x.wind), tempF: toF(x.temp), vis: x.vis }) / 10) }; }), top = r.slice().sort(function (a, b) { return b.s - a.s; })[0]; return { s: top.s, x: top.x, when: day === m.now.time.slice(0, 10) ? 'tonight' : 'tomorrow' };
+  }
+
+  function draw(m, stale) {
+    out.textContent = ''; var n = m.now, d = m.daily[0], X = xmas(m), moon = W.moonPhase(new Date(F.now())), wk = m.daily, lo = Math.min.apply(null, wk.map(function (x) { return x.tmin; })), hi = Math.max.apply(null, wk.map(function (x) { return x.tmax; })), feels = toF(n.feels), T = tour(m), windU = imp() ? ' mph' : ' km/h', where = loc.source === 'device' ? 'where you are' : 'in ' + loc.label;
+    var ground = deep(m.hourly[0] && m.hourly[0].depth), next = m.hourly.slice(0, 24).reduce(function (a, x) { return a + fell(x.snow); }, 0), week = wk.reduce(function (a, x) { return a + fell(x.snow); }, 0);
+    /* the U.S. weather service counts a white Christmas as an inch or more on the ground */
+    var v = X.far ? null : X.on >= 1 ? Math.min(3.8, 3.2 + X.on * .05) : X.on >= .5 ? 2.5 : X.on > .04 ? 1.5 : .4, H = X.far ? [X.days + ' days until Christmas', 'Forecasts reach seven days. Come back the week before for a real answer.'] : v > 3 ? ['A white Christmas looks likely', 'About ' + amt(X.on) + ' on the ground ' + where + '.'] : v > 2 ? ['So close to a white Christmas', 'About ' + amt(X.on) + ' expected ' + where + '. It takes ' + (imp() ? 'an inch' : '2.5 cm') + ' to count.'] : v > 1 ? ['A dusting, if you\u2019re lucky', 'About ' + amt(X.on) + ' expected ' + where + '.'] : ['A green Christmas this year', 'No snow in sight for the 25th ' + where + '. High of ' + deg(X.day.tmax) + '.'];
+    function ico(s) { return '<svg viewBox="0 0 64 64" fill="none" ' + INK + '>' + s + '</svg>'; } function quick(ic, k, a, s) { return S.raw('li', null, ico(ic) + '<span><small>' + k + '</small><b>' + F.dom.esc(a) + '</b><em>' + F.dom.esc(s) + '</em></span>'); }
+    var FL = '<g stroke="#1f86c9" stroke-width="5">' + [0, 60, 120, 180, 240, 300].map(function (a) { return '<path transform="translate(32 32) rotate(' + a + ')" d="M0 0V-24M0-14l-7-6M0-14l7-6"/>'; }).join('') + '</g>';
+    var wear = feels < 20 ? [['ca05', 'Cover your face and hands', 'Skin can go numb quickly at ' + deg(n.feels) + '.'], ['ca01', 'Three layers', 'Thin base, warm middle, windproof top.'], ['ca04', 'Wool socks, dry boots', 'Swap damp socks right away.']] : feels < 36 ? [['ca14', 'Hat and gloves', 'It feels like ' + deg(n.feels) + ' out there.'], ['ca01', 'A warm layer under your coat', 'Two is plenty if you keep moving.'], ['ca04', 'Shoes with grip', 'Wet paths freeze after dark.']] : feels < 55 ? [['ca01', 'A sweater and a jacket', 'It feels like ' + deg(n.feels) + '.'], ['ca14', 'Bring a hat for later', 'It drops to ' + deg(d.tmin) + ' tonight.'], ['ct01', 'Pack cocoa', 'Warm hands beat warm pockets.']] : [['ca02', 'Light layers are fine', 'It feels like ' + deg(n.feels) + '. Lucky you.'], ['ca03', 'Wear the silly hat', 'Nothing here will blow it off.'], ['ct02', 'Skip the cocoa', 'Peppermint ice cream suits this better.']];
+    if (d.pop >= 50 && !snowy(d.code) && feels >= 36) wear[2] = ['ca04', 'Waterproof shoes', d.pop + '% chance of rain today.'];
+    var bulbs = ''; if (T) for (var i = 0; i < 10; i++) bulbs += '<g opacity="' + (i < T.s ? 1 : .22) + '" class="' + (i < T.s ? 'tw tw' + i % 3 : '') + '">' + A.bulb(24 + i * 36, 34 + Math.sin(i / 9 * Math.PI) * 15, ['#ff5b47', '#ffd23f', '#4aa8e8', '#7fdcae', '#ff8fb1'][i % 5], 1.15, 0) + '</g>';
+    [stale ? h('p', { class: 'wx-stale' }, 'You\u2019re seeing the last forecast we loaded. Reconnect for a fresh one.') : null,
+      h('section', { class: 'wx-top' }, X.far ? h('div', { class: 'wx-g wx-far' }, S.raw('b', null, String(X.days))) : h('div', { class: 'wx-g' }, dial(v)), h('h2', null, H[0]), h('p', null, H[1]),
+        h('ul', { class: 'wx-quick' }, quick('<path d="M24 12a8 8 0 0 1 16 0v24a13 13 0 1 1-16 0z" fill="#fff"/><circle cx="32" cy="46" r="7" fill="#4aa8e8"/><path d="M32 40V28" stroke="#4aa8e8" stroke-width="6"/>', 'Now', deg(n.temp), w.wmo(n.code, n.isDay).text + ', feels like ' + deg(n.feels)), quick('<path d="M6 24h32a9 9 0 1 0-9-9M6 36h44a9 9 0 1 1-9 9M6 48h20" stroke="#1f86c9"/>', 'Wind', Math.round(n.wind) + windU, w.beaufort(mph(n.wind)) + ' from the ' + w.compass(n.windDir)), quick(FL, 'Snow today', amt(fell(d.snow)), d.snow ? 'Leave extra time' : d.pop >= 30 ? d.pop + '% chance of rain' : 'Roads should be clear'), quick(moonArt(moon.fraction), 'Moon', moon.name, 'Sunset is at ' + S.clock(d.sunset)))),
+      h('div', { class: 'wx-two wx-gl' }, h('section', { class: 'gb-w' }, S.globe(ground > .5 || toF(d.tmin) < 36 ? 'cabin' : 'cabin2'), h('div', null, h('h2', null, 'Snow globe'), h('p', null, 'Tap to shake it. Here\u2019s the real snow near you.'), h('dl', null, [['On the ground', ground], ['Next 24 hours', next], ['This week', week]].map(function (r) { return h('div', null, h('dt', null, r[0]), h('dd', null, amt(r[1]))); })))),
+        T ? h('section', { class: 'lt' }, h('h2', null, 'Light tour score'), S.raw('div', { class: 'lt-b', role: 'img', 'aria-label': T.s + ' out of 10' }, '<svg viewBox="0 0 372 84" fill="none" ' + INK + '><path d="M4 14Q186 54 368 14"/>' + bulbs + '</svg>'), h('b', { class: 'wx-big' }, T.s + ' out of 10 ' + T.when), h('p', null, (T.s >= 8 ? 'Clear enough and calm. Go around ' : T.s >= 5 ? 'Fine with a thermos. Your best bet is ' : 'Rough out there. If you must, try ') + S.hour(T.x.t) + ', when it\u2019s ' + deg(T.x.temp) + '.'), h('a', { class: 'btn', href: T.s >= 5 ? S.href('map', 'cat=lights&near=me') : S.href('movies') }, T.s >= 5 ? 'Find the lights' : 'Pick a film instead')) : null),
+      h('section', { class: 'wx-adv wr-l' }, h('h2', null, 'What to wear'), h('ul', null, wear.map(function (a) { return h('li', null, S.raw('span', { class: 'art', 'aria-hidden': 'true' }, FestoPhotoTag(a[0], 96, 96)), h('p', null, h('b', null, a[1]), a[2])); }))),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'Next 24 hours'), h('div', { class: 'wx-hours', role: 'list', tabindex: '0', 'aria-label': 'Hourly forecast' }, m.hourly.slice(0, 24).map(function (x, i) { var s = fell(x.snow); return S.raw('div', { role: 'listitem', class: x.isDay ? '' : 'is-dark' }, '<b>' + (i ? S.hour(x.t) : 'Now') + '</b>' + sky(x.code, x.isDay) + '<strong>' + deg(x.temp) + '</strong><small>' + (x.pop >= 10 ? x.pop + '%' + (snowy(x.code) ? ' snow' : ' rain') : 'Dry') + '</small><span class="uvc" style="--c:' + (s >= .05 ? '#a9dcff' : toF(x.temp) <= 32 ? '#e6f4fd' : '#fff') + '">' + (s >= .05 ? amt(s) : toF(x.temp) <= 32 ? 'Freezing' : 'No frost') + '</span>'); }))),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'The week'), h('ul', { class: 'wx-week' }, wk.map(function (x, i) { var span = Math.max(1, hi - lo), l = (x.tmin - lo) / span * 100, r = (hi - x.tmax) / span * 100, dt = new Date(x.date + 'T12:00'), x25 = x.date.slice(5) === '12-25', s = fell(x.snow); return S.raw('li', { class: x25 ? 'is-x' : '' }, '<b>' + (x25 ? 'Christmas' : i ? dt.toLocaleDateString('en-US', { weekday: 'long' }) : 'Today') + '</b>' + sky(x.code, 1) + '<small>' + (x.pop >= 10 ? x.pop + '%' + (snowy(x.code) ? ' snow' : ' rain') : 'Dry') + '</small><span class="rng"><em>' + deg(x.tmin) + '</em><span><i style="left:' + l + '%;right:' + r + '%"></i></span><em>' + deg(x.tmax) + '</em></span><span class="uvc" style="--c:' + (s >= .05 ? '#a9dcff' : '#fff') + '">' + (s >= .05 ? amt(s) : 'No snow') + '</span>'); })))
+    ].forEach(function (x) { if (x) out.appendChild(x); });
+  }
+  var job = 0;
+  function load() {
+    var my = ++job; W.load(loc, units).then(function (m) { if (my !== job) return; if (!m.mock) F.store.set('festo_weather_cache_v1', m); draw(m); }).catch(function (e) {
+      if (my !== job) return; if (window.console) console.warn(e); var c = F.store.get('festo_weather_cache_v1', null); if (c && c.hourly && c.units === units && c.loc) { loc = c.loc; draw(c, true); return; }
+      out.textContent = ''; out.appendChild(h('div', { class: 'none-b' }, h('h2', null, 'No forecast right now'), h('p', null, 'Check your connection and try again.'), h('button', { class: 'btn', type: 'button', onclick: load }, 'Try again'))); });
+  }
+  F.geo.get({ season: 'christmas' }).then(function (l) { loc = l; load(); });
+})();

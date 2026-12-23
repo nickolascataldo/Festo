@@ -1,0 +1,19 @@
+/* FESTO HALLOWEEN PHOTOS · real photos from Unsplash (free licence, served by their CDN) for the shop, where people need to see the kind of thing they're buying.
+   HalloweenPhoto(name, w, h) → address. HalloweenPhoto.img(name, w, h, attrs) → <img>. Shop items use their own id (hc01, hd05...). */
+(function (global) {
+  'use strict';
+  var P = {
+    hc01: '1760627589327-79f4aa6235c2', hc02: '1762554560913-69d0f469768b', hc03: '1788470712802-0e9007c98543', hc04: '1635714053218-62ac0b7fc098', hc05: '1551757102-5f423d8167f8', hc06: '1597092591059-3872a42357c0', hc07: '1586789587565-35bb91cf9648', hc08: '1684063187742-91cc555efc4e',
+    hc09: '1634840647366-e755dc76882d', hc10: '1697425345731-d0314e2e0551', hc11: '1778865575987-6233adfc5e75', hc12: '1764286913591-0396c25ce51b', hc13: '1761145275111-e62cbdba6f57', hc14: '1573085139963-c8befdc59cfb', hc15: '1760954185948-0e536fe8bcfc',
+    hd01: '1760634607046-af8dbb42e170', hd02: '1568412135975-3da921a7335d', hd03: '1783712985699-b47056d1ff3c', hd04: '1603174378108-63103ad2f24b', hd05: '1604149370100-2cf3be3bc845', hd06: '1635177107263-aad560bb9b88', hd07: '1727777313422-8c1bd34bae95', hd08: '1698347108462-9b7611c2afe2',
+    hd09: '1572470568265-4431ad3b2328', hd10: '1698354750647-55d87ddb5f7b', hd11: '1698347188591-ee0181b4cc1d', hd12: '1757992141338-32036ad6ecd7', hd13: '1761453569106-79dee0b500c8', hd14: '1767761166690-eb853d21ccfa', hd15: '1636300829081-fe469c3b06d4', hd16: '1764509195161-672014e7b286',
+    hr01: '1665881830679-67f70c9b35a0', hr02: '1635632919713-2a17877a7c8d', hr03: '1698583269740-966a35796db7', hr04: '1581273154768-0a9a16887d2a', hr05: '1728919167254-73ca1582d608', hr06: '1788537404964-cfa2d4d21fed', hr07: '1422246358533-95dcd3d48961', hr08: '1508557446787-73acf2380f97',
+    hr09: '1536018435899-7f1eb8abf8b2', hr10: '1762568639426-eca531913826', hr11: '1570073141869-2b9947394c95', hr12: '1571619983063-ffbbc82b30eb', hr13: '1663754832816-36a5d862d23d', hr14: '1600857544200-b2f666a9a2ec', hr15: '1764931531455-19225705bebf', hr16: '1720275422849-14d2bbb515e1',
+    ht01: '1632687380457-05a1271e873b', ht02: '1637209697457-f88bc41d4545', ht03: '1635342219731-4ae2bf39e1e9', ht04: '1548741487-18d363dc4469', ht05: '1757609909555-fcfe6504f5c3', ht06: '1698434679902-a60c973bf6b3', ht07: '1759145064852-20bba3a1e7f8', ht08: '1730390772080-31984a59bdf5',
+    ht09: '1766186930329-13c1cadb8895', ht10: '1761908408764-6597e690f64e', ht11: '1766997245402-e28a6021ff91', ht12: '1691480213129-106b2c7d1ee8', ht13: '1481391319762-47dff72954d9', ht14: '1625248389115-4880f0f2a742', ht15: '1656368966735-356f640a08b2', ht16: '1695295491706-bbcc803a1269',
+    witch: '1601830976337-e32f60eba315', porch: '1761453569078-affe0bcafeb9', table: '1727454145163-aad0eb3ff81c', bowl: '1708528182738-28601672f14c', jacks: '1703237390683-64e277f44fbd', cupcake: '1766186930336-2c5e21be86a8', skel: '1509557965875-b88c97052f0e', carve: '1602786909440-854ff4d21dfb'
+  };
+  global.HalloweenPhoto = function (n, w, h) { return 'https://images.unsplash.com/photo-' + (P[n] || P.jacks) + '?auto=format&fit=crop&q=75&w=' + w + (h ? '&h=' + h : ''); };
+  global.HalloweenPhoto.names = P;
+  global.HalloweenPhoto.img = function (n, w, h, o) { var U = global.HalloweenPhoto; return global.Festo.dom.h('img', Object.assign({ src: U(n, w, h), srcset: U(n, w, h) + ' 1x, ' + U(n, w * 2, h * 2) + ' 2x', width: w, height: h, alt: '', loading: 'lazy', decoding: 'async' }, o || {})); };
+})(window);

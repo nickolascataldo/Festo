@@ -151,7 +151,7 @@ window.SUMMER_ARCADE = {
       }
       for (var j = 0; j < fx.length; j++) { var p = fx[j]; c.globalAlpha = Math.max(0, 1 - p.t / p.life); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); }
       c.globalAlpha = 1;
-      c.font = '400 30px "Bebas Neue", Impact, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.lineJoin = 'round';
+      c.font = '800 30px "Bricolage Grotesque", Figtree, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.lineJoin = 'round';
       for (var k = 0; k < popups.length; k++) { var q = popups[k]; c.globalAlpha = Math.max(0, 1 - q.t); c.strokeStyle = '#ffffff'; c.strokeText(q.text, q.x, q.y - q.t * 46); c.fillStyle = q.c; c.fillText(q.text, q.x, q.y - q.t * 46); }
       c.globalAlpha = 1;
       c.restore();

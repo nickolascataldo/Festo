@@ -163,7 +163,7 @@
         el.querySelector('small').textContent = s.suspended ? 'Tap anywhere to resume' : 'Now playing';
         el.querySelector('b').textContent = s.name;
         /* sit above the page's tab bar when it has one */
-        var bar = doc.querySelector('.fx-tabs, .dock');
+        var bar = doc.querySelector('.fx-tabs, .dock, .bar');
         el.style.setProperty('--fr-lift', bar ? Math.round(bar.getBoundingClientRect().height + 14) + 'px' : '6px');
       });
     }

@@ -11,7 +11,7 @@ window.SPRING_WHEEL = {
   bulbA: '#f2c94c', bulbB: '#ffffff', rimA: '#6aa066', rimB: '#3f6e3c',
   segments: [
     { id: 'picnic', label: 'Picnic Dare', icon: 'basket-shopping', color: '#d8506f', pool: 'picnic' },
-    { id: 'garden', label: 'Plant Something', icon: 'seedling', color: '#4f8a4c', pool: 'garden' },
+    { id: 'garden', label: 'Dig In', icon: 'seedling', color: '#4f8a4c', pool: 'garden' },
     { id: 'bloom', label: 'Blossom Walk', icon: 'spa', color: '#e07a9a', pool: 'bloom' },
     { id: 'birds', label: 'Bird Quest', icon: 'dove', color: '#3a86c8', pool: 'birds' },
     { id: 'bake', label: 'Spring Bake', icon: 'cake-candles', color: '#c9902a', pool: 'bake' },
@@ -32,12 +32,12 @@ window.SPRING_WHEEL = {
       { title: 'Plant a Windowsill Herb', blurb: 'Basil, mint or chives in a pot you can reach from the sink.', steps: ['Pick a pot with a drainage hole.', 'Fill with potting mix and water well.', 'Keep in a bright spot and pinch the tips to encourage growth.'] },
       { title: 'Sow Something Fast', blurb: 'Radishes and sunflowers sprout in days, which is good for the impatient.' },
       { title: 'Visit a Botanical Garden', blurb: 'Take a notebook and sketch the plants you cannot name.', cta: [{ label: 'Find gardens', module: 'map', query: 'cat=gardens&near=me', icon: 'location-dot' }] },
-      { title: 'Seed Swap', blurb: 'Trade packets with a friend or a neighbour. Label them in your best handwriting.' }
+      { title: 'Seed Swap', blurb: 'Trade packets with a friend or a neighbor. Label them in your best handwriting.' }
     ],
     bloom: [
       { title: 'Cherry Blossom Walk', blurb: 'Go early on a weekday, and bring a camera for the petals on the ground.', cta: [{ label: 'Find blooms', module: 'map', query: 'cat=blooms&near=me', icon: 'location-dot' }] },
       { title: 'Tulip Fields Day Trip', blurb: 'Check the farm\'s bloom report before you drive. Peak weeks change from year to year.', cta: [{ label: 'Find blooms', module: 'map', query: 'cat=blooms&near=me', icon: 'location-dot' }] },
-      { title: 'Wildflower Scavenger Hunt', blurb: 'Find five colours of flower and photograph them without picking any.', cta: [{ label: 'Find trails', module: 'map', query: 'cat=trails&near=me', icon: 'location-dot' }] },
+      { title: 'Wildflower Scavenger Hunt', blurb: 'Find five colors of flower and photograph them without picking any.', cta: [{ label: 'Find trails', module: 'map', query: 'cat=trails&near=me', icon: 'location-dot' }] },
       { title: 'Neighbourhood Blossom Map', blurb: 'Walk your street and note the three best trees. Revisit them in a week.' }
     ],
     birds: [
@@ -47,7 +47,7 @@ window.SPRING_WHEEL = {
       { title: 'Five-Bird Challenge', blurb: 'Identify five species from your window or a bench. A free ID app is fine.' }
     ],
     bake: [
-      { title: 'Lemon Loaf Afternoon', blurb: 'Bake one, glaze it while it is warm and share half with a neighbour.' },
+      { title: 'Lemon Loaf Afternoon', blurb: 'Bake one, glaze it while it is warm and share half with a neighbor.' },
       { title: 'Rhubarb or Strawberry Crumble', blurb: 'Whatever the market has. Serve with cream and an unreasonable amount of crumble.' },
       { title: 'Flower Cookie Decorating', blurb: 'Sugar cookies, thin icing and edible flowers from a trusted source.' },
       { title: 'Spring Tea Table', blurb: 'Scones, jam and a pot of something floral.' }
@@ -72,7 +72,7 @@ window.SPRING_WHEEL = {
     ],
     press: [
       { title: 'Flower Pressing', blurb: 'Pick a few flat blooms, press them between paper in a heavy book and wait two weeks.', steps: ['Choose flat, dry flowers.', 'Sandwich between sheets of paper in a thick book.', 'Weigh it down and check after two weeks.'] },
-      { title: 'Watercolour Garden', blurb: 'Paint the first flower you see, in ten minutes, without pencil.' },
+      { title: 'Watercolor Garden', blurb: 'Paint the first flower you see, in ten minutes, without pencil.' },
       { title: 'Seed Bomb Crafts', blurb: 'Clay, compost and wildflower seeds. Ask before you throw them anywhere.' },
       { title: 'Paper Flower Bouquet', blurb: 'Tissue paper, pipe cleaners and an hour. A bunch that never wilts.' }
     ],

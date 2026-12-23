@@ -7,10 +7,10 @@ window.CHRISTMAS_STORE = {
   eyebrow: 'Apparel · decor · crafts · treats',
   retailers: ['amazon', 'etsy', 'target', 'walmart'],
   categories: [
-    { id: 'apparel', label: 'Apparel', icon: 'shirt', color: '#d62839', blurb: 'Sweaters, pajamas and cozy layers' },
-    { id: 'decor', label: 'Decorations', icon: 'tree', color: '#1f7a5a', blurb: 'Lights, garlands and ornaments' },
-    { id: 'crafts', label: 'Crafts', icon: 'scissors', color: '#e0a526', blurb: 'Kits for the kitchen table' },
-    { id: 'treats', label: 'Treats', icon: 'cookie-bite', color: '#8a4b2a', blurb: 'Candy, cocoa and baking' }
+    { id: 'apparel', pic: 'christmas-music', label: 'Apparel', icon: 'shirt', color: '#d62839', blurb: 'Sweaters, pajamas and cozy layers' },
+    { id: 'decor', pic: 'christmas-workshop', label: 'Decorations', icon: 'tree', color: '#1f7a5a', blurb: 'Lights, garlands and ornaments' },
+    { id: 'crafts', pic: 'christmas-store', label: 'Crafts', icon: 'scissors', color: '#e0a526', blurb: 'Kits for the kitchen table' },
+    { id: 'treats', pic: 'christmas-wheel', label: 'Treats', icon: 'cookie-bite', color: '#8a4b2a', blurb: 'Candy, cocoa and baking' }
   ],
   items: [
     /* Apparel */

@@ -91,6 +91,12 @@
     function toggle(arr, id) { var i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); else arr.push(id); }
     function counts() { var c = { all: items.length }; items.forEach(function (i) { c[i.cat] = (c[i.cat] || 0) + 1; }); return c; }
 
+    /* a department's picture (data: pic), shifted a little per item so neighbours differ */
+    function art(cls, it, c) {
+      var at = [[50, 50], [15, 60], [85, 40], [30, 85], [70, 15]][(parseInt(it.id.replace(/\D/g, ''), 10) || 0) % 5];
+      return h('div', c.pic ? { class: cls + ' has-pic', style: { backgroundImage: 'url("' + F.rootUrl + 'shared/img/world/' + c.pic + '.avif")', backgroundPosition: at[0] + '% ' + at[1] + '%', backgroundSize: cls === 'fx-feature-art' ? 'auto 125%' : 'auto 140%' } } : { class: cls }, icon(c.icon || 'tag'));
+    }
+
     /* ---- renderers ---- */
     function renderFeatured() {
       var showing = st.cat === 'all' && !st.q && !st.onlyWish;
@@ -102,7 +108,7 @@
       picks.slice(0, 8).forEach(function (it) {
         var c = catById[it.cat] || {};
         featuredRow.appendChild(h('article', { class: 'fx-feature fxs-feature', style: { '--c': c.color || 'var(--fx-accent)' } },
-          h('div', { class: 'fx-feature-art' }, icon(c.icon || 'tag')),
+          art('fx-feature-art', it, c),
           h('div', { class: 'fx-feature-body' },
             h('h3', { class: 'fx-feature-title' }, it.title),
             h('div', { class: 'fxs-meta' }, h('span', null, c.label || ''), h('span', null, TIER[it.tier])),
@@ -134,7 +140,7 @@
       var cat = catById[it.cat] || {};
       var wished = st.wish.indexOf(it.id) >= 0, listed = st.list.indexOf(it.id) >= 0;
       return h('article', { class: 'fx-listcard fxs-row', style: { '--c': cat.color || 'var(--fx-accent)' } },
-        h('div', { class: 'fx-listcard-art' }, icon(cat.icon || 'tag')),
+        art('fx-listcard-art', it, cat),
         h('div', { class: 'fxs-text' },
           h('h3', { class: 'fx-listcard-title' }, it.title),
           h('p', { class: 'fxs-blurb' }, it.blurb || ''),

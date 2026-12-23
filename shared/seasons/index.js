@@ -39,7 +39,8 @@
       { id: 'map', label: 'Map', title: 'Spectral Map', icon: 'fa-map-location-dot', path: 'Spectral Map/spectralmap.html' },
       { id: 'store', label: 'Shop', title: 'Coven Shop', icon: 'fa-bag-shopping', path: 'Halloween Store/halloweenstore.html' },
       { id: 'music', label: 'Music', title: 'Sound Vault', icon: 'fa-headphones', path: 'Halloween Music/halloweenmusic.html' },
-      { id: 'weather', label: 'Weather', title: 'Moon & Mist', icon: 'fa-moon', path: 'Weather/Weather.html' }
+      { id: 'weather', label: 'Weather', title: 'Moon & Mist', icon: 'fa-moon', path: 'Weather/Weather.html' },
+      { id: 'countdown', label: 'Countdown', title: 'Halloween Countdown', icon: 'fa-hourglass-half', path: 'Countdown/Countdown.html' }
     ]
   });
 
@@ -56,10 +57,11 @@
       { id: 'movies', label: 'Cinema', title: 'Cinema', icon: 'fa-film', path: 'Movie List/ChristmasMovie.html' },
       { id: 'wheel', label: 'Wheel', title: 'Spin Wheel', icon: 'fa-dharmachakra', path: 'ActivityWheel/ActivityWheel.html' },
       { id: 'workshop', label: 'Workshop', title: "Santa's Workshop", icon: 'fa-gift', path: 'Christmas Game/ChristmasGame.html' },
-      { id: 'map', label: 'Radar', title: 'Light Radar', icon: 'fa-map-location-dot', path: 'Holiday Map/HolidayMap.html' },
-      { id: 'store', label: 'Shop', title: 'Holiday Shop', icon: 'fa-bag-shopping', path: 'Store/Store.html' },
+      { id: 'map', label: 'Radar', title: 'Christmas Map', icon: 'fa-map-location-dot', path: 'Holiday Map/HolidayMap.html' },
+      { id: 'store', label: 'Shop', title: 'Christmas Magic Shop', icon: 'fa-bag-shopping', path: 'Store/Store.html' },
       { id: 'music', label: 'Music', title: 'Hearth Music', icon: 'fa-headphones', path: 'Holiday Music/HolidayMusic.html' },
-      { id: 'weather', label: 'Weather', title: 'Snow & Frost', icon: 'fa-snowflake', path: 'Weather Alert/Weather.html' }
+      { id: 'weather', label: 'Weather', title: 'Snow & Frost', icon: 'fa-snowflake', path: 'Weather Alert/Weather.html' },
+      { id: 'countdown', label: 'Countdown', title: 'Holiday Countdown', icon: 'fa-calendar', path: 'Countdown/Countdown.html' }
     ]
   });
 
@@ -98,7 +100,11 @@
       { id: 'map', label: 'Trails', title: 'Garden Trails', icon: 'fa-map-location-dot', path: 'Springmap/Springmap.html' },
       { id: 'store', label: 'Shop', title: 'Garden Shop', icon: 'fa-bag-shopping', path: 'Store/Store.html' },
       { id: 'music', label: 'Music', title: 'Meadow Music', icon: 'fa-headphones', path: 'Music area/Musicarea.html' },
-      { id: 'weather', label: 'Weather', title: 'Pollen & Rain', icon: 'fa-cloud-sun', path: 'Weather/Weather.html' }
+      { id: 'weather', label: 'Weather', title: 'Pollen & Rain', icon: 'fa-cloud-sun', path: 'Weather/Weather.html' },
+      { id: 'garden', label: 'Garden', title: 'My Garden', icon: 'fa-seedling', path: 'Garden/Garden.html' },
+      { id: 'kitchen', label: 'Recipes', title: 'Spring Kitchen', icon: 'fa-utensils', path: 'Kitchen/Kitchen.html' },
+      { id: 'clean', label: 'Cleaning', title: 'Fresh Start', icon: 'fa-broom', path: 'Fresh Start/FreshStart.html' },
+      { id: 'countdown', label: 'Countdown', title: 'First Day of Spring', icon: 'fa-hourglass-half', path: 'Countdown/Countdown.html' }
     ]
   });
 })();

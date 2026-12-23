@@ -1,399 +1,1093 @@
 [
- {
-  "season": "halloween",
-  "module": "wheel",
-  "dir": "ActivityWheel",
-  "file": "ActivityWheel.html",
-  "engines": [
-   "wheel"
-  ],
-  "data": [
-   "wheel-data.js"
-  ],
-  "js": "ActivityWheel.js",
-  "css": "ActivityWheel.css"
- },
- {
-  "season": "halloween",
-  "module": "store",
-  "dir": "Halloween Store",
-  "file": "halloweenstore.html",
-  "engines": [
-   "store"
-  ],
-  "data": [
-   "store-data.js"
-  ],
-  "js": "halloweenstore.js",
-  "css": "halloweenstore.css"
- },
- {
-  "season": "halloween",
-  "module": "weather",
-  "dir": "Weather",
-  "file": "Weather.html",
-  "engines": [
-   "weather"
-  ],
-  "data": [],
-  "js": "Weather.js"
- },
- {
-  "season": "halloween",
-  "module": "map",
-  "dir": "Spectral Map",
-  "file": "spectralmap.html",
-  "engines": [
-   "map"
-  ],
-  "data": [
-   "map-data.js"
-  ],
-  "js": "spectralmap.js",
-  "css": "spectralmap.css",
-  "leaflet": true
- },
- {
-  "season": "christmas",
-  "module": "weather",
-  "dir": "Weather Alert",
-  "file": "Weather.html",
-  "engines": [
-   "weather"
-  ],
-  "data": [],
-  "js": "Weather.js"
- },
- {
-  "season": "summer",
-  "module": "weather",
-  "dir": "Weather",
-  "file": "Weather.html",
-  "engines": [
-   "weather"
-  ],
-  "data": [],
-  "js": "Weather.js"
- },
- {
-  "season": "spring",
-  "module": "weather",
-  "dir": "Weather",
-  "file": "Weather.html",
-  "engines": [
-   "weather"
-  ],
-  "data": [],
-  "js": "Weather.js"
- },
- {
-  "season": "halloween",
-  "module": "music",
-  "dir": "Halloween Music",
-  "file": "halloweenmusic.html",
-  "engines": [
-   "music"
-  ],
-  "data": [
-   "music-data.js"
-  ],
-  "js": "halloweenmusic.js",
-  "template": "music",
-  "global": "HALLOWEEN_MUSIC"
- },
- {
-  "season": "christmas",
-  "module": "music",
-  "dir": "Holiday Music",
-  "file": "HolidayMusic.html",
-  "engines": [
-   "music"
-  ],
-  "data": [
-   "music-data.js"
-  ],
-  "js": "HolidayMusic.js",
-  "template": "music",
-  "global": "CHRISTMAS_MUSIC"
- },
- {
-  "season": "summer",
-  "module": "music",
-  "dir": "Summer Beats",
-  "file": "SummerBeats.html",
-  "engines": [
-   "music"
-  ],
-  "data": [
-   "music-data.js"
-  ],
-  "js": "SummerBeats.js",
-  "template": "music",
-  "global": "SUMMER_MUSIC"
- },
- {
-  "season": "spring",
-  "module": "music",
-  "dir": "Music area",
-  "file": "Musicarea.html",
-  "engines": [
-   "music"
-  ],
-  "data": [
-   "music-data.js"
-  ],
-  "js": "Musicarea.js",
-  "template": "music",
-  "global": "SPRING_MUSIC"
- },
- {
-  "season": "halloween",
-  "module": "pumpkin",
-  "dir": "Pumpkin Carving Game",
-  "file": "pumpkincarvinggame.html",
-  "engines": [
-   "pumpkin"
-  ],
-  "data": [],
-  "js": "pumpkincarvinggame.js",
-  "template": "pumpkin"
- },
- {
-  "season": "christmas",
-  "module": "workshop",
-  "dir": "Christmas Game",
-  "file": "ChristmasGame.html",
-  "engines": [
-   "studio"
-  ],
-  "data": [
-   "workshop-data.js"
-  ],
-  "js": "ChristmasGame.js",
-  "template": "studio",
-  "global": "CHRISTMAS_WORKSHOP",
-  "subtitle": "Decorate, then save your picture"
- },
- {
-  "season": "christmas",
-  "module": "wheel",
-  "dir": "ActivityWheel",
-  "file": "ActivityWheel.html",
-  "engines": [
-   "wheel"
-  ],
-  "data": [
-   "wheel-data.js"
-  ],
-  "js": "ActivityWheel.js",
-  "template": "wheel",
-  "global": "CHRISTMAS_WHEEL",
-  "subtitle": "Spin for tonight's plan"
- },
- {
-  "season": "christmas",
-  "module": "store",
-  "dir": "Store",
-  "file": "Store.html",
-  "engines": [
-   "store"
-  ],
-  "data": [
-   "store-data.js"
-  ],
-  "js": "Store.js",
-  "template": "store",
-  "global": "CHRISTMAS_STORE",
-  "subtitle": "Apparel, decor, crafts and treats"
- },
- {
-  "season": "christmas",
-  "module": "map",
-  "dir": "Holiday Map",
-  "file": "HolidayMap.html",
-  "engines": [
-   "map"
-  ],
-  "data": [
-   "map-data.js"
-  ],
-  "js": "HolidayMap.js",
-  "leaflet": true,
-  "template": "map",
-  "global": "CHRISTMAS_MAP",
-  "mapTitle": "Light Radar",
-  "subtitle": "Lights, rinks, slopes and Santa"
- },
- {
-  "season": "summer",
-  "module": "map",
-  "dir": "Summer Map",
-  "file": "SummerMap.html",
-  "engines": [
-   "map"
-  ],
-  "data": [
-   "map-data.js"
-  ],
-  "js": "SummerMap.js",
-  "leaflet": true,
-  "template": "map",
-  "global": "SUMMER_MAP",
-  "mapTitle": "Summer Map",
-  "subtitle": "Beaches, pools, markets and stars"
- },
- {
-  "season": "spring",
-  "module": "map",
-  "dir": "Springmap",
-  "file": "Springmap.html",
-  "engines": [
-   "map"
-  ],
-  "data": [
-   "map-data.js"
-  ],
-  "js": "Springmap.js",
-  "leaflet": true,
-  "template": "map",
-  "global": "SPRING_MAP",
-  "mapTitle": "Garden Trails",
-  "subtitle": "Gardens, blooms and birding"
- },
- {
-  "season": "summer",
-  "module": "game",
-  "dir": "Game",
-  "file": "Summer.html",
-  "engines": [
-   "arcade"
-  ],
-  "data": [
-   "conestack.js"
-  ],
-  "js": "Summer.js",
-  "template": "arcade",
-  "global": "SUMMER_ARCADE",
-  "subtitle": "Tap to drop. Line it up."
- },
- {
-  "season": "summer",
-  "module": "wheel",
-  "dir": "ActivityWheel",
-  "file": "ActivityWheel.html",
-  "engines": [
-   "wheel"
-  ],
-  "data": [
-   "wheel-data.js"
-  ],
-  "js": "ActivityWheel.js",
-  "template": "wheel",
-  "global": "SUMMER_WHEEL",
-  "subtitle": "Spin for a summer day"
- },
- {
-  "season": "summer",
-  "module": "store",
-  "dir": "Store",
-  "file": "SummerStore.html",
-  "engines": [
-   "store"
-  ],
-  "data": [
-   "store-data.js"
-  ],
-  "js": "SummerStore.js",
-  "template": "store",
-  "global": "SUMMER_STORE",
-  "subtitle": "Swim, wear, outdoors and eat"
- },
- {
-  "season": "spring",
-  "module": "wheel",
-  "dir": "Activity Wheel",
-  "file": "Activitywheel.html",
-  "engines": [
-   "wheel"
-  ],
-  "data": [
-   "wheel-data.js"
-  ],
-  "js": "Activitywheel.js",
-  "template": "wheel",
-  "global": "SPRING_WHEEL",
-  "subtitle": "Spin for a spring quest"
- },
- {
-  "season": "spring",
-  "module": "store",
-  "dir": "Store",
-  "file": "Store.html",
-  "engines": [
-   "store"
-  ],
-  "data": [
-   "store-data.js"
-  ],
-  "js": "Store.js",
-  "template": "store",
-  "global": "SPRING_STORE",
-  "subtitle": "Wear, make, decorate and taste"
- },
- {
-  "season": "halloween",
-  "module": "landing",
-  "dir": "Halloween Landing page",
-  "file": "HalloweenLanding.html",
-  "engines": [
-   "landing"
-  ],
-  "data": [
-   "../../shared/seasons/halloween.facts.js"
-  ],
-  "js": "HalloweenLanding.js",
-  "template": "landing"
- },
- {
-  "season": "christmas",
-  "module": "landing",
-  "dir": "Christmas Landing",
-  "file": "ChristmasLanding.html",
-  "engines": [
-   "landing"
-  ],
-  "data": [
-   "../../shared/seasons/christmas.facts.js"
-  ],
-  "js": "ChristmasLanding.js",
-  "template": "landing"
- },
- {
-  "season": "summer",
-  "module": "landing",
-  "dir": "Summer Landing",
-  "file": "SummerLanding.html",
-  "engines": [
-   "landing"
-  ],
-  "data": [
-   "../../shared/seasons/summer.facts.js"
-  ],
-  "js": "SummerLanding.js",
-  "template": "landing"
- },
- {
-  "season": "spring",
-  "module": "landing",
-  "dir": "SpringLanding",
-  "file": "SpringLanding.html",
-  "engines": [
-   "landing"
-  ],
-  "data": [
-   "../../shared/seasons/spring.facts.js"
-  ],
-  "js": "SpringLanding.js",
-  "template": "landing"
- }
+  {
+    "season": "halloween",
+    "module": "wheel",
+    "dir": "ActivityWheel",
+    "file": "ActivityWheel.html",
+    "engines": [
+      "summer/wheel-page"
+    ],
+    "data": [
+      "wheel-data.js",
+      "../Spectral%20Map/map-data.js"
+    ],
+    "js": "ActivityWheel.js"
+  },
+  {
+    "season": "halloween",
+    "module": "store",
+    "dir": "Halloween Store",
+    "file": "halloweenstore.html",
+    "engines": [
+      "shop"
+    ],
+    "data": [
+      "store-data.js"
+    ],
+    "js": "halloweenstore.js"
+  },
+  {
+    "season": "halloween",
+    "module": "weather",
+    "dir": "Weather",
+    "file": "Weather.html",
+    "engines": [
+      "weather"
+    ],
+    "data": [],
+    "js": "Weather.js"
+  },
+  {
+    "season": "halloween",
+    "module": "map",
+    "dir": "Spectral Map",
+    "file": "spectralmap.html",
+    "engines": [
+      "map",
+      "summer/map-page"
+    ],
+    "data": [
+      "map-data.js"
+    ],
+    "js": "spectralmap.js",
+    "leaflet": true
+  },
+  {
+    "season": "halloween",
+    "module": "countdown",
+    "dir": "Countdown",
+    "file": "Countdown.html",
+    "engines": [],
+    "data": [
+      "../../shared/seasons/halloween.facts.js"
+    ],
+    "js": "Countdown.js"
+  },
+  {
+    "season": "christmas",
+    "module": "weather",
+    "dir": "Weather Alert",
+    "file": "Weather.html",
+    "engines": [
+      "weather",
+      "christmas/shop-art"
+    ],
+    "data": [],
+    "js": "Weather.js"
+  },
+  {
+    "season": "summer",
+    "module": "weather",
+    "dir": "Weather",
+    "file": "Weather.html",
+    "engines": [
+      "weather",
+      "summer/shop-art"
+    ],
+    "data": [],
+    "js": "Weather.js"
+  },
+  {
+    "season": "spring",
+    "module": "weather",
+    "dir": "Weather",
+    "file": "Weather.html",
+    "engines": [
+      "weather"
+    ],
+    "data": [],
+    "js": "Weather.js"
+  },
+  {
+    "season": "halloween",
+    "module": "music",
+    "dir": "Halloween Music",
+    "file": "halloweenmusic.html",
+    "engines": [
+      "summer/music-page"
+    ],
+    "data": [
+      "music-data.js"
+    ],
+    "js": "halloweenmusic.js"
+  },
+  {
+    "season": "christmas",
+    "module": "music",
+    "dir": "Holiday Music",
+    "file": "HolidayMusic.html",
+    "engines": [
+      "christmas/hearth",
+      "summer/music-page"
+    ],
+    "data": [
+      "music-data.js"
+    ],
+    "js": "HolidayMusic.js"
+  },
+  {
+    "season": "summer",
+    "module": "music",
+    "dir": "Summer Beats",
+    "file": "SummerBeats.html",
+    "engines": [
+      "summer/music-page"
+    ],
+    "data": [
+      "music-data.js"
+    ],
+    "js": "SummerBeats.js"
+  },
+  {
+    "season": "spring",
+    "module": "music",
+    "dir": "Music area",
+    "file": "Musicarea.html",
+    "engines": [
+      "summer/music-page"
+    ],
+    "data": [
+      "music-data.js"
+    ],
+    "js": "Musicarea.js"
+  },
+  {
+    "season": "halloween",
+    "module": "pumpkin",
+    "dir": "Pumpkin Carving Game",
+    "file": "pumpkincarvinggame.html",
+    "engines": [
+      "pumpkin"
+    ],
+    "data": [],
+    "js": "pumpkincarvinggame.js"
+  },
+  {
+    "season": "christmas",
+    "module": "workshop",
+    "dir": "Christmas Game",
+    "file": "ChristmasGame.html",
+    "engines": [
+      "studio",
+      "arcade",
+      "christmas/shop-art"
+    ],
+    "data": [
+      "workshop-data.js",
+      "chimneydrop.js"
+    ],
+    "js": "ChristmasGame.js"
+  },
+  {
+    "season": "christmas",
+    "module": "wheel",
+    "dir": "ActivityWheel",
+    "file": "ActivityWheel.html",
+    "engines": [
+      "summer/wheel-page",
+      "christmas/hearth"
+    ],
+    "data": [
+      "wheel-data.js",
+      "../Holiday%20Map/map-data.js"
+    ],
+    "js": "ActivityWheel.js"
+  },
+  {
+    "season": "christmas",
+    "module": "store",
+    "dir": "Store",
+    "file": "Store.html",
+    "engines": [
+      "shop"
+    ],
+    "data": [
+      "store-data.js"
+    ],
+    "js": "Store.js"
+  },
+  {
+    "season": "christmas",
+    "module": "countdown",
+    "dir": "Countdown",
+    "file": "Countdown.html",
+    "engines": [],
+    "data": [
+      "../../shared/seasons/christmas.facts.js",
+      "../../shared/christmas/advent.js"
+    ],
+    "js": "Countdown.js"
+  },
+  {
+    "season": "christmas",
+    "module": "map",
+    "dir": "Holiday Map",
+    "file": "HolidayMap.html",
+    "engines": [
+      "map",
+      "summer/map-page"
+    ],
+    "data": [
+      "map-data.js"
+    ],
+    "js": "HolidayMap.js",
+    "leaflet": true
+  },
+  {
+    "season": "summer",
+    "module": "map",
+    "dir": "Summer Map",
+    "file": "SummerMap.html",
+    "engines": [
+      "map",
+      "summer/map-page"
+    ],
+    "data": [
+      "map-data.js"
+    ],
+    "js": "SummerMap.js",
+    "leaflet": true
+  },
+  {
+    "season": "spring",
+    "module": "map",
+    "dir": "Springmap",
+    "file": "Springmap.html",
+    "engines": [
+      "map",
+      "summer/map-page"
+    ],
+    "data": [
+      "map-data.js"
+    ],
+    "js": "Springmap.js",
+    "leaflet": true
+  },
+  {
+    "season": "summer",
+    "module": "game",
+    "dir": "Game",
+    "file": "Summer.html",
+    "engines": [
+      "arcade"
+    ],
+    "data": [
+      "conestack.js",
+      "surfhop.js"
+    ],
+    "js": "Summer.js"
+  },
+  {
+    "season": "summer",
+    "module": "wheel",
+    "dir": "ActivityWheel",
+    "file": "ActivityWheel.html",
+    "engines": [
+      "summer/shop-art",
+      "summer/wheel-page"
+    ],
+    "data": [
+      "wheel-data.js",
+      "../Summer%20Map/map-data.js"
+    ],
+    "js": "ActivityWheel.js"
+  },
+  {
+    "season": "summer",
+    "module": "store",
+    "dir": "Store",
+    "file": "SummerStore.html",
+    "engines": [
+      "summer/shop-art",
+      "summer/store-page"
+    ],
+    "data": [
+      "store-data.js"
+    ],
+    "js": "SummerStore.js"
+  },
+  {
+    "season": "spring",
+    "module": "wheel",
+    "dir": "Activity Wheel",
+    "file": "Activitywheel.html",
+    "engines": [
+      "summer/wheel-page"
+    ],
+    "data": [
+      "wheel-data.js",
+      "../Springmap/map-data.js"
+    ],
+    "js": "Activitywheel.js"
+  },
+  {
+    "season": "spring",
+    "module": "store",
+    "dir": "Store",
+    "file": "Store.html",
+    "engines": [
+      "shop"
+    ],
+    "data": [
+      "store-data.js"
+    ],
+    "js": "Store.js"
+  },
+  {
+    "season": "halloween",
+    "module": "landing",
+    "dir": "Halloween Landing page",
+    "file": "HalloweenLanding.html",
+    "engines": [
+      "landing"
+    ],
+    "data": [
+      "../../shared/seasons/halloween.facts.js"
+    ],
+    "js": "HalloweenLanding.js",
+    "template": "landing"
+  },
+  {
+    "season": "christmas",
+    "module": "landing",
+    "dir": "Christmas Landing",
+    "file": "ChristmasLanding.html",
+    "engines": [
+      "landing"
+    ],
+    "data": [
+      "../../shared/seasons/christmas.facts.js"
+    ],
+    "js": "ChristmasLanding.js",
+    "template": "landing"
+  },
+  {
+    "season": "summer",
+    "module": "landing",
+    "dir": "Summer Landing",
+    "file": "SummerLanding.html",
+    "engines": [
+      "landing"
+    ],
+    "data": [
+      "../../shared/seasons/summer.facts.js"
+    ],
+    "js": "SummerLanding.js",
+    "template": "landing"
+  },
+  {
+    "season": "spring",
+    "module": "landing",
+    "dir": "SpringLanding",
+    "file": "SpringLanding.html",
+    "engines": [
+      "landing"
+    ],
+    "data": [
+      "../../shared/seasons/spring.facts.js"
+    ],
+    "js": "SpringLanding.js",
+    "template": "landing"
+  },
+  {
+    "season": "christmas",
+    "module": "movies",
+    "dir": "Movie List",
+    "file": "ChristmasMovie.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "christmas/hearth",
+      "christmas/lists"
+    ],
+    "data": [
+      "Movie Data/ChristmasData_Part1.js",
+      "Movie Data/ChristmasData_Part2.js",
+      "Movie Data/ChristmasData_Part3.js",
+      "Movie Data/ChristmasData_Part4.js",
+      "Movie Data/ChristmasData_Part5.js",
+      "Movie Data/ChristmasData_Part6.js",
+      "Movie Data/ChristmasData_Part7.js",
+      "Movie Data/ChristmasData_Part8.js",
+      "Movie Data/ChristmasData_Part9.js",
+      "Movie Data/ChristmasData_Part10.js"
+    ],
+    "js": "ChristmasMovie.js",
+    "template": "summerlist",
+    "global": "christmasData",
+    "config": {
+      "keys": {
+        "saved": "festo_christmas_watchlist",
+        "liked": "festo_christmas_likes",
+        "seen": "festo_christmas_watched",
+        "taste": "festo_christmas_tag_affinity"
+      },
+      "savedName": "My watchlist",
+      "order": [
+        4,
+        10,
+        3,
+        16,
+        6,
+        7,
+        41,
+        18,
+        23,
+        9,
+        50,
+        1,
+        2,
+        5
+      ],
+      "groups": [
+        {
+          "label": "Blockbusters",
+          "cats": [
+            4,
+            6,
+            14,
+            18
+          ]
+        },
+        {
+          "label": "Animated",
+          "cats": [
+            2,
+            10,
+            20,
+            48,
+            50
+          ]
+        },
+        {
+          "label": "80s and 90s family",
+          "cats": [
+            3,
+            25,
+            37,
+            41,
+            44,
+            47
+          ]
+        },
+        {
+          "label": "Romance",
+          "cats": [
+            11,
+            12,
+            23,
+            24,
+            31,
+            39,
+            40,
+            46
+          ]
+        },
+        {
+          "label": "Action",
+          "cats": [
+            7,
+            17,
+            27,
+            49
+          ]
+        },
+        {
+          "label": "Old Hollywood",
+          "cats": [
+            1,
+            5,
+            21,
+            36,
+            43
+          ]
+        },
+        {
+          "label": "Road trips",
+          "cats": [
+            16
+          ]
+        },
+        {
+          "label": "Horror",
+          "cats": [
+            8,
+            9,
+            29
+          ]
+        }
+      ]
+    },
+    "page": {
+      "module": "movies",
+      "title": "Christmas Cinema",
+      "line": "A thousand films for the sofa.",
+      "art": [],
+      "credit": ""
+    }
+  },
+  {
+    "season": "christmas",
+    "module": "books",
+    "dir": "Book List",
+    "file": "ChristmasBook.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "christmas/hearth",
+      "christmas/lists"
+    ],
+    "data": [
+      "Data List/ChristmasReads_Data1.js",
+      "Data List/ChristmasReads_Data2.js",
+      "Data List/ChristmasReads_Data3.js",
+      "Data List/ChristmasReads_Data4.js",
+      "Data List/ChristmasReads_Data5.js"
+    ],
+    "js": "ChristmasBook.js",
+    "template": "summerlist",
+    "global": "christmasBookData",
+    "config": {
+      "keys": {
+        "saved": "festo_christmas_reading_list",
+        "liked": "festo_christmas_book_likes",
+        "seen": "festo_christmas_books_read",
+        "taste": "festo_christmas_book_tag_affinity"
+      },
+      "savedName": "My fireside list",
+      "prefer": [
+        "romantic-comedy",
+        "cozy",
+        "winter-wonderland",
+        "small-town-secrets",
+        "whodunit",
+        "childhood-wonder"
+      ]
+    },
+    "page": {
+      "module": "books",
+      "title": "Fireside Reads",
+      "line": "Five hundred books for a chair by the fire.",
+      "art": [
+        "books"
+      ],
+      "credit": ""
+    }
+  },
+  {
+    "season": "halloween",
+    "module": "movies",
+    "dir": "Halloween Movie List",
+    "file": "HalloweenMovie.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "halloween/lists"
+    ],
+    "data": [
+      "HalloweenData.js"
+    ],
+    "js": "HalloweenMovie.js",
+    "template": "summerlist",
+    "global": "halloweenData",
+    "config": {
+      "keys": {
+        "saved": "festo_halloween_watchlist",
+        "liked": "festo_halloween_likes",
+        "seen": "festo_halloween_watched",
+        "taste": "festo_halloween_tag_affinity"
+      },
+      "savedName": "My watchlist",
+      "groups": [
+        {
+          "label": "Slashers",
+          "cats": [
+            4,
+            6
+          ]
+        },
+        {
+          "label": "Ghosts and hauntings",
+          "cats": [
+            7,
+            12,
+            14
+          ]
+        },
+        {
+          "label": "Vampires, wolves, monsters",
+          "cats": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "label": "Witches",
+          "cats": [
+            3
+          ]
+        },
+        {
+          "label": "Funny",
+          "cats": [
+            11,
+            17,
+            19
+          ]
+        },
+        {
+          "label": "Animated",
+          "cats": [
+            2,
+            13,
+            17,
+            18
+          ]
+        },
+        {
+          "label": "Folk horror",
+          "cats": [
+            5
+          ]
+        },
+        {
+          "label": "Anime",
+          "cats": [
+            15,
+            16
+          ]
+        },
+        {
+          "label": "TV episodes",
+          "cats": [
+            14,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    "page": {
+      "module": "movies",
+      "title": "Movie Crypt",
+      "line": "601 films, from first scares to full dread.",
+      "credit": "Posters and plots via Wikipedia and Wikidata."
+    }
+  },
+  {
+    "season": "halloween",
+    "module": "books",
+    "dir": "Spooky Reads",
+    "file": "spookyreads.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "halloween/lists"
+    ],
+    "data": [
+      "Book Data/SpookyBook_Data1.js",
+      "Book Data/SpookyBook_Data2.js",
+      "Book Data/SpookyBook_Data3.js",
+      "Book Data/SpookyBook_Data4.js",
+      "Book Data/SpookyBook_Data5.js"
+    ],
+    "js": "spookyreads.js",
+    "template": "summerlist",
+    "global": "spookyBookData",
+    "config": {
+      "keys": {
+        "saved": "festo_spooky_reading_list",
+        "liked": "festo_spooky_book_likes",
+        "seen": "festo_spooky_books_read",
+        "taste": "festo_spooky_book_tag_affinity"
+      },
+      "savedName": "My coven list",
+      "prefer": [
+        "gothic-mystery",
+        "psychological-thriller",
+        "creature-feature",
+        "whodunit",
+        "small-town-secrets",
+        "manor-house"
+      ]
+    },
+    "page": {
+      "module": "books",
+      "title": "Spooky Reads",
+      "line": "Five hundred books to read with one lamp on.",
+      "credit": "Covers via Open Library and Google Books."
+    }
+  },
+  {
+    "season": "spring",
+    "module": "movies",
+    "dir": "Movie list",
+    "file": "SpringMovie.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "spring/lists"
+    ],
+    "data": [
+      "Movie Data/SpringData_Part1.js",
+      "Movie Data/SpringData_Part2.js",
+      "Movie Data/SpringData_Part3.js",
+      "Movie Data/SpringData_Part4.js",
+      "Movie Data/SpringData_Part5.js"
+    ],
+    "js": "SpringMovie.js",
+    "template": "summerlist",
+    "global": "springData",
+    "config": {
+      "keys": {
+        "saved": "festo_spring_watchlist",
+        "liked": "festo_spring_likes",
+        "seen": "festo_spring_watched",
+        "taste": "festo_spring_tag_affinity"
+      },
+      "savedName": "My watchlist",
+      "prefer": [
+        "spring-break",
+        "senior-prom",
+        "opening-day",
+        "spring-wedding",
+        "romantic-comedy",
+        "easter-sunday"
+      ],
+      "groups": [
+        {
+          "label": "Romance",
+          "cats": [
+            5,
+            6,
+            25
+          ]
+        },
+        {
+          "label": "Gardens",
+          "cats": [
+            18
+          ]
+        },
+        {
+          "label": "Baseball",
+          "cats": [
+            3
+          ]
+        },
+        {
+          "label": "Coming of age",
+          "cats": [
+            2,
+            10,
+            12
+          ]
+        },
+        {
+          "label": "Anime and Japan",
+          "cats": [
+            11
+          ]
+        },
+        {
+          "label": "Paris",
+          "cats": [
+            15,
+            20
+          ]
+        },
+        {
+          "label": "Road trips",
+          "cats": [
+            1,
+            17
+          ]
+        },
+        {
+          "label": "Outdoors",
+          "cats": [
+            7
+          ]
+        },
+        {
+          "label": "Ireland",
+          "cats": [
+            8
+          ]
+        },
+        {
+          "label": "Heists and cons",
+          "cats": [
+            16,
+            21
+          ]
+        },
+        {
+          "label": "Folk horror",
+          "cats": [
+            14,
+            24
+          ]
+        }
+      ]
+    },
+    "page": {
+      "module": "movies",
+      "title": "Garden Cinema",
+      "line": "491 films for the first warm evenings.",
+      "credit": "Posters and plots via Wikipedia and Wikidata."
+    }
+  },
+  {
+    "season": "spring",
+    "module": "books",
+    "dir": "Book List",
+    "file": "SpringBook.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog",
+      "spring/lists"
+    ],
+    "data": [
+      "Book Data/SpringBook_Data1.js",
+      "Book Data/SpringBook_Data2.js",
+      "Book Data/SpringBook_Data3.js",
+      "Book Data/SpringBook_Data4.js",
+      "Book Data/SpringBook_Data5.js"
+    ],
+    "js": "SpringBook.js",
+    "template": "summerlist",
+    "global": "springBookData",
+    "config": {
+      "keys": {
+        "saved": "festo_spring_reading_list",
+        "liked": "festo_spring_book_likes",
+        "seen": "festo_spring_books_read",
+        "taste": "festo_spring_book_tag_affinity"
+      },
+      "savedName": "My reading list",
+      "prefer": [
+        "romantic",
+        "cottagecore",
+        "nature-solitude",
+        "springtime-rebirth",
+        "english-countryside",
+        "whimsical"
+      ]
+    },
+    "page": {
+      "module": "books",
+      "title": "Spring Reads",
+      "line": "500 books for a park bench.",
+      "credit": "Covers via Open Library."
+    }
+  },
+  {
+    "season": "spring",
+    "module": "garden",
+    "dir": "Garden",
+    "file": "Garden.html",
+    "engines": [],
+    "data": [
+      "../../shared/spring/grow.js"
+    ],
+    "js": "Garden.js"
+  },
+  {
+    "season": "spring",
+    "module": "kitchen",
+    "dir": "Kitchen",
+    "file": "Kitchen.html",
+    "engines": [],
+    "data": [
+      "recipes.js"
+    ],
+    "js": "Kitchen.js"
+  },
+  {
+    "season": "spring",
+    "module": "clean",
+    "dir": "Fresh Start",
+    "file": "FreshStart.html",
+    "engines": [],
+    "data": [],
+    "js": "FreshStart.js"
+  },
+  {
+    "season": "spring",
+    "module": "countdown",
+    "dir": "Countdown",
+    "file": "Countdown.html",
+    "engines": [],
+    "data": [
+      "../../shared/seasons/spring.facts.js"
+    ],
+    "js": "Countdown.js"
+  },
+  {
+    "season": "summer",
+    "module": "movies",
+    "dir": "Movie List",
+    "file": "SummerMovie.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog"
+    ],
+    "data": [
+      "Movie Data/SummerData_Part1.js",
+      "Movie Data/SummerData_Part2.js",
+      "Movie Data/SummerData_Part3.js",
+      "Movie Data/SummerData_Part4.js",
+      "Movie Data/SummerData_Part5.js"
+    ],
+    "js": "SummerMovie.js",
+    "template": "summerlist",
+    "global": "summerData",
+    "config": {
+      "keys": {
+        "saved": "festo_summer_watchlist",
+        "liked": "festo_summer_likes",
+        "seen": "festo_summer_watched",
+        "taste": "festo_summer_tag_affinity"
+      },
+      "savedName": "My watchlist",
+      "groups": [
+        {
+          "label": "Blockbusters",
+          "cats": [
+            1,
+            10,
+            14
+          ]
+        },
+        {
+          "label": "Beach and islands",
+          "cats": [
+            2,
+            8,
+            12
+          ]
+        },
+        {
+          "label": "Road trips",
+          "cats": [
+            5
+          ]
+        },
+        {
+          "label": "Growing up",
+          "cats": [
+            3,
+            4,
+            25
+          ]
+        },
+        {
+          "label": "Romance",
+          "cats": [
+            7
+          ]
+        },
+        {
+          "label": "Sharks and creatures",
+          "cats": [
+            6,
+            23
+          ]
+        },
+        {
+          "label": "Slashers",
+          "cats": [
+            13
+          ]
+        },
+        {
+          "label": "Animated and family",
+          "cats": [
+            11,
+            17
+          ]
+        },
+        {
+          "label": "Sports",
+          "cats": [
+            15
+          ]
+        },
+        {
+          "label": "TV",
+          "cats": [
+            18,
+            20
+          ]
+        }
+      ]
+    },
+    "page": {
+      "module": "movies",
+      "title": "Summer Cinema",
+      "line": "Six hundred films for long, warm evenings.",
+      "credit": "",
+      "art": [
+        "movies"
+      ]
+    }
+  },
+  {
+    "season": "summer",
+    "module": "books",
+    "dir": "Book List",
+    "file": "SummerBook.html",
+    "engines": [
+      "covers",
+      "vault",
+      "catalog"
+    ],
+    "data": [
+      "Book Data/SummerBook_Data1.js",
+      "Book Data/SummerBook_Data2.js",
+      "Book Data/SummerBook_Data3.js",
+      "Book Data/SummerBook_Data4.js",
+      "Book Data/SummerBook_Data5.js"
+    ],
+    "js": "SummerBook.js",
+    "template": "summerlist",
+    "global": "summerBookData",
+    "config": {
+      "keys": {
+        "saved": "festo_summer_reading_list",
+        "liked": "festo_summer_book_likes",
+        "seen": "festo_summer_books_read",
+        "taste": "festo_summer_book_tag_affinity"
+      },
+      "savedName": "My beach bag",
+      "prefer": [
+        "seaside-town",
+        "island-community",
+        "tropical-resort",
+        "adventure-quest",
+        "psychological-thriller",
+        "coming-of-age"
+      ]
+    },
+    "page": {
+      "module": "books",
+      "title": "Beach Reads",
+      "line": "Five hundred books that survive sand and sunscreen.",
+      "art": [
+        "books"
+      ],
+      "credit": ""
+    }
+  }
 ]

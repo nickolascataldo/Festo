@@ -1,0 +1,71 @@
+/* ==========================================================================
+   FESTO PAGES · the home screen's look on every generated inside page (wheel, shop, map, music, weather, games).
+   Loaded last. Colours come from tokens.css; this file only maps them onto the .fx-* shell and flattens what the season themes add.
+   ========================================================================== */
+html.fh-shell {
+  --fx-font-body: var(--sans); --fx-font-display: var(--sans); --fx-font-serif: var(--sans); --fx-title-font: 800 1.4rem var(--sans);
+  --fx-bg: var(--page); --fx-surface: var(--card); --fx-surface-solid: var(--card); --fx-surface-2: var(--well); --fx-line: var(--line); --fx-line-soft: var(--line);
+  --fx-text: var(--ink); --fx-muted: var(--soft); --fx-accent: var(--act); --fx-accent-2: var(--act); --fx-accent-3: var(--t1); --fx-on-accent: var(--on-act); --fx-glow: var(--glow);
+  --fx-radius: 16px; --fx-radius-sm: 12px; --fx-card-bg: var(--card); --fx-card-border: 2px solid var(--line); --fx-card-shadow: var(--shadow);
+  --fx-btn-bg: var(--act); --fx-btn-color: var(--on-act); --fx-btn-border: 2px solid transparent; --fx-btn-radius: 12px; --fx-btn-shadow: none; --fx-btn-font: 800 .95rem var(--sans); --fx-btn-case: none; --fx-btn-track: 0;
+  --fx-frame-bg: var(--page); --fx-frame-line: var(--line); --fx-frame-shadow: var(--shadow); --fx-frame-radius: 24px; --fx-appbar-bg: transparent; --fx-tabs-bg: var(--card); --fx-tabs-h: 74px;
+}
+html.fh-shell .fx-body { color: var(--ink); font: 500 1rem/1.5 var(--sans); }
+
+/* the season's scene is a banner behind the title bar; content starts below it, on the page colour */
+html.fh-shell .fx-body { position: relative; background: var(--page); }
+html.fh-shell .fx-scene { position: absolute; bottom: auto; height: 172px; z-index: 0; background: var(--page); } html.fh-shell .fx-scene::before { display: none; }
+html.fh-shell .fx-scene::after { inset: auto 0 -1px; height: 96px; background: linear-gradient(transparent, var(--page)); }
+@view-transition { navigation: auto; } ::view-transition-group(world) { animation-duration: .45s; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+html.fh-shell .fx-scene .banner { view-transition-name: world; position: absolute; inset: 0; width: 100%; height: calc(100% - 2px); object-fit: cover; object-position: 50% 45%; }
+html.fh-shell .fx-app-frame { margin-block: 0; border: 0; border-radius: 0; box-shadow: none; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; } html.fh-shell .fx-app-frame::before, html.fh-shell .fx-app-frame::after { display: none; }
+html.fh-shell .fx-main { padding-top: 88px; }
+@media (min-width: 900px) { html.fh-shell .fx-scene { height: 320px; } html.fh-shell .fx-main { padding-top: 232px; } }
+
+/* title bar */
+html.fh-shell .fx-appbar { margin: 0; padding-block: 12px; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } html.fh-shell .fx-appbar::before, html.fh-shell .fx-appbar::after { display: none; }
+html.fh-shell .fx-apptitle { justify-self: center; max-width: 100%; padding: 9px 20px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); font: 800 1.2rem/1.2 var(--sans); letter-spacing: -.01em; text-transform: none; text-shadow: none; }
+html.fh-shell .fx-apptitle > span { background: none; color: inherit; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; filter: none; text-shadow: none; } html.fh-shell .fx-mascot { color: var(--act); filter: none; }
+html.fh-shell .fx-circle-btn, html.fh-shell .fx-circle-btn:hover, html.fh-shell .fx-circle-btn:active { border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: none; }
+
+/* type */
+html.fh-shell :is(.fx-h2, .fx-h3, .fx-sec-title, .fx-sidebar-title, .fx-listcard-title, .fx-feature-title, .fxwx-h4) { font-family: var(--sans); font-weight: 800; letter-spacing: -.01em; text-transform: none; color: var(--ink); background: none; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
+html.fh-shell .fx-h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.12; } html.fh-shell .fx-hero .fx-h2::before, html.fh-shell .fx-hero .fx-h2::after, html.fh-shell .fx-h2::after, html.fh-shell .fx-sec-title::before, html.fh-shell .fx-sec-title::after { display: none; }
+html.fh-shell :is(.fx-sec-title, .fx-sidebar-title) { font-size: 1.2rem; }
+html.fh-shell :is(.fx-eyebrow, .fxwx-h, .fxw-histlabel, .fxwx-stat-l) { font: 700 .9rem var(--sans); letter-spacing: 0; text-transform: none; text-shadow: none; } html.fh-shell :is(.fx-eyebrow, .fxwx-h) { color: var(--act); }
+html.fh-shell :is(.fx-sec-title a, .fx-sec-title button, .fxs-shop) { color: var(--act); font-family: var(--sans); letter-spacing: 0; text-transform: none; font-size: .9rem; } html.fh-shell .fx-muted { color: var(--soft); }
+
+/* surfaces */
+html.fh-shell :is(.fx-card, .fx-modal-card, .fx-feature, .fx-listcard, .fx-catcard, .fx-sheet-tile, .fx-tile) { border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: none; clip-path: none; }
+html.fh-shell :is(.fx-card, .fx-modal-card, .fx-feature, .fx-listcard, .fx-catcard, .fx-sheet-tile, .fx-tile, .fx-sheet-card)::before, html.fh-shell :is(.fx-card, .fx-modal-card, .fx-feature, .fx-listcard, .fx-catcard, .fx-sheet-tile, .fx-tile, .fx-sheet-card)::after { display: none; }
+html.fh-shell :is(.fx-tile, .fx-sheet-tile) { font: 800 .95rem var(--sans); letter-spacing: 0; text-transform: none; } html.fh-shell :is(.fx-tile, .fx-sheet-tile) > i { color: inherit; filter: none; }
+html.fh-shell :is(.fx-tile, .fx-sheet-tile):nth-child(4n+1) { background: var(--t0); } html.fh-shell :is(.fx-tile, .fx-sheet-tile):nth-child(4n+2) { background: var(--t1); } html.fh-shell :is(.fx-tile, .fx-sheet-tile):nth-child(4n+3) { background: var(--t2); } html.fh-shell :is(.fx-tile, .fx-sheet-tile):nth-child(4n) { background: var(--t3); }
+html.fh-shell :is(.fx-tile, .fx-sheet-tile):nth-child(n) { color: var(--tile-ink); } html.fh-shell :is(.fx-tile, .fx-sheet-tile) :is(span, small, .fx-muted) { color: inherit; opacity: 1; } html.fh-shell :is(.fx-tile.is-on, .fx-tile:hover, .fx-sheet-tile.is-active, .fx-sheet-tile:hover) { border-color: var(--ink); box-shadow: none; }
+html.fh-shell :is(.fx-feature-art, .fx-listcard-art) { border: 0; border-radius: 12px; background: var(--t1); color: var(--tile-ink); } html.fh-shell :is(.fx-feature-art, .fx-listcard-art) > i { color: inherit; filter: none; }
+html.fh-shell .fx-sheet-card { border: 2px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--page); color: var(--ink); box-shadow: var(--shadow); } html.fh-shell .fx-modal-close { border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+html.fh-shell :is(.fx-empty, .fx-soon) { border: 2px dashed var(--line); background: var(--card); color: var(--ink); } html.fh-shell .fx-toast { border: 0; border-radius: 12px; background: var(--ink); color: var(--page); font: 700 .95rem var(--sans); box-shadow: var(--shadow); }
+
+/* controls */
+html.fh-shell .fx-btn, html.fh-shell .fx-btn:hover, html.fh-shell .fx-btn:active { border: 2px solid transparent; border-radius: 12px; background: var(--act); color: var(--on-act); font: 800 .95rem var(--sans); letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: none; clip-path: none; } html.fh-shell .fx-btn::before, html.fh-shell .fx-btn::after { display: none; }
+html.fh-shell .fx-btn--ghost, html.fh-shell .fx-btn--ghost:hover, html.fh-shell .fx-btn--ghost:active { border-color: var(--line); background: var(--card); color: var(--ink); } html.fh-shell .fx-btn--ghost:hover { border-color: var(--act); }
+html.fh-shell .fx-pill, html.fh-shell .fx-pill:hover { border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 700 .88rem var(--sans); letter-spacing: 0; text-transform: none; box-shadow: none; } html.fh-shell .fx-pill:hover { border-color: var(--act); } html.fh-shell .fx-pill.is-active { border-color: var(--act); background: var(--act); color: var(--on-act); box-shadow: none; }
+html.fh-shell :is(.fx-input, .fx-select) { border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 1rem var(--sans); box-shadow: none; } html.fh-shell .fx-input::placeholder { color: var(--soft); } html.fh-shell :is(.fx-input, .fx-select):focus { border-color: var(--act); box-shadow: 0 0 0 3px rgba(var(--glow), .25); outline: none; } html.fh-shell .fx-select option { background: var(--card); color: var(--ink); }
+html.fh-shell .fx-badge { border: 0; background: var(--t1); color: var(--tile-ink); letter-spacing: 0; text-transform: none; } html.fh-shell .fx-switch span { background: var(--line); } html.fh-shell .fx-switch input:checked + span { background: var(--act); }
+html.fh-shell :is(.fxs-act.is-on, .fxs-bar .fx-circle-btn.is-on, .fx-rail-btn.is-active) { background: var(--act); color: var(--on-act); } html.fh-shell .fx-rail { border: 2px solid var(--line); background: var(--card); box-shadow: none; }
+
+/* tab bar */
+html.fh-shell .fx-tabs { left: 0; right: 0; bottom: 0; width: auto; height: calc(var(--fx-tabs-h) + env(safe-area-inset-bottom, 0px)); padding: 0 8px env(safe-area-inset-bottom, 0px); transform: none; border: 0; border-top: 2px solid var(--line); border-radius: 0; background: var(--card); box-shadow: none; clip-path: none; -webkit-mask: none; mask: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.fh-shell .fx-tabs::before, html.fh-shell .fx-tabs::after, html.fh-shell .fx-tab::before, html.fh-shell .fx-tab::after, html.fh-shell .fx-fab::before, html.fh-shell .fx-fab::after { display: none; }
+html.fh-shell .fx-tab, html.fh-shell .fx-tab:hover { height: var(--fx-tabs-h); border: 0; background: none; color: var(--soft); font: 700 .8rem var(--sans); letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: none; } html.fh-shell .fx-tab:hover { color: var(--ink); } html.fh-shell .fx-tab.is-active { color: var(--act); } html.fh-shell .fx-tab i, html.fh-shell .fx-tab.is-active i { filter: none; text-shadow: none; }
+html.fh-shell .fx-fab, html.fh-shell .fx-fab:hover, html.fh-shell .fx-fab.is-active { align-self: center; width: 58px; height: 58px; margin: 0; transform: none; border: 0; border-radius: 16px; background: var(--act); color: var(--on-act); box-shadow: none; clip-path: none; filter: none; }
+@media (min-width: 900px) { html.fh-shell .fx-tabs { left: 50%; right: auto; bottom: 16px; width: 560px; transform: translateX(-50%); border: 2px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); } }
+
+/* wheel: a plain spin button, no ornate hub */
+html.fh-shell .fxw-hub { width: 20%; height: 20%; border: 5px solid #fff; background: var(--act); color: var(--on-act); font: 800 1.1rem var(--sans); letter-spacing: 0; box-shadow: none; } html.fh-shell .fxw-canvas { filter: none; } html.fh-shell .fxw-pointer { filter: none; } html.fh-shell .fxw-host::before { display: none; } html.fh-shell .fxw-result { border-color: var(--line); }
+
+/* background music chip */
+html.fh-shell .fr-mini { --fr-bg: var(--card); --fr-ink: var(--ink); --fr-sub: var(--soft); --fr-acc: var(--act); --fr-line: var(--line); border-radius: 16px; font-family: var(--sans); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 2px var(--line), var(--shadow); } html.fh-shell .fr-txt small { font-size: .75rem; letter-spacing: 0; text-transform: none; } html.fh-shell .fr-txt b { font-size: .9rem; letter-spacing: 0; }
+:where(html.fh-shell) :focus-visible { outline: 3px solid var(--act); outline-offset: 2px; }
+
+/* shop: each department wears a part of the season's picture, with its icon as a small badge */
+html.fh-shell .has-pic { background-size: cover; } html.fh-shell .fx-feature-art.has-pic { place-items: end start; } html.fh-shell .has-pic > i { display: grid; place-items: center; width: 38px; height: 38px; margin: 8px; border-radius: 10px; background: var(--card); color: var(--ink); font-size: 1rem; } html.fh-shell .fx-listcard-art.has-pic > i { display: none; }

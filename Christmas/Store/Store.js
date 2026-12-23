@@ -1,4 +1,25 @@
-Festo.dom.ready(function () {
-  var main = Festo.shell.mount({ season: 'christmas', module: 'store', subtitle: 'Apparel, decor, crafts and treats' });
-  Festo.guard('the shop', function () { FestoStore.mount(main, window.CHRISTMAS_STORE); });
-});
+/* Christmas Magic Shop: the shared shop (shared/engines/shop.js) with four photo departments, plus a gift list that suggests ideas and tracks what's wrapped. */
+(function () {
+  'use strict';
+  var F = Festo, h = F.dom.h, S = FestoSummer, Ph = FestoPhoto, KEY = 'festo_christmas_gifts';
+
+  /* ---------- who's left to buy for ---------- */
+  function planner(shop) {
+    var KIND = { cozy: ['Homebody', ['cozy']], cook: ['Cook', ['kitchen', 'baking']], kid: ['Kid', ['kids']], sweet: ['Sweet tooth', ['chocolate', 'sweet', 'candy']], maker: ['Maker', ['yarn', 'sewing', 'needlework', 'wall']], host: ['Host', ['mantel', 'dining', 'door', 'shelf']], party: ['Life of the party', ['party', 'funny']], sip: ['Tea or cocoa fan', ['drinks', 'cocoa']] };
+    var gl = F.store.get(KEY, []) || [], name = h('input', { type: 'text', maxlength: '24', placeholder: 'Who is it for?', 'aria-label': 'Name', autocomplete: 'off' }), kind = h('select', { class: 'pick-s', 'aria-label': 'What they\u2019re like' }, Object.keys(KIND).map(function (k) { return h('option', { value: k }, KIND[k][0]); })), rows = h('ul', { class: 'gl-l' }), sum = h('p', { class: 'gl-n', role: 'status' });
+    function idea(k, not) { var t = (KIND[k] || KIND.cozy)[1], used = gl.map(function (g) { return g.id; }), l = shop.items.filter(function (x) { return x.id !== not && x.tags.some(function (y) { return t.indexOf(y) >= 0; }); }), fresh = l.filter(function (x) { return used.indexOf(x.id) < 0; }); l = fresh.length ? fresh : l; return l[Math.floor(Math.random() * l.length)].id; }
+    function keep() { F.store.set(KEY, gl); show(); }
+    function row(g) { var x = shop.by[g.id] || shop.items[0]; return h('li', { class: g.ok ? 'is-ok' : '' }, h('button', { class: 'gl-c', type: 'button', role: 'checkbox', 'aria-checked': String(!!g.ok), 'aria-label': 'Wrapped: ' + g.name, onclick: function () { g.ok = !g.ok; keep(); if (g.ok) S.toast(gl.every(function (y) { return y.ok; }) ? 'That\u2019s everyone. Go put your feet up.' : g.name + ' is done.'); } }, g.ok ? S.raw('span', null, S.line('check')) : null), h('button', { class: 'gl-g', type: 'button', onclick: function () { shop.open(x); } }, Ph.img(x.id, 64, 64), h('span', null, h('b', null, g.name), h('small', null, x.title))), h('button', { class: 'txt', type: 'button', 'aria-label': 'Another idea for ' + g.name, onclick: function () { g.id = idea(g.kind, g.id); g.ok = false; keep(); } }, 'Swap'), S.raw('button', { class: 'ico', type: 'button', 'aria-label': 'Remove ' + g.name, onclick: function () { var old = gl.slice(); gl.splice(gl.indexOf(g), 1); keep(); S.toast('Removed ' + g.name, function () { gl = old; keep(); }); } }, S.line('close'))); }
+    function show() { rows.textContent = ''; gl.forEach(function (g) { rows.appendChild(row(g)); }); if (!gl.length) rows.appendChild(h('li', { class: 'none' }, h('span', { class: 'gl-q' }, [['Mom', 'cozy'], ['Dad', 'cook'], ['The kids', 'kid'], ['Grandma', 'sip'], ['A neighbor', 'sweet'], ['The host', 'host']].map(function (q) { return h('button', { class: 'chip', type: 'button', onclick: function () { gl.push({ name: q[0], kind: q[1], id: idea(q[1]), ok: false }); keep(); } }, '+ ' + q[0]); })))); sum.textContent = gl.length ? gl.filter(function (g) { return g.ok; }).length + ' of ' + gl.length + ' wrapped' : ''; }
+    var d = F.now(), left = Math.ceil((new Date(d.getFullYear(), 11, 25) - d) / 864e5), late = left > 0 && left <= 4 ? (left === 1 ? 'Christmas is tomorrow.' : 'Christmas is in ' + left + ' days.') + ' Look for same-day delivery or store pickup.' : left > 4 && left < 100 ? left + ' days to go. Order anything personalized first.' : 'Add a name and we\u2019ll suggest a gift.';
+    show(); return h('section', { class: 'ms-gl', id: 'gifts' }, h('h2', null, 'Who\u2019s left to buy for?'), h('p', null, late), h('form', { class: 'gl-f', onsubmit: function (e) { e.preventDefault(); var v = name.value.trim(); if (!v) { name.focus(); return; } gl.push({ name: v, kind: kind.value, id: idea(kind.value), ok: false }); name.value = ''; keep(); } }, name, kind, h('button', { class: 'btn', type: 'submit' }, 'Get an idea')), rows, sum);
+  }
+
+  FestoShop({
+    data: window.CHRISTMAS_STORE, photo: Ph, h1: 'Christmas Magic Shop', find: 'Search the Christmas shop', bag: 'workshop', extra: planner,
+    dept: { apparel: ['ca02', 'Find your festive look', 'Shop apparel'], decor: ['room', 'Deck your halls with joy', 'Explore decor'], crafts: ['craft', 'Create holiday magic', 'Get inspired'], treats: ['cocoa', 'Sweet seasonal goodies', 'Find treats'] },
+    short: { crafts: 'Arts & Crafts', treats: 'Holiday Treats' }, names: { apparel: 'Winter Apparel', decor: 'Home Decorations', crafts: 'Craft Kits', treats: 'Holiday Treats' },
+    featuredTitle: 'Featured gifts', featured: ['ct14', 'cd02', 'cr02', 'ca01', 'cd05', 'ca12', 'ct08', 'cd11'], kitsTitle: 'Everything for one evening',
+    kits: [['Tree-trimming night', 'Lights first, then the breakables.', ['cd06', 'cd05', 'cd14', 'ct01', 'cd03', 'ca12'], 'cd05'], ['Cookie day', 'Flour everywhere, and that\u2019s fine.', ['cr08', 'ca11', 'ct04', 'ct13', 'cr02'], 'dough'], ['Christmas Eve in', 'Matching pajamas are not optional.', ['ca02', 'ct11', 'ct14', 'cd12', 'ca04', 'ct06'], 'fire']]
+  });
+})();

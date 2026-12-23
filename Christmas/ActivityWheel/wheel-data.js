@@ -3,7 +3,7 @@
 window.CHRISTMAS_WHEEL = {
   season: 'christmas',
   saveKey: 'festo_christmas_plan',
-  eyebrow: 'Holiday indecision, solved',
+  eyebrow: 'Spin for tonight\u2019s plan',
   headline: 'Spin for Tonight',
   emptyIcon: 'gift',
   ariaLabel: 'Holiday activity wheel',

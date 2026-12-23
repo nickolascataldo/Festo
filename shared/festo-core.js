@@ -57,6 +57,15 @@
     }
   };
 
+  /* ---------- How long until a season (used by the picker and every home screen) ---------- */
+  Festo.until = function (c, now) {
+    var y = now.getFullYear(), win = c.mode === 'window';
+    var a = win ? new Date(y, c.start.month - 1, c.start.day) : new Date(y, c.month - 1, c.day);
+    var b = win ? new Date(y, c.end.month - 1, c.end.day + 1) : new Date(y, c.month - 1, c.day + 1);
+    var on = now >= a && now < b, t = on ? b : now < a ? a : new Date(y + 1, a.getMonth(), a.getDate());
+    return { on: on, date: t, seconds: Math.max(0, Math.floor((t - now) / 1000) - (t.getTimezoneOffset() - now.getTimezoneOffset()) * 60) };   /* a clock change must not shorten a day */
+  };
+
   /* ---------- Small utilities ---------- */
   var util = Festo.util = {
     clamp: function (n, lo, hi) { return Math.min(hi, Math.max(lo, n)); },
@@ -368,8 +377,16 @@
       if (!path) return '#';
       u = new URL((s.root ? s.root + '/' : '') + path, Festo.rootUrl).href;
     }
+    if (query && query.charAt(0) === '#') return u + query;
     return query ? u + (u.indexOf('?') < 0 ? '?' : '&') + query : u;
   };
+
+  /* Remember the last page opened inside a season, so the main page can offer a way back to it. */
+  document.addEventListener('DOMContentLoaded', function () {
+    Object.keys(seasons).forEach(function (id) {
+      if (id !== 'hub') seasons[id].modules.forEach(function (m) { if (new URL(Festo.url(id, m.id)).pathname === location.pathname) Festo.store.set('festo_last_page', { season: id, module: m.id }); });
+    });
+  });
 
   /* ---------- Fonts ---------- */
   Festo.loadFonts = function (seasonId) {

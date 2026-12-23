@@ -7,16 +7,16 @@ window.SUMMER_STORE = {
   eyebrow: 'Swim · wear · outdoors · eat',
   retailers: ['amazon', 'etsy', 'target', 'walmart'],
   categories: [
-    { id: 'swim', label: 'Swimwear', icon: 'person-swimming', color: '#0a93b8', blurb: 'Suits, cover-ups and pool gear' },
-    { id: 'apparel', label: 'Apparel', icon: 'shirt', color: '#ff5a3c', blurb: 'Light layers, hats and sandals' },
-    { id: 'outdoor', label: 'Outdoor Decor', icon: 'campground', color: '#2f9e44', blurb: 'Patio, string lights and lawn games' },
-    { id: 'food', label: 'Summer Foods', icon: 'ice-cream', color: '#e8478f', blurb: 'Grill, freeze and chill' }
+    { id: 'swim', pic: 'summer-game', label: 'Swimwear', icon: 'person-swimming', color: '#0a93b8', blurb: 'Suits, cover-ups and pool gear' },
+    { id: 'apparel', pic: 'summer-sand', label: 'Apparel', icon: 'shirt', color: '#ff5a3c', blurb: 'Light layers, hats and sandals' },
+    { id: 'outdoor', pic: 'summer-movies', label: 'Outdoor Decor', icon: 'campground', color: '#2f9e44', blurb: 'Patio, string lights and lawn games' },
+    { id: 'food', pic: 'summer-wheel', label: 'Summer Foods', icon: 'ice-cream', color: '#e8478f', blurb: 'Grill, freeze and chill' }
   ],
   items: [
     /* Swimwear */
     { id: 'ss01', cat: 'swim', title: 'Board shorts', blurb: 'Quick-dry shorts with a drawcord and a back pocket for a key.', tier: 2, tags: ['mens', 'surf', 'pool'], q: 'quick dry board shorts', featured: true },
     { id: 'ss02', cat: 'swim', title: 'One-piece swimsuit', blurb: 'Chlorine-resistant fabric for laps or lazy days.', tier: 2, tags: ['womens', 'pool', 'laps'], q: 'chlorine resistant one piece swimsuit', featured: true },
-    { id: 'ss03', cat: 'swim', title: 'Two-piece swim set', blurb: 'Mix-and-match tops and bottoms in solid colours.', tier: 2, tags: ['womens', 'beach'], q: 'mix and match bikini set' },
+    { id: 'ss03', cat: 'swim', title: 'Two-piece swim set', blurb: 'Mix-and-match tops and bottoms in solid colors.', tier: 2, tags: ['womens', 'beach'], q: 'mix and match bikini set' },
     { id: 'ss04', cat: 'swim', title: 'Rash guard', blurb: 'Long or short sleeve, UPF-rated, keeps the sun off your back.', tier: 2, tags: ['sun safety', 'surf', 'kids'], q: 'upf 50 rash guard' },
     { id: 'ss05', cat: 'swim', title: 'Swim trunks for kids', blurb: 'Bright prints and a soft lining that does not chafe.', tier: 1, tags: ['kids', 'pool'], q: 'kids swim trunks' },
     { id: 'ss06', cat: 'swim', title: 'Goggles', blurb: 'Anti-fog lenses and a silicone seal. Try them on in the shop.', tier: 1, tags: ['laps', 'kids', 'pool'], q: 'anti fog swim goggles' },
@@ -68,7 +68,7 @@ window.SUMMER_STORE = {
     { id: 'sf07', cat: 'food', title: 'Watermelon slicer', blurb: 'Cuts a melon into neat wedges.', tier: 1, tags: ['kitchen', 'party'], q: 'watermelon slicer cutter' },
     { id: 'sf08', cat: 'food', title: 'Lemonade pitcher', blurb: 'A glass pitcher with a lid and a spout.', tier: 1, tags: ['drinks', 'party'], q: 'glass pitcher with lid lemonade' },
     { id: 'sf09', cat: 'food', title: 'Slow-roasted BBQ spice rub', blurb: 'A mild, smoky blend for ribs, chicken and corn.', tier: 1, tags: ['grill', 'gift'], q: 'bbq dry rub seasoning set' },
-    { id: 'sf10', cat: 'food', title: 'Fruit infuser bottle', blurb: 'Water flavoured with berries and mint.', tier: 1, tags: ['hydration', 'kids'], q: 'fruit infuser water bottle' },
+    { id: 'sf10', cat: 'food', title: 'Fruit infuser bottle', blurb: 'Water flavored with berries and mint.', tier: 1, tags: ['hydration', 'kids'], q: 'fruit infuser water bottle' },
     { id: 'sf11', cat: 'food', title: 'Shaved ice machine', blurb: 'Syrup and a hand-crank block grinder.', tier: 2, tags: ['frozen', 'party'], q: 'shaved ice machine' },
     { id: 'sf12', cat: 'food', title: 'Picnic basket', blurb: 'A wicker basket with plates and cutlery for two.', tier: 2, tags: ['picnic', 'gift'], q: 'picnic basket set for two' },
     { id: 'sf13', cat: 'food', title: 'S\'mores kit', blurb: 'Graham crackers, chocolate bars and long skewers.', tier: 1, tags: ['campfire', 'kids'], q: 'smores kit skewers' },

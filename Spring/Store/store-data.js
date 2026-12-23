@@ -7,15 +7,15 @@ window.SPRING_STORE = {
   eyebrow: 'Wear · make · decorate · taste',
   retailers: ['amazon', 'etsy', 'target', 'walmart'],
   categories: [
-    { id: 'clothing', label: 'Clothing', icon: 'shirt', color: '#d8506f', blurb: 'Light layers, rain gear and sun hats' },
-    { id: 'crafts', label: 'Crafts', icon: 'palette', color: '#8d7bc9', blurb: 'Press, paint, plant and stitch' },
-    { id: 'decor', label: 'Decoration', icon: 'seedling', color: '#4f8a4c', blurb: 'Wreaths, planters and garden accents' },
-    { id: 'food', label: 'Food', icon: 'cake-candles', color: '#c9902a', blurb: 'Bakes, brunch and tea-table treats' }
+    { id: 'clothing', pic: 'spring-gloves', label: 'Clothing', icon: 'shirt', color: '#d8506f', blurb: 'Light layers, rain gear and sun hats' },
+    { id: 'crafts', pic: 'spring-books', label: 'Crafts', icon: 'palette', color: '#8d7bc9', blurb: 'Press, paint, plant and stitch' },
+    { id: 'decor', pic: 'spring-store', label: 'Decoration', icon: 'seedling', color: '#4f8a4c', blurb: 'Wreaths, planters and garden accents' },
+    { id: 'food', pic: 'spring-wheel', label: 'Food', icon: 'cake-candles', color: '#c9902a', blurb: 'Bakes, brunch and tea-table treats' }
   ],
   items: [
     /* Clothing */
-    { id: 'pc01', cat: 'clothing', title: 'Light rain jacket', blurb: 'Packable, with a hood and taped seams. Choose a colour you will see in a crowd.', tier: 2, tags: ['rain', 'layers'], q: 'packable rain jacket women men', featured: true },
-    { id: 'pc02', cat: 'clothing', title: 'Rain boots', blurb: 'Rubber boots with a cushioned insole. Roll-down cuffs fit better under trousers.', tier: 2, tags: ['rain', 'kids', 'garden'], q: 'rain boots adult kids', featured: true },
+    { id: 'pc01', cat: 'clothing', title: 'Light rain jacket', blurb: 'Packable, with a hood and taped seams. Choose a color you will see in a crowd.', tier: 2, tags: ['rain', 'layers'], q: 'packable rain jacket women men', featured: true },
+    { id: 'pc02', cat: 'clothing', title: 'Rain boots', blurb: 'Rubber boots with a cushioned insole. Roll-down cuffs fit better over pants.', tier: 2, tags: ['rain', 'kids', 'garden'], q: 'rain boots adult kids', featured: true },
     { id: 'pc03', cat: 'clothing', title: 'Floral midi dress', blurb: 'A cotton or viscose dress with pockets for the picnic.', tier: 2, tags: ['dressy', 'womens'], q: 'floral midi dress cotton pockets' },
     { id: 'pc04', cat: 'clothing', title: 'Denim jacket', blurb: 'The classic spring layer. Wash it a few times to soften.', tier: 2, tags: ['layers', 'classic'], q: 'denim jacket classic' },
     { id: 'pc05', cat: 'clothing', title: 'Straw sun hat', blurb: 'A wide brim and a chin cord for breezy days.', tier: 1, tags: ['sun safety', 'garden'], q: 'wide brim straw sun hat chin strap' },
@@ -30,7 +30,7 @@ window.SPRING_STORE = {
     { id: 'pc14', cat: 'clothing', title: 'Tote bag', blurb: 'A sturdy canvas tote for the market.', tier: 1, tags: ['market', 'gift'], q: 'canvas market tote bag' },
     /* Crafts */
     { id: 'pk01', cat: 'crafts', title: 'Flower press kit', blurb: 'Wooden boards, straps and blotting paper. Press a bloom a week.', tier: 1, tags: ['kids', 'flowers'], q: 'flower press kit wooden', featured: true },
-    { id: 'pk02', cat: 'crafts', title: 'Watercolour travel set', blurb: 'A pocket palette and a water brush for sketching outside.', tier: 1, tags: ['painting', 'portable'], q: 'watercolor travel set water brush', featured: true },
+    { id: 'pk02', cat: 'crafts', title: 'Watercolor travel set', blurb: 'A pocket palette and a water brush for sketching outside.', tier: 1, tags: ['painting', 'portable'], q: 'watercolor travel set water brush', featured: true },
     { id: 'pk03', cat: 'crafts', title: 'Terrarium kit', blurb: 'A glass jar, a layer of soil, a layer of moss and a small plant.', tier: 2, tags: ['plants', 'kids'], q: 'terrarium kit glass jar' },
     { id: 'pk04', cat: 'crafts', title: 'Seed starter tray', blurb: 'A tray with a clear dome to sprout seeds before planting out.', tier: 1, tags: ['garden', 'practical'], q: 'seed starter tray with dome' },
     { id: 'pk05', cat: 'crafts', title: 'Embroidery hoop kit', blurb: 'A starter kit with a floral pattern and a clear guide.', tier: 1, tags: ['stitching', 'quiet'], q: 'floral embroidery kit beginner' },

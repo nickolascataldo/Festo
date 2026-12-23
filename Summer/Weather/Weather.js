@@ -1,12 +1,74 @@
-Festo.dom.ready(function () {
-  var main = Festo.shell.mount({ season: 'summer', module: 'weather', subtitle: "UV index and sunburn advice" });
-  Festo.guard('the weather page', function () {
-    FestoWeather.mount(main, {
-      season: 'summer',
-      title: "Weather & Sun Safety",
-      eyebrow: "Stay sun-smart",
-      sub: "Temperature, wind, rain and a colour-coded UV index with sunburn advice.",
-      widgets: ["now","uv","temp","wind","rain","hourly","daily","sun","moon"]
-    });
-  });
-});
+/* Sun and weather: the sun's path today, the UV scale, the next 24 hours, a week, a sunscreen timer and the moon. Forecast: Open-Meteo. */
+(function () {
+  'use strict';
+  var F = Festo, h = F.dom.h, S = FestoSummer, W = FestoWeather, w = W._pure, P = S.page({ module: 'weather', line: 'UV, heat and the best hours for the beach.', art: ['weather'], credit: 'Forecast by Open-Meteo.' });
+  var units = F.store.get('festo_units', 'imperial'), loc, INK = 'stroke="#0f3546" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  function deg(v) { return Math.round(v) + '\u00b0'; } function F_(v) { return units === 'imperial' ? v : v * 1.8 + 32; } function mph(v) { return units === 'imperial' ? v : v / 1.609; }
+  function band(v) { v = Math.round(v); return S.uv.bands.filter(function (b) { return v < b[0]; })[0]; }
+
+  /* small sky drawings, one per kind of weather */
+  var SUN = '<circle cx="32" cy="32" r="13" fill="#ffd23f"/><path d="M32 7v5M32 52v5M7 32h5M52 32h5M14 14l4 4M46 46l4 4M50 14l-4 4M18 46l-4 4"/>', CL = function (c, x, y) { return '<path transform="translate(' + x + ' ' + y + ')" d="M14 40a10 10 0 0 1 1-20 14 14 0 0 1 27-2 11 11 0 0 1 3 22z" fill="' + c + '"/>'; };
+  function sky(code, day) {
+    var s = code <= 1 ? (day === 0 ? '<path d="M40 8A24 24 0 1 0 56 40 20 20 0 0 1 40 8z" fill="#ffe9a8"/>' : SUN) : code === 2 ? '<g transform="translate(12 -8) scale(.8)">' + (day === 0 ? '<path d="M40 8A24 24 0 1 0 56 40 20 20 0 0 1 40 8z" fill="#ffe9a8"/>' : SUN) + '</g>' + CL('#fff', 0, 12) : code === 3 ? CL('#dfe9ee', 4, 6) : code <= 48 ? CL('#dfe9ee', 4, -4) + '<path d="M10 46h40M18 55h32"/>' :
+      code >= 95 ? CL('#a9b9c4', 4, -6) + '<path d="M34 34l-9 13h9l-4 12 13-17h-9l5-8z" fill="#ffd23f"/>' : (code >= 71 && code <= 77) || code === 85 || code === 86 ? CL('#fff', 4, -6) + '<path d="M20 44v10M15 49h10M40 44v10M35 49h10"/>' : CL('#c9d9e2', 4, -6) + '<path d="M20 43l-4 11M32 43l-4 11M44 43l-4 11" stroke="#1f86c9"/>';
+    return '<svg class="sky-i" viewBox="0 0 64 64" aria-hidden="true" fill="none" ' + INK + '>' + s + '</svg>';
+  }
+
+  /* ---------- place, units ---------- */
+  var box = h('input', { type: 'search', placeholder: 'Your city', 'aria-label': 'Change city', autocomplete: 'off' }), towns = h('div', { class: 'hits', hidden: true }), find = h('div', { class: 'search wx-find' }, S.raw('span', { class: 'search-i' }, S.line('find')), box, towns);
+  var unit = h('div', { class: 'seg', role: 'group', 'aria-label': 'Units' }, [['imperial', '\u00b0F'], ['metric', '\u00b0C']].map(function (x) { return h('button', { type: 'button', 'aria-label': x[0] === 'imperial' ? 'Fahrenheit' : 'Celsius', 'aria-pressed': String(units === x[0]), onclick: function (e) { units = x[0]; F.store.set('festo_units', units); [].forEach.call(unit.children, function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); }); load(); } }, x[1]); }));
+  var me = S.raw('button', { class: 'btn alt', type: 'button', onclick: function () { F.geo.get({ ask: true, season: 'summer' }).then(function (l) { if (l.source !== 'device') { S.toast('Your browser didn\u2019t share a location. Type your city instead.'); return; } loc = l; load(); }); } }, S.line('here') + '<span>Near me</span>');
+  box.addEventListener('input', F.dom.debounce(function () { var q = box.value.trim(); towns.hidden = true; if (q.length < 2) return; F.geo.search(q).then(function (l) { if (box.value.trim() !== q) return; towns.textContent = ''; l.slice(0, 5).forEach(function (x) { towns.appendChild(h('button', { type: 'button', onclick: function () { box.value = ''; towns.hidden = true; F.geo.save(x); loc = Object.assign({ source: 'saved' }, x); load(); } }, x.label)); }); towns.hidden = !towns.children.length; }, function () {}); }, 260));
+  find.addEventListener('focusout', function (e) { if (!find.contains(e.relatedTarget)) towns.hidden = true; });
+  var out = h('div', { class: 'wx', 'aria-live': 'polite' }, h('p', { class: 'wx-wait' }, 'Checking the sky\u2026'));
+  P.main.classList.add('wrap'); P.main.appendChild(h('div', { class: 'wx-bar' }, find, me, unit)); P.main.appendChild(out);
+
+  /* ---------- the sun's path ---------- */
+  function mins(t) { return +t.slice(11, 13) * 60 + +t.slice(14, 16); }
+  function path(m) {
+    var d = m.daily[0], a = mins(d.sunrise), z = mins(d.sunset), n = mins(m.now.time), k = (n - a) / (z - a), up = k >= 0 && k <= 1, t = Math.PI * (1 - Math.max(0, Math.min(1, k))), x = 300 + Math.cos(t) * 240, y = 236 - Math.sin(t) * 196, left = z - n;
+    if (!up) { var night = 1440 - z + a, into = n > z ? n - z : 1440 - z + n; t = Math.PI * (1 - into / night); x = 300 + Math.cos(t) * 240; y = 236 - Math.sin(t) * 196; }
+    var orb = up ? '<g class="wx-rays"><path d="M0-50v-12M0 50v12M-50 0h-12M50 0h12M-35-35l-9-9M35 35l9 9M35-35l9-9M-35 35l-9 9" stroke-width="7"/></g><circle r="38" fill="#ffd23f"/><path d="M-22-10q6-14 18-15" stroke="#fff" stroke-width="6"/>' : '<circle r="34" fill="#fff1b8"/><circle cx="-10" cy="-8" r="7" fill="#f2d98a" stroke-width="3"/><circle cx="12" cy="10" r="5" fill="#f2d98a" stroke-width="3"/>';
+    var text = up ? (left > 90 ? Math.floor(left / 60) + ' hours of daylight left' : left + ' minutes until sunset') : 'The sun is down until ' + S.clock(m.daily[n > z && m.daily[1] ? 1 : 0].sunrise);
+    return { up: up, el: S.raw('figure', { class: 'wx-path' }, '<svg viewBox="0 0 600 300" role="img" aria-label="' + F.dom.esc(text) + '" fill="none" ' + INK + '><path d="M60 236A240 196 0 0 1 540 236" stroke="#fff" stroke-width="7" stroke-dasharray="2 18"/><g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' + orb + '</g><path d="M-10 240q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V320H-10z" fill="#2cc3cb"/><path d="M60 272q14-9 28 0t28 0M330 280q14-9 28 0t28 0M470 268q14-9 28 0" stroke="#fff"/></svg><figcaption><span>Sunrise <b>' + S.clock(d.sunrise) + '</b></span><b>' + F.dom.esc(text) + '</b><span>Sunset <b>' + S.clock(d.sunset) + '</b></span></figcaption>') };
+  }
+
+  /* longest run of dry daylight hours with a kind UV and warm air */
+  function best(m) {
+    var ok = m.hourly.slice(0, 24).map(function (x) { var t = F_(x.temp); return x.isDay && x.uv < 6 && t >= 70 && t <= 95 && (x.pop || 0) < 40 && mph(x.wind) < 20 ? x : null; }), run = [], top = []; ok.forEach(function (x) { if (x) { run.push(x); if (run.length > top.length) top = run.slice(); } else run = []; });
+    if (top.length) { var end = +top[top.length - 1].t.slice(11, 13) + 1, day = top[0].t.slice(0, 10) === m.now.time.slice(0, 10) ? 'Today' : 'Tomorrow'; return ['Best beach time', day + ', ' + S.hour(top[0].t) + ' to ' + ((end % 12) || 12) + (end % 24 < 12 ? ' AM' : ' PM'), 'Warm and dry, with a UV below 6.']; }
+    var hi = m.daily[0].tmax, dry = (m.daily[0].pop || 0) < 40; return F_(hi) < 70 ? ['Best beach time', 'Not today', 'The high is only ' + deg(hi) + '. Save it for a warmer day.'] : !dry ? ['Best beach time', 'Not today', 'Rain is likely. A film might suit it better.'] : ['Best beach time', 'Stay in the shade', 'Every warm hour has strong sun. Bring an umbrella and reapply sunscreen.'];
+  }
+
+  /* ---------- sunscreen timer ---------- */
+  var KEY = 'festo_summer_sunscreen', tN = h('b', { class: 'wx-big' }), tP = h('p'), tB = h('button', { class: 'btn', type: 'button', onclick: function () { F.store.set(KEY, Date.now()); tick(); } });
+  var timer = h('section', { class: 'day wx-timer' }, h('h2', null, 'Sunscreen timer'), h('div', { class: 'day-c' }, h('div', { class: 'day-art' }, S.pic('sunscreen')), tN, tP, tB));
+  function tick() { var at = +F.store.get(KEY, 0) || 0, left = Math.ceil((at + 72e5 - Date.now()) / 6e4), live = at && left > -240; tN.textContent = !live ? 'Ready when you are' : left > 0 ? (left >= 60 ? Math.floor(left / 60) + ' hr ' : '') + left % 60 + ' min left' : 'Time to reapply'; tP.textContent = !live ? 'Tap when you put it on. We\u2019ll count two hours.' : left > 0 ? 'Sooner if you swim or towel off.' : 'It\u2019s been two hours since your last coat.'; tB.textContent = live ? 'I just reapplied' : 'I just put it on'; }
+  tick(); setInterval(tick, 15000);
+
+  function draw(m, stale) {
+    out.textContent = ''; var n = m.now, d = m.daily[0], sun = path(m), g = S.uv.gauge(), top = Math.max(d.uvMax || 0, 0), b = band(top), scale = w.uvScale(Math.round(top)), nowUv = m.hourly[0] ? m.hourly[0].uv : 0, tip = best(m), moon = W.moonPhase(new Date(F.now()));
+    g.querySelector('.uv').textContent = Math.round(top); g.querySelector('.needle').style.transform = 'rotate(' + (S.uv.ang(Math.max(.4, top)) + 90) + 'deg)';
+    var windU = units === 'imperial' ? ' mph' : ' km/h', wk = m.daily, lo = Math.min.apply(null, wk.map(function (x) { return x.tmin; })), hi = Math.max.apply(null, wk.map(function (x) { return x.tmax; }));
+    var ADV = { low: [['sundae', 'Enjoy it', 'Low UV. You don\u2019t need special cover.'], ['flops', 'Watch the glare', 'Sunglasses help on bright sand and water.'], ['bottle', 'Keep drinking', 'Heat dries you out even when UV is low.']], mid: [['umbrella', 'Find shade at midday', 'The sun is strongest from about 10 to 4.'], ['sunscreen', 'Use SPF 30 or more', 'Put it on 15 minutes before you go out.'], ['sa01', 'Cover up', 'A hat, sunglasses and a light shirt do a lot.']], top: [['umbrella', 'Stay in the shade', 'Skip the sun from about 10 to 4.'], ['sunscreen', 'Use SPF 50', 'Reapply every two hours and after swimming.'], ['bottle', 'Drink before you\u2019re thirsty', 'Pack more water than you think you need.']] }[top < 3 ? 'low' : top < 8 ? 'mid' : 'top'];
+    var icoW = '<svg viewBox="0 0 64 64" fill="none" ' + INK + '><path d="M6 24h32a9 9 0 1 0-9-9M6 36h44a9 9 0 1 1-9 9M6 48h20" stroke="#1f86c9"/></svg>', icoR = '<svg viewBox="0 0 64 64" fill="none" ' + INK + '><path d="M26 8c10 14 16 21 16 30a16 16 0 0 1-32 0c0-9 6-16 16-30zM50 34c5 7 8 10 8 15a8 8 0 0 1-16 0c0-5 3-8 8-15z" fill="#7cc4f5"/></svg>', icoT = '<svg viewBox="0 0 64 64" fill="none" ' + INK + '><path d="M24 12a8 8 0 0 1 16 0v24a13 13 0 1 1-16 0z" fill="#fff"/><circle cx="32" cy="46" r="7" fill="#ff6f59"/><path d="M32 40V20" stroke="#ff6f59" stroke-width="6"/></svg>', icoH = '<svg viewBox="0 0 64 64" fill="none" ' + INK + '><circle cx="32" cy="32" r="23" fill="#fff1b8"/><path d="M40 12a23 23 0 1 0 0 40 26 26 0 0 1 0-40z" fill="#5a7480"/></svg>';
+    function quick(ic, k, v, s) { return S.raw('li', null, ic + '<span><small>' + k + '</small><b>' + F.dom.esc(v) + '</b><em>' + F.dom.esc(s) + '</em></span>'); }
+    function face(sad) { return S.raw('span', { class: 'face ' + (sad ? 'sad' : 'glad'), 'aria-hidden': 'true' }, '<svg viewBox="-60 -72 120 134" fill="none" ' + INK + '><g fill="' + (sad ? '#ff8a5c' : '#ffb03a') + '">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path transform="rotate(' + a + ')" d="M-9-37L0-56 9-37z"/>'; }).join('') + '</g><circle r="35" fill="' + (sad ? '#ff6f59' : '#ffd23f') + '"/>' + (sad ? '<path d="M-20-5l11-5M20-5L9-10M-12 18q12-12 24 0"/><circle cx="-12" cy="3" r="2.500" fill="#0f3546"/><circle cx="12" cy="3" r="2.500" fill="#0f3546"/><path d="M24 2c5 6 7 9 7 12a6 6 0 0 1-12 0c0-3 2-6 5-12z" fill="#8fd6ff" stroke-width="3"/><path d="M-52-20Q0-46 52-20 44-10 0-18-44-10-52-20zM-27-28Q-26-62 0-62T27-28Q0-38-27-28z" fill="#f0c677"/><path d="M-27-29Q0-40 27-29" stroke="#ff6f59" stroke-width="6"/>' : '<path d="M-18-4q5-7 10 0M8-4q5-7 10 0M-14 9q14 14 28 0"/>') + '</svg>'); }
+    [stale ? h('p', { class: 'wx-stale' }, 'You\u2019re seeing the last forecast we loaded. Reconnect for a fresh one.') : null,
+      h('section', { class: 'wx-top' }, h('div', { class: 'wx-g' }, face(false), g, face(true)), h('h2', null, scale.risk.replace(' of sunburn', '') + ' of sunburn today'), h('p', null, (loc.source === 'device' ? 'Where you are' : loc.label) + '. ' + (nowUv >= .5 ? 'UV is ' + Math.round(nowUv) + ' right now.' : 'There\u2019s no UV right now.')),
+        h('ul', { class: 'wx-quick' }, quick(icoT, 'Now', deg(n.temp), w.wmo(n.code, n.isDay).text + ', feels like ' + deg(n.feels)), quick(icoW, 'Wind', Math.round(n.wind) + windU, w.beaufort(mph(n.wind)) + ' from the ' + w.compass(n.windDir)), quick(icoR, 'Rain', Math.round(d.pop || 0) + '%', d.pop >= 50 ? 'Pack a plan B' : d.pop >= 20 ? 'Keep an eye on it' : 'Looks dry'), quick(icoH, 'Moon', moon.name, moon.illumination < .25 ? 'Dark enough for stars' : Math.round(moon.illumination * 100) + '% lit'))),
+      h('div', { class: 'wx-two' }, h('section', { class: 'wx-adv' }, h('h2', null, 'Sun safety advice'), h('ul', null, ADV.map(function (a) { return h('li', null, a[0] === 'sa01' ? S.raw('span', { class: 'art', 'aria-hidden': 'true' }, FestoShopArt('sa01')) : S.pic(a[0]), h('p', null, h('b', null, a[1]), a[2])); }))), timer),
+      h('section', { class: 'wx-best' }, S.pic(/^Not/.test(tip[1]) ? 'books' : 'umbrella'), h('div', null, h('h2', null, tip[0]), h('b', { class: 'wx-big' }, tip[1]), h('p', null, tip[2])), h('a', { class: 'btn', href: /^Not/.test(tip[1]) ? S.href('movies') : S.href('map', 'cat=beaches&near=me') }, /^Not/.test(tip[1]) ? 'Pick a film' : 'Find a beach')),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'Next 24 hours'), h('div', { class: 'wx-hours', role: 'list', tabindex: '0', 'aria-label': 'Hourly forecast' }, m.hourly.slice(0, 24).map(function (x, i) { var u = band(x.uv || 0); return S.raw('div', { role: 'listitem', class: x.isDay ? '' : 'is-dark' }, '<b>' + (i ? S.hour(x.t) : 'Now') + '</b>' + sky(x.code, x.isDay) + '<strong>' + deg(x.temp) + '</strong><small>' + (x.pop >= 10 ? x.pop + '% rain' : 'Dry') + '</small><span class="uvc" style="--c:' + (x.uv >= .5 ? u[2] : '#fff') + '">UV ' + Math.round(x.uv || 0) + '</span>'); }))),
+      h('section', { class: 'wx-sec wx-hero' + (sun.up ? '' : ' is-night') }, h('div', { class: 'wx-now' }, h('h2', null, 'Daylight'), h('p', null, 'High ' + deg(d.tmax) + ', low ' + deg(d.tmin)), h('p', null, w.wmo(d.code, 1).text + ' today')), sun.el),
+      h('section', { class: 'wx-sec' }, h('h2', null, 'The week'), h('ul', { class: 'wx-week' }, wk.map(function (x, i) { var span = Math.max(1, hi - lo), l = (x.tmin - lo) / span * 100, r = (hi - x.tmax) / span * 100, uu = band(x.uvMax || 0), dt = new Date(x.date + 'T12:00'); return S.raw('li', null, '<b>' + (i ? dt.toLocaleDateString('en-US', { weekday: 'long' }) : 'Today') + '</b>' + sky(x.code, 1) + '<small>' + (x.pop >= 10 ? x.pop + '% rain' : 'Dry') + '</small><span class="rng"><em>' + deg(x.tmin) + '</em><span><i style="left:' + l + '%;right:' + r + '%"></i></span><em>' + deg(x.tmax) + '</em></span><span class="uvc" style="--c:' + uu[2] + '">UV ' + Math.round(x.uvMax || 0) + '</span>'); })))
+    ].forEach(function (x) { if (x) out.appendChild(x); });
+  }
+  var job = 0;
+  function load() {
+    var my = ++job; W.load(loc, units).then(function (m) { if (my !== job) return; if (!m.mock) F.store.set('festo_weather_cache_v1', m); draw(m); }).catch(function (e) {
+      if (my !== job) return; if (window.console) console.warn(e); var c = F.store.get('festo_weather_cache_v1', null); if (c && c.hourly && c.units === units && c.loc) { loc = c.loc; draw(c, true); return; }
+      out.textContent = ''; out.appendChild(h('div', { class: 'none-b' }, h('h2', null, 'No forecast right now'), h('p', null, 'Check your connection and try again. The sunscreen timer still works.'), h('button', { class: 'btn', type: 'button', onclick: load }, 'Try again'))); out.appendChild(timer); });
+  }
+  F.geo.get({ season: 'summer' }).then(function (l) { loc = l; load(); });
+})();

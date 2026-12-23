@@ -7,10 +7,10 @@ window.HALLOWEEN_STORE = {
   eyebrow: 'Costumes · decor · crafts · treats',
     retailers: ['amazon', 'etsy', 'target', 'walmart'],
   categories: [
-    { id: 'costumes', label: 'Costumes & Masks', icon: 'hat-wizard', color: '#9d4edd', a: '#9d4edd', b: '#240046', blurb: 'Capes, masks, wigs, makeup and full looks' },
-    { id: 'decor', label: 'Decorations', icon: 'spider', color: '#ff6f00', a: '#ff8c33', b: '#4a0e17', blurb: 'Indoor, outdoor and atmosphere' },
-    { id: 'crafts', label: 'Arts & Crafts', icon: 'scissors', color: '#2ee6d6', a: '#2ee6d6', b: '#0b3b3a', blurb: 'Kits, pumpkin tools and glowing light' },
-    { id: 'treats', label: 'Treats & Snacks', icon: 'cookie-bite', color: '#ff4d6d', a: '#ff4d6d', b: '#4a0e17', blurb: 'Candy, bakes and party food' }
+    { id: 'costumes', pic: 'halloween-store', label: 'Costumes & Masks', icon: 'hat-wizard', color: '#9d4edd', a: '#9d4edd', b: '#240046', blurb: 'Capes, masks, wigs, makeup and full looks' },
+    { id: 'decor', pic: 'halloween-pumpkin', label: 'Decorations', icon: 'spider', color: '#ff6f00', a: '#ff8c33', b: '#4a0e17', blurb: 'Indoor, outdoor and atmosphere' },
+    { id: 'crafts', pic: 'halloween-music', label: 'Arts & Crafts', icon: 'scissors', color: '#2ee6d6', a: '#2ee6d6', b: '#0b3b3a', blurb: 'Kits, pumpkin tools and glowing light' },
+    { id: 'treats', pic: 'halloween-wheel', label: 'Treats & Snacks', icon: 'cookie-bite', color: '#ff4d6d', a: '#ff4d6d', b: '#4a0e17', blurb: 'Candy, bakes and party food' }
   ],
   items: [
     /* ---- Costumes & Masks ---- */

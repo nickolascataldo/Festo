@@ -1,0 +1,39 @@
+/* FESTO CHRISTMAS · colours, the snowy scene and the advent house. Loads after hub.css, which holds the shared layout. */
+:root { --sand: #e6f4fd; --deep: #a9261d; --sea: #4cc38a; --cream: #fff4e4; --coral: #ff7a6b; }
+.c0 { background: #a9dcff; } .c1 { background: #55c892; } .c2 { background: #ffd23f; } .c3 { background: #ff8577; }
+.sun { background: #a9dcff; } .sun .btn { background: var(--sun); }
+
+/* drawings here are built from nested parts, so each part keeps the plain drawing origin */
+.pic g[transform] { transform-box: view-box; transform-origin: 0 0; }
+
+/* the scene */
+.snowy { user-select: none; -webkit-user-select: none; background: linear-gradient(#123f73 0 40%, #2f7db8); } .snowy .board { padding: 82px 0 190px; }
+.night { position: absolute; inset: 0; z-index: -2; } .aurora { position: absolute; inset: 0 0 auto; width: 100%; height: 440px; } .village { position: absolute; left: 0; bottom: 0; width: 100%; height: 420px; }
+.flakes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.string { position: absolute; inset: 0 0 auto; height: 90px; } .string > svg { position: absolute; } .bulb { position: absolute; width: 44px; height: 50px; padding: 0; border: 0; background: none; transform-origin: 50% 0; }
+.bulb::before { content: ''; position: absolute; inset: 0 -8px -8px; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); opacity: .5; } .bulb svg { position: relative; }
+.snowy .camp { height: 236px; margin-top: 10px; } .camp .fir { width: 210px; left: -8px; top: 0; } .camp .box1 { width: 86px; left: 146px; top: 122px; } .camp .man { width: 142px; right: -16px; top: 70px; }
+.thermo text { font: 800 62px var(--display); font-stretch: 80%; } .thermo .tcap { font: 700 17px var(--sans); } .merc { transition: stroke-dashoffset 1.4s cubic-bezier(.2, 1, .3, 1); }
+
+/* the advent house */
+.advent { background: #1d6b47; border-block: var(--edge); padding: 72px 0; margin-bottom: 0; } .advent .wrap { display: grid; grid-template-columns: 1fr minmax(0, 760px); gap: 56px; align-items: center; } .advent + .band { border-top: 0; }
+.advent h2 { color: #fff; font-size: clamp(36px, 4.4vw, 60px); } .left { color: #fff; font-weight: 700; margin-top: 10px; } .door-note { min-height: 316px; } .door-note small { font-weight: 700; } .door-note h3 { font-size: 28px; margin: 2px 0 6px; } .door-note .btn { margin-top: 14px; } .door-art { width: 118px; height: 110px; margin-bottom: 8px; }
+.house { position: relative; padding-top: 104px; } .roof { position: absolute; inset: 0 -14px auto; height: 108px; z-index: 1; } .roof svg { width: 100%; height: 100%; overflow: visible; } .attic { position: absolute; left: calc(50% - 40px); top: 14px; width: 80px; height: 80px; padding: 11px 8px 8px; border: var(--edge); border-radius: 50%; background: var(--sun); } .chim { position: absolute; right: 17%; top: -34px; width: 58px; height: 70px; background: #c4553c; border: var(--edge); } .chim::before { content: ''; position: absolute; inset: -14px -10px auto; height: 20px; background: #fff; border: var(--edge); border-radius: 9px; }
+.doors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 40px 24px 24px; background: #d4513c; border: var(--edge); border-radius: 0 0 20px 20px; box-shadow: var(--pop); }
+.door { position: relative; aspect-ratio: 1; padding: 0; border: var(--edge); border-radius: 12px; background: #ffeec2; perspective: 500px; } .in { position: absolute; inset: 9%; } .leafd { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 8px; background: var(--d); font: 800 clamp(20px, 2.7vw, 36px)/1 var(--display); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.3, 1.2, .5, 1); backface-visibility: hidden; }
+.leafd::after { content: ''; position: absolute; right: 7px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--ink); } .d0 { --d: #55c892; } .d1 { --d: #fff; } .d2 { --d: #a9dcff; } .d3 { --d: #ff9ec0; }
+.is-open .leafd { transform: rotateY(-108deg); } .door.today { --d: var(--sun); } .door.today:not(.is-open) { box-shadow: 0 0 0 5px #fff; } .door.shut { --d: #8fb8a4; } .door.on { box-shadow: 0 0 0 5px var(--sun); }
+
+@media (hover: hover) { .links a:hover, .seasons:hover { background: #c4372c; } .door:not(.is-open, .shut):hover .leafd { transform: rotateY(-26deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .bulb::before { animation: glow 2.7s var(--w) ease-in-out infinite; } .bulb.hit svg { animation: ring .7s cubic-bezier(.3, 0, .3, 1); } .bulb.hit::before { animation: flash .7s; }
+  .door.today:not(.is-open) .leafd { animation: knock 3s infinite; } .door.no { animation: no .3s; } .tile:is(:hover, :focus-visible) .flk { animation: drift 1.6s linear infinite; } .tile:is(:hover, :focus-visible) .fk1 { animation-delay: -.5s; } .tile:is(:hover, :focus-visible) .fk2 { animation-delay: -1s; }
+}
+@keyframes glow { 50% { opacity: .12; } } @keyframes ring { 25% { transform: rotate(20deg); } 60% { transform: rotate(-12deg); } } @keyframes flash { 20% { opacity: 1; scale: 1.7; } } @keyframes knock { 0%, 82%, 100% { transform: none; } 90% { transform: rotateY(-22deg); } } @keyframes no { 30% { translate: -4px 0; } 70% { translate: 4px 0; } } @keyframes drift { 0% { transform: translateY(-14px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(24px); opacity: 0; } }
+
+@media (max-width: 1100px) { .advent .wrap { grid-template-columns: 1fr; gap: 62px; } .door-note { min-height: 0; } .snowy .board { padding-bottom: 170px; } }
+@media (max-width: 760px) {
+  .snowy .board { padding: 74px 0 130px; } .village { height: 300px; } .advent { padding: 48px 0; } .advent .wrap { gap: 44px; } .house { padding-top: 62px; } .roof { inset: 0 -6px auto; height: 65px; } .chim { width: 40px; height: 52px; top: -26px; } .attic { width: 48px; height: 48px; left: calc(50% - 24px); top: 8px; padding: 6px 4px 4px; border-width: 2px; }
+  .doors { gap: 8px; padding: 26px 10px 14px; } .door { border-radius: 9px; } .leafd { border-radius: 6px; font-size: 20px; } .leafd::after { width: 5px; height: 5px; right: 4px; } .door-note { display: grid; grid-template-columns: 92px 1fr; column-gap: 14px; } .door-note > * { grid-column: 2; } .door-note .door-art { grid-column: 1; grid-row: 1 / span 5; width: 92px; height: 86px; } .door-note .btn { justify-self: start; }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .snowy .say { grid-row: 1; } .snowy .cal { grid-area: 2 / 1; } .snowy .radio, .snowy .camp { grid-area: 2 / 2; } .snowy .camp { display: block; align-self: end; width: 330px; justify-self: center; margin: 0 0 40px; } .snowy .camp .box1 { top: 114px; } .snowy .camp .man { top: 64px; } .snowy .radio { z-index: 1; } .snowy .tiles { grid-row: 3; } .door-note { display: grid; grid-template-columns: 130px 1fr; column-gap: 20px; } .door-note > * { grid-column: 2; } .door-note .door-art { grid-column: 1; grid-row: 1 / span 5; } .door-note .btn { justify-self: start; } }

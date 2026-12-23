@@ -80,7 +80,7 @@
     if (m >= 1 && m <= 4) return { season: 'Tree pollen season', detail: 'Birch, oak, maple and cedar are the usual culprits. Showers help wash it away; windy dry days are the worst.', level: 'Often high' };
     if (m >= 4 && m <= 6) return { season: 'Grass pollen season', detail: 'Grasses peak from late spring into early summer. Mowing and midday sun make symptoms worse.', level: 'Often high' };
     if (m >= 7 && m <= 9) return { season: 'Weed pollen season', detail: 'Ragweed and similar weeds dominate late summer and fall.', level: 'Often moderate to high' };
-    return { season: 'Low pollen season', detail: 'Cold months are mostly quiet, though indoor allergens such as dust and mould can still bother you.', level: 'Usually low' };
+    return { season: 'Low pollen season', detail: 'Cold months are mostly quiet, though indoor allergens such as dust and mold can still bother you.', level: 'Usually low' };
   }
 
   /* ====================== data ====================== */
@@ -397,5 +397,5 @@
     return { reload: load };
   }
 
-  global.FestoWeather = { mount: mount, uvScale: uvScale, moonPhase: moonPhase, _pure: { uvScale: uvScale, moonPhase: moonPhase, beaufort: beaufort, compass: compass, wmo: wmo, spookScore: spookScore, lightShowScore: lightShowScore, pollenGuidance: pollenGuidance, tempColor: tempColor } };
+  global.FestoWeather = { mount: mount, load: fetchWeather, uvScale: uvScale, moonPhase: moonPhase, _pure: { uvScale: uvScale, moonPhase: moonPhase, beaufort: beaufort, compass: compass, wmo: wmo, spookScore: spookScore, lightShowScore: lightShowScore, pollenGuidance: pollenGuidance, tempColor: tempColor } };
 })(window);

@@ -165,59 +165,39 @@
     icing: P('icing', 'Snow icing', icingRoof(), 170), garland: P('garland', 'Garland', garland(), 110), door: P('door', 'Door', door(), 70), window: P('window', 'Window', windowP(), 56),
     wreath: P('wreath', 'Wreath', wreath(), 56), fence: P('fence', 'Fence', fence(), 130), lamp: P('lamp', 'Lamp post', lamp(), 60)
   };
+  Object.keys(LIB).forEach(function (k) { LIB[k].svg = '<g filter="url(#fxInk)">' + LIB[k].svg + '</g>'; });
   function pick() { return Array.prototype.slice.call(arguments).map(function (k) { return LIB[k]; }); }
 
-  /* ---- board bases ---- */
-  function bgRect(id, a, b, w, h) {
-    return '<defs><linearGradient id="bg' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="' + w + '" height="' + h + '" fill="url(#bg' + id + ')"/>';
-  }
-  function snowDots(w, h) {
-    var s = '<g fill="#fff" opacity=".85">';
-    for (var i = 0; i < 26; i++) { var x = (i * 97 + 31) % w, y = (i * 61 + 17) % (h - 70); s += '<circle cx="' + x + '" cy="' + y + '" r="' + (1.4 + (i % 3) * 0.9) + '"/>'; }
-    return s + '</g>';
-  }
-
+  /* ---- board bases: same ink outline and flat colour as the rest of Festo ---- */
+  var INK = '#0f3546', ATT = ' stroke="#0f3546" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"', SH = '" stroke="none" opacity=".15" fill="#0f3546"/>';
+  /* every piece gets an ink edge from this filter, so it travels with the saved picture */
+  var EDGE = '<defs><filter id="fxInk" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#0f3546"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  function flakes(w, h, n) { var s = '<g fill="#fff">', i; for (i = 0; i < n; i++) s += '<circle cx="' + (i * 97 + 31) % w + '" cy="' + (i * 61 + 17) % h + '" r="' + (2.4 + i % 3 * 1.2) + '"/>'; return s + '</g>'; }
+  function night(w, h, y) { return EDGE + '<rect width="' + w + '" height="' + h + '" fill="#2f7db8"/>' + flakes(w, y, 30) + '<path d="M-10 ' + (y - 40) + 'Q' + w * .25 + ' ' + (y - 96) + ' ' + w * .55 + ' ' + (y - 44) + 'T' + (w + 10) + ' ' + (y - 62) + 'V' + (h + 10) + 'H-10z" fill="#7fb7e0"' + ATT + '/><path d="M-10 ' + y + 'Q' + w * .4 + ' ' + (y - 36) + ' ' + (w + 10) + ' ' + (y - 8) + 'V' + (h + 10) + 'H-10z" fill="#fff"' + ATT + '/>'; }
   function treeBase(c) {
-    var d1 = mix(c, '#000000', 0.18), d2 = mix(c, '#000000', 0.32), st = mix(c, '#000000', 0.45), flocked = lum(c) > 0.8;
-    var line = flocked ? '#9fb7cf' : st;
-    return bgRect('Tree', '#cfe4f6', '#f4faff', 400, 500) + snowDots(400, 500) +
-      '<ellipse cx="200" cy="470" rx="178" ry="22" fill="#fff"/>' +
-      '<rect x="178" y="408" width="44" height="52" rx="4" fill="#7a4a24"/>' +
-      '<g stroke-linejoin="round" stroke-width="14">' +
-      '<path d="M200 200L360 412H40Z" fill="' + d2 + '" stroke="' + d2 + '"/>' +
-      '<path d="M200 120L330 300H70Z" fill="' + d1 + '" stroke="' + d1 + '"/>' +
-      '<path d="M200 52L282 190H118Z" fill="' + c + '" stroke="' + c + '"/></g>' +
-      '<g fill="none" stroke="' + line + '" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M150 232Q200 262 250 232"/><path d="M130 342Q200 376 270 342"/><path d="M170 150Q200 170 230 150"/></g>' +
-      '<ellipse cx="200" cy="452" rx="120" ry="18" fill="' + RED + '"/><ellipse cx="200" cy="448" rx="120" ry="14" fill="' + mix(RED, '#ffffff', 0.18) + '"/>';
+    return night(400, 500, 410) + '<rect x="176" y="400" width="48" height="58" fill="#8a4f2c"' + ATT + '/>' +
+      '<path d="M200 40L272 158H244L312 268H272L364 414Q200 452 36 414L128 268H88L156 158H128z" fill="' + c + '"' + ATT + '/>' +
+      '<path d="M200 40L272 158H244L312 268H272L364 414Q330 424 290 430Q268 300 226 210Q214 120 200 40z' + SH +
+      '<path d="M156 158Q200 182 244 158M128 268Q200 304 272 268" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
+      '<path d="M122 452H278L262 496H138z" fill="#e8432e"' + ATT + '/><path d="M116 442H284V462H116z" fill="#ff7a6b"' + ATT + '/>';
   }
   function stockingBase(c) {
-    var d = mix(c, '#000000', 0.28), light = lum(c) > 0.8, patch = light ? '#b9cfe4' : mix(c, '#ffffff', 0.42), line = light ? '#9fb7cf' : d;
-    return bgRect('Sock', '#f6e6d4', '#fff7ee', 360, 480) +
-      '<path d="M212 106C212 38 268 38 268 106" fill="none" stroke="' + GOLD + '" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M118 110H242V292Q242 330 292 346Q340 362 336 402Q330 440 280 440H178Q116 440 116 372Z" fill="' + c + '" stroke="' + line + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<path d="M116 338V372Q116 440 178 440H198Q150 424 150 338Z" fill="' + patch + '"/><path d="M296 350Q340 364 336 402Q330 440 280 440H262Q302 420 296 350Z" fill="' + patch + '"/>' +
-      '<rect x="132" y="130" width="14" height="150" rx="7" fill="#fff" opacity=".2"/>' +
-      '<rect x="98" y="70" width="164" height="58" rx="28" fill="#fff" stroke="#c9d6e3" stroke-width="3"/><g fill="#e8f1f9"><circle cx="130" cy="98" r="9"/><circle cx="168" cy="108" r="8"/><circle cx="204" cy="94" r="9"/><circle cx="236" cy="106" r="7"/></g>';
+    var patch = lum(c) > 0.8 ? '#a9dcff' : '#fff4e4', b = '', y;
+    for (y = 74; y < 480; y += 44) b += '<path d="M0 ' + y + 'H360M' + (y / 44 & 1 ? '60 ' : '120 ') + y + 'v44M' + (y / 44 & 1 ? '180 ' : '240 ') + y + 'v44M' + (y / 44 & 1 ? '300 ' : '0 ') + y + 'v44"/>';
+    return EDGE + '<rect width="360" height="480" fill="#c4553c"/><g stroke="#8f3a28" stroke-width="4" fill="none">' + b + '</g><rect x="-10" y="-10" width="380" height="56" fill="#8a4f2c"' + ATT + '/><circle cx="226" cy="44" r="10" fill="#ffd23f"' + ATT + '/>' +
+      '<path d="M118 110H242V292Q242 330 292 346Q340 362 336 402Q330 440 280 440H178Q116 440 116 372z" fill="' + c + '"' + ATT + '/><path d="M116 338V372Q116 440 178 440H198Q150 424 150 338z" fill="' + patch + '"' + ATT + '/><path d="M296 348Q340 364 336 402Q330 440 280 440H262Q302 420 296 348z" fill="' + patch + '"' + ATT + '/>' +
+      '<path d="M214 128H242V292Q242 330 292 346Q262 352 236 336Q212 318 214 290z' + SH + '<path d="M212 78C212 40 246 40 246 78" fill="none"' + ATT + '/><rect x="96" y="70" width="168" height="60" rx="26" fill="#fff"' + ATT + '/>';
   }
   function ornamentBase(c) {
-    var d = mix(c, '#000000', 0.3), light = lum(c) > 0.8;
-    return bgRect('Orn', '#cfe4f6', '#f4faff', 360, 400) + snowDots(360, 400) +
-      '<defs><radialGradient id="orbShine" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>' +
-      '<path d="M180 70V6" stroke="#8aa0b8" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="180" cy="86" r="16" fill="none" stroke="' + GOLD + '" stroke-width="6"/>' +
-      '<rect x="150" y="100" width="60" height="36" rx="7" fill="' + GOLD + '" stroke="#b07d10" stroke-width="3"/><path d="M158 110V128M172 110V128M186 110V128M200 110V128" stroke="#b07d10" stroke-width="2" opacity=".6"/>' +
-      '<circle cx="180" cy="256" r="124" fill="' + c + '" stroke="' + (light ? '#9fb7cf' : d) + '" stroke-width="4"/><circle cx="180" cy="256" r="124" fill="url(#orbShine)"/>' +
-      '<ellipse cx="128" cy="186" rx="30" ry="16" transform="rotate(-38 128 186)" fill="#fff" opacity=".45"/>';
+    return EDGE + '<rect width="360" height="400" fill="#1d6b47"/>' + flakes(360, 400, 0) + '<path d="M-10 34Q90 88 180 40T370 30V-10H-10z" fill="#38ad70"' + ATT + '/><g fill="none" stroke="#1d6b47" stroke-width="5" stroke-linecap="round"><path d="M30 26l14 18 12-20M96 30l14 18 12-20M230 14l14 18 12-20M300 10l14 18 12-20"/></g>' +
+      '<path d="M180 88V44" fill="none"' + ATT + '/><path d="M164 100a16 16 0 1 1 32 0" fill="none"' + ATT + '/><rect x="148" y="100" width="64" height="38" rx="7" fill="#ffd23f"' + ATT + '/><path d="M164 112V138M180 112V138M196 112V138" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="180" cy="256" r="124" fill="' + c + '"' + ATT + '/><path d="M230 143A124 124 0 0 1 180 380A160 160 0 0 0 230 143z' + SH + '<path d="M86 224C90 192 110 168 138 158L145 174C124 184 110 202 106 228z" fill="#fff" opacity=".6"/>';
   }
   function houseBase(c) {
-    var roof = mix(c, '#000000', 0.26), edge = mix(c, '#000000', 0.42);
-    return bgRect('House', '#cfe4f6', '#f4faff', 480, 400) + snowDots(480, 400) +
-      '<ellipse cx="240" cy="352" rx="226" ry="34" fill="#fff"/><ellipse cx="240" cy="346" rx="226" ry="28" fill="#eef5fb"/>' +
-      '<rect x="306" y="96" width="34" height="76" fill="' + roof + '" stroke="' + edge + '" stroke-width="4"/>' +
-      '<rect x="126" y="196" width="228" height="150" fill="' + c + '" stroke="' + edge + '" stroke-width="5" stroke-linejoin="round"/>' +
-      '<path d="M92 208L240 90L388 208Z" fill="' + roof + '" stroke="' + edge + '" stroke-width="6" stroke-linejoin="round"/>' +
-      '<path d="M92 208H388" stroke="' + edge + '" stroke-width="8" stroke-linecap="round"/>' +
-      '<g fill="none" stroke="' + mix(c, '#ffffff', 0.18) + '" stroke-width="2.4" opacity=".7"><path d="M140 232H340M140 262H340M140 292H340M140 322H340"/></g>';
+    var roof = mix(c, '#000000', 0.22);
+    return night(480, 400, 330) + '<rect x="308" y="92" width="38" height="80" fill="' + roof + '"' + ATT + '/><rect x="302" y="82" width="50" height="16" rx="7" fill="#fff"' + ATT + '/>' +
+      '<path d="M124 196L240 106L356 196V352H124z" fill="' + c + '"' + ATT + '/><path d="M312 164L356 196V352H312z' + SH + '<g fill="none" stroke="' + mix(c, '#ffffff', 0.25) + '" stroke-width="4" stroke-linecap="round"><path d="M142 246H190M290 246H338M142 300H190M290 300H338"/></g>' +
+      '<path d="M96 206L240 92L384 206" fill="none" stroke="' + INK + '" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 206L240 92L384 206" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
   window.CHRISTMAS_WORKSHOP = {
