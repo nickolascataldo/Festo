@@ -1,0 +1,7 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Bowlby One: Copyright (c) 2011 by vernon adams
+Shrikhand: Copyright (c) 2015 Jonathan Pinhorn
+Barlow and Barlow Condensed: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+They are unmodified subsets in WOFF2 format.
