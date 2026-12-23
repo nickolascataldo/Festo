@@ -29,15 +29,19 @@ const Grade = {
 // One invalid pixel would be smeared over the whole picture by the bloom, so it is removed first.
 const Clean = { uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 u; uniform sampler2D tDiffuse; void main(){ vec4 c=texture2D(tDiffuse,u); if(any(isnan(c))||any(isinf(c))) c=vec4(0.,0.,0.,1.); gl_FragColor=vec4(clamp(c.rgb,0.,24.),1.); }' };
 
+const chan = new MessageChannel(), waiting = []; chan.port1.onmessage = () => waiting.shift()?.();
+const breathe = () => new Promise((f) => { waiting.push(f); chan.port2.postMessage(0); });   // lets the page draw and answer taps between two pieces of work
+
 export class Stage {
   constructor(canvas) {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.info.autoReset = false;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.info.autoReset = false; r.debug.checkShaderErrors = false;   // asking the driver for its error log makes it wait for every shader in turn
+    this.touch = matchMedia?.('(pointer: coarse)').matches ?? false; this.lite = this.touch; this.busyN = 0; this.sent = new WeakSet(); this.mirrorT = 1;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(26, 1, 0.25, 220);
     this.cam = { p: new THREE.Vector3(0, 1.5, 4.8), t: new THREE.Vector3(0, 0.4, -9), f: 26, vp: new THREE.Vector3(), vt: new THREE.Vector3(), vf: 0 };
     this.mode = 'aim'; this.trauma = 0; this.shakeK = 1; this.hit = 0; this.t = 0; this.punch = 0;
-    this.key = new THREE.DirectionalLight('#fff', 2); this.key.castShadow = true; this.key.shadow.mapSize.set(1024, 4096);
+    this.key = new THREE.DirectionalLight('#fff', 2); this.key.castShadow = true; this.key.shadow.mapSize.set(this.touch ? 512 : 1024, this.touch ? 2048 : 4096);
     const sc = this.key.shadow.camera; sc.left = -2.2; sc.right = 2.2; sc.top = 11; sc.bottom = -11; sc.near = 0.5; sc.far = 24; this.key.shadow.bias = -0.0004; this.key.shadow.normalBias = 0.012; this.key.shadow.radius = 3;
     this.key.target.position.set(0, 0, -7.2); this.scene.add(this.key, this.key.target);
     this.hemi = new THREE.HemisphereLight('#fff', '#444', 1); this.scene.add(this.hemi);
@@ -46,7 +50,7 @@ export class Stage {
     this.sign = new THREE.CanvasTexture(this.signC); this.sign.colorSpace = THREE.SRGBColorSpace; this.sign.anisotropy = 8;
     // oil film the ball wipes a track through
     this.oilC = document.createElement('canvas'); this.oilC.width = 128; this.oilC.height = 1024; this.oilG = this.oilC.getContext('2d'); this.oilT = new THREE.CanvasTexture(this.oilC); this.oilT.flipY = false; oil.tex.value = this.oilT; this.freshOil();
-    this.mirrorRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, samples: 4 }); reflect.tex.value = this.mirrorRT.texture; this.mcam = new THREE.PerspectiveCamera();
+    this.mirrorRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType }); reflect.tex.value = this.mirrorRT.texture; this.mcam = new THREE.PerspectiveCamera();
     const rt = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: 4 });
     this.composer = new EffectComposer(r, rt); this.composer.addPass(this.pass = new RenderPass(this.scene, this.camera)); this.composer.addPass(new ShaderPass(Clean));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.13, 0.5, 1.5); this.composer.addPass(this.bloom);
@@ -55,7 +59,7 @@ export class Stage {
     this.world = new THREE.Group(); this.scene.add(this.world);
     this.pinViews = new Map(); this.ballViews = new Map();
     this.buildAim(); this.buildSpots(); this.extras = new THREE.Group(); this.scene.add(this.extras);
-    this.quality = 1; this.slowFrames = 0; this.fastFrames = 0;
+    this.quality = 1; this.slowFrames = 0;
     this.resize();
   }
 
@@ -75,20 +79,21 @@ export class Stage {
   freshOil() { this.oilG.fillStyle = '#000'; this.oilG.fillRect(0, 0, 128, 1024); this.oilT.needsUpdate = true; }
 
   resize() {
-    const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, 2) * this.quality;
+    const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio || 1, 2, Math.sqrt((this.touch ? 1.05e6 : 2.6e6) / (w * h))) * this.quality;   // a fixed number of pixels, however sharp the screen is
     this.w = w; this.h = h; this.renderer.setPixelRatio(pr); this.renderer.setSize(w, h, false); this.composer.setPixelRatio(pr); this.composer.setSize(w, h);
     const k = 0.5; this.mirrorRT.setSize(Math.max(64, w * pr * k | 0), Math.max(64, h * pr * k | 0)); this.bloom.setSize(w * pr * 0.5, h * pr * 0.5);
     this.camera.aspect = w / h; this.inset = -1; this.camera.updateProjectionMatrix(); this.onSize?.();
   }
   // The side panel takes `px` off the left, so the picture is centred in what is left.
   setInset(px) { if (px === this.inset) return; this.inset = px; this.camera.setViewOffset(this.w, this.h, -px / 2, 0, this.w, this.h); this.onSize?.(); }
-  // Drop or raise resolution to hold a smooth frame rate.
+  // Hold a smooth frame rate. First the floor's reflection is redrawn less often, then the picture gets fewer pixels.
+  // If fewer pixels did not help, the graphics card was not the slow part, so the sharp picture comes back and stays.
   adapt(dt) {
-    if (dt > 0.1) return;
-    if (dt > 0.024) this.slowFrames++; else this.slowFrames = Math.max(0, this.slowFrames - 0.6);
-    if (this.slowFrames > 45 && this.quality > 0.5) { this.topped = true; this.quality = this.quality > 1 ? 1 : Math.max(0.5, this.quality - 0.15); this.slowFrames = 0; this.resize(); return; }
-    // A computer with power to spare draws more pixels than the screen has, for clean edges. Only between throws, and never again if it turned out too heavy.
-    this.fastFrames = dt < 0.0185 ? this.fastFrames + 1 : 0; const best = Math.max(1, 1.5 / (devicePixelRatio || 1)); if (!this.topped && this.quality === 1 && best > 1 && this.fastFrames > 150 && !['roll', 'crash'].includes(this.mode)) { this.topped = true; this.quality = best; this.resize(); }
+    if (dt > 0.1 || this.covered || this.busyN) return; const T = this.trial;
+    if (T) { T.n++; T.sum += dt; if (T.n < 50) return; this.trial = null; if (T.sum / T.n > T.was * 0.93) { this.quality = T.from; this.settled = true; this.resize(); } return; }
+    this.avg = (this.avg ?? dt) * 0.95 + dt * 0.05; if (dt > 0.022) this.slowFrames++; else this.slowFrames = Math.max(0, this.slowFrames - 0.6);
+    if (this.slowFrames < 30) return; this.slowFrames = 0; if (!this.lite) { this.lite = true; return; } if (this.settled || this.quality <= 0.6) return;
+    this.trial = { n: 0, sum: 0, was: this.avg, from: this.quality }; this.quality -= 0.2; this.resize();
   }
 
   // --- camera -----------------------------------------------------------------------------------------------
@@ -314,9 +319,50 @@ export class Stage {
   // Compile everything the celebrations need for these balls in this room before it is needed, so nothing hitches mid-game.
   // Shaders depend on the lights in the room, so this runs once per room. The browser compiles in the background where it can.
   warm(defs) {
-    const key = `${this.arena?.id}|${defs.map((d) => d.id).sort()}`; if (key === this.warmKey) return; this.warmKey = key; const g = new THREE.Group(), r = this.renderer, rt = r.getRenderTarget(), ball = new THREE.SphereGeometry(0.01, 6, 4);
-    for (const m of (this.kit ??= [...sampler().children, ...[this.fx.rings[0].m, this.fx.bolts[0].m, this.fx.hole, ...this.aim.children].filter((m) => m.material).map((m) => new THREE.Mesh(ball, m.material))])) g.add(m); for (const d of defs) { g.add(new Word('Strike!pal', d).g, makeBall(d)); } for (const [t, s] of [['plain', 'frozen'], ['plain', 'burning'], ['plain', 'toxic'], ['gold', ''], ['glass', ''], ['ice', ''], ['fire', ''], ['iron', '']]) g.add(new THREE.Mesh(ball, pinMaterial(t, s)));
-    r.setRenderTarget(this.composer.renderTarget1); this.compiling = true; const done = () => { if (this.warmKey === key) { this.warmQ = [...g.children]; this.compiling = false; } }; r.compileAsync(g, this.camera, this.scene).then(done, done); r.setRenderTarget(rt);
+    const key = `${this.arena?.id}|${defs.map((d) => d.id).sort()}`; if (key === this.warmKey) return; this.warmKey = key; const ball = new THREE.SphereGeometry(0.01, 6, 4), all = [];
+    const make = [() => { for (const m of (this.kit ??= [...sampler().children, ...[this.fx.rings[0].m, this.fx.bolts[0].m, this.fx.hole, ...this.aim.children].filter((m) => m.material).map((m) => new THREE.Mesh(ball, m.material))])) all.push(m); }, ...defs.flatMap((d) => [() => all.push(new Word('Strike!pal', d).g), () => all.push(makeBall(d))]),
+      () => { for (const [t, s] of [['plain', 'frozen'], ['plain', 'burning'], ['plain', 'toxic'], ['gold', ''], ['glass', ''], ['ice', ''], ['fire', ''], ['iron', '']]) all.push(new THREE.Mesh(ball, pinMaterial(t, s))); }];
+    this.compiling = true; (async () => {
+      for (const f of make) { f(); await breathe(); if (this.warmKey !== key) return; } await this.build(all, this.camera, this.scene, 4); if (this.warmKey === key) { this.warmQ = all; this.compiling = false; }
+    })().catch((e) => { console.error(e); this.compiling = false; });
+  }
+  // Hand every material in `objects` to the graphics driver, a few milliseconds at a time, and wait while it builds them side by side.
+  // Drawing them without this makes the driver build them one after the other with the whole page frozen.
+  async build(objects, camera, scene, slice = 12) {
+    const r = this.renderer, list = [], mats = new Set(); for (const o of objects) o.traverse((q) => { if (q.material) list.push(q); }); this.busyN++;
+    try {
+      for (let i = 0; i < list.length;) { const t = performance.now(), rt = r.getRenderTarget(); r.setRenderTarget(this.composer.renderTarget1); do { const part = list.slice(i, i += 4); for (const m of r.compile({ traverse: (f) => part.forEach(f), traverseVisible() {} }, camera, scene)) mats.add(m); } while (i < list.length && performance.now() - t < slice); r.setRenderTarget(rt); await breathe(); }
+      // Browsers sometimes never report the last one as finished. If nothing new has finished for a moment, ask for it outright, which settles it.
+      const gl = r.getContext(); let left = new Set([...mats].map((m) => r.properties.get(m).currentProgram).filter(Boolean)), t1 = performance.now();
+      for (;;) {
+        const still = [...left].filter((p) => p.program && !p.isReady()); if (!still.length) break; if (still.length < left.size) t1 = performance.now(); left = new Set(still);
+        if (performance.now() - t1 > 350) { gl.getProgramParameter(still[0].program, gl.LINK_STATUS); left.delete(still[0]); t1 = performance.now() - 300; } await new Promise((f) => setTimeout(f, 8));
+      }
+      // then the pictures on them, one at a time
+      const pics = new Set(); for (const m of mats) for (const v of [...Object.values(m), ...Object.values(m.uniforms ?? {}).map((u) => u?.value)]) if (v?.isTexture && !v.isRenderTargetTexture && v.version > 0 && !this.sent.has(v)) pics.add(v);
+      let t = performance.now(); for (const v of pics) { if (v.image && v.image.complete !== false) { this.sent.add(v); r.initTexture(v); } if (performance.now() - t > slice) { await breathe(); t = performance.now(); } }
+    } finally { this.busyN--; }
+  }
+  // Materials depend on the lights around them, so each alley is prepared as if it had already taken this one's place.
+  async ahead(ids) {
+    for (const id of ids) {
+      const a = this.arenas[id]; if (!a || this.arena.id === id) continue; a.update?.(this.t); a.lamps?.(this.t, null, 0);
+      const as = Object.create(this.scene, { environment: { value: a.envMap }, fog: { value: a.fog ? new THREE.Fog(...a.fog) : null }, traverseVisible: { value: (f) => { for (const c of this.scene.children) if (c !== this.world) c.traverseVisible(f); a.group.traverseVisible(f); } } });
+      this.busyN++; try { await this.build([a.group, ...this.scene.children.filter((c) => c !== this.world)], this.camera, as, 5); } catch (e) { console.error(e); } finally { this.busyN--; }
+    }
+  }
+  // What the shadow maps are drawn with: a plain thing, many copies of a thing, and many copies with their own colours.
+  shades() {
+    if (this.shadeKit) return this.shadeKit; const g = this.shadeKit = new THREE.Group(), geo = new THREE.BoxGeometry(0.01, 0.01, 0.01); for (const side of [THREE.BackSide, THREE.DoubleSide, THREE.FrontSide]) { const m = new THREE.MeshDepthMaterial({ side }), many = () => new THREE.InstancedMesh(geo, m, 1), c = many(); c.setColorAt(0, new THREE.Color()); g.add(new THREE.Mesh(geo, m), many(), c); }
+    return g;
+  }
+  // Get everything the next picture needs ready while it is still covered.
+  // `also` names other alleys the player can look at from here. They are made ready in the background once this one is on screen.
+  prepare() {
+    const also = this.also ?? []; this.also = null; if (this.sim) this.sync(1, 0);   // stands the pins up, so they are part of it
+    const one = (s, c) => { if (s === this.scene) { this.arena.update?.(this.t); this.arena.lamps?.(this.t, null, 0); } return this.build([s, this.shades()], c, s); };   // lamps get their colours on their first update, which changes their material
+    const all = async () => { if (!this.posted) { this.posted = true; const b = this.bloom, quad = new THREE.PlaneGeometry(); quad.deleteAttribute('normal'); await this.build([...this.composer.passes.map((p) => p.material), b.materialHighPassFilter, ...b.separableBlurMaterials, b.compositeMaterial, b.blendMaterial].filter(Boolean).map((m) => new THREE.Mesh(quad, m)), this.camera, new THREE.Scene()); } await one(this.scene, this.camera); if (this.room) await one(this.room.scene, this.room.camera); };
+    const p = this.preparing = all().catch((e) => console.error(e)).then(() => { if (this.preparing === p) this.preparing = null; }); if (also.length) p.then(() => this.ahead(also)); return p;
   }
   // Compiling is not enough: the graphics driver only finishes a shader when something is drawn with it. So draw each one once, tiny and under the floor, one per frame.
   // Under a closed shutter it takes a few at a time, and the shutter waits for it (see curtain in main.js).
@@ -326,8 +372,10 @@ export class Stage {
   }
   // The frame screen gets the alley behind it ready too, so the next frame starts without a hitch.
   get warmth() { return !!(this.compiling || this.warmQ?.length || this.warming); }
-  get ready() { return this.room ? !this.room.behind || (!this.warmth && this.room.shown) : !this.compiling && !this.warmQ?.length; }
+  get ready() { return this.preparing ? false : this.room ? !this.room.behind || (!this.warmth && this.room.shown) : !this.compiling && !this.warmQ?.length; }
+  // The reflection keeps the view it was drawn from, so it stays in place while it is a frame or two old. That halves the work of a frame.
   mirror(scene = this.scene, c = this.camera) {
+    if (scene === this.mirrored && this.mirrorT < (this.lite ? 0.045 : 0.022)) return; this.mirrored = scene; this.mirrorT = 0;
     const m = this.mcam; c.updateMatrixWorld();
     m.projectionMatrix.copy(c.projectionMatrix);
     // reflect the camera through y = 0
@@ -342,6 +390,7 @@ export class Stage {
     const r = this.renderer, sh = r.shadowMap.autoUpdate, tm = r.toneMapping; r.shadowMap.autoUpdate = false; r.toneMapping = THREE.NoToneMapping; r.setRenderTarget(this.mirrorRT); r.clear(); r.render(scene, m); r.setRenderTarget(null); r.toneMapping = tm; r.shadowMap.autoUpdate = sh; hide.forEach((o) => { o.visible = true; });
   }
   render(dt, simDt) {
+    this.mirrorT += dt; if (this.preparing && (this.covered || !this.drawn)) return; this.drawn = true;
     this.adapt(dt);   // before drawing: a new size wipes the canvas, and wiping it afterwards showed one black frame
     this.t += dt; time.value = this.t; this.renderer.info.reset(); this.hit *= Math.exp(-dt * 6); this.grade.uniforms.uHit.value = this.hit;
     if (this.room && !(this.room.behind && this.covered && this.warmth)) { const m = this.room; m.update(dt, this); this.pass.scene = m.scene; this.pass.camera = m.camera; this.renderer.toneMappingExposure = m.exposure ?? 1; this.composer.render(dt); m.shown = true; return; }
